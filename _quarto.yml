@@ -2,6 +2,10 @@ project:
   type: website
   output-dir: docs
   resources:
+    - assets/presentations/aea_2017_cmh_eval.pdf
+    - assets/presentations/aea_2018_org_health_assesssment.pdf
+    - assets/presentations/aea_2019_reporting_excel.pdf
+    - assets/presentations/aea_2020_via_eval.pdf
     - assets/interactive/sampling-math.mjs
     - assets/interactive/sampling-distributions.mjs
     - assets/interactive/interactive-lessons.css

@@ -5,7 +5,7 @@ toc-depth: 2
 toc-location: right
 ---
 
-# Professional Presentations
+## Professional Presentations
 
 ::: {.presentation-entry}
 
@@ -64,7 +64,7 @@ toc-location: right
 
 ::: {.presentation-entry}
 
-### Planning and Implementing and Organizational Health Assessment at a Community Mental Health Center
+### Planning and Implementing an Organizational Health Assessment at a Community Mental Health Center
 **Paper | SSWR 2023 | Phoenix, AZ**
 *Lee, S., Pasquarella, F. J., De La Peza, D., Lizano, E. L., & Santoro, K.*
 [View presentation](assets/presentations/sswr_2023_org_health_assessment.pdf){target="_blank"}
@@ -80,7 +80,47 @@ toc-location: right
 
 :::
 
-# Academic Presentations
+::: {.presentation-entry}
+
+### Making Evaluation a Priority in a Residential Treatment Program for Women: Using Data to Build Evaluation Capacity and Facilitate Staff Engagement
+
+**Poster | 2020**
+
+*Lee, S., Pasquarella, F. J., & De La Peza, D.*
+
+:::
+
+::: {.presentation-entry}
+
+### Efficient Reporting on a Tight Budget
+
+**Conference presentation | 2019**
+
+*Pasquarella, F. J., Stelter, M., Lee, S., & King, J.*
+
+:::
+
+::: {.presentation-entry}
+
+### Assessing and Increasing Positive Organizational Climate and Subsequent Staff Retention in Mental Health Organizations: Methods to Address the Mental Health Workforce Crisis
+
+**Conference presentation | AEA 2018 | Cleveland, OH**
+
+*Davis, L., Pasquarella, F. J., Lee, S., & De La Peza, D.*
+
+:::
+
+::: {.presentation-entry}
+
+### Making Data Relevant in a Community Mental Health Setting: Lessons Learned in Building a Comprehensive Training for Mental Health Providers to Increase Utilization of Evaluation Data
+
+**Conference presentation | 2017**
+
+*Lee, S., Davis, L., & Pasquarella, F. J.*
+
+:::
+
+## Academic Presentations
 
 Pasquarella, F. J., & Johnson, G. L. (April, 2015). [Structural Equation Model of Political Instability, Religiosity, and Progressive Values](assets/presentations/wpa_2015_politics_religion.pdf){target="_blank"}. Poster presented at Western Psychological Association's 95th Annual Convention, Las Vegas, NV.
 

@@ -9,6 +9,19 @@ toc-location: right
 
 ::: {.presentation-entry}
 
+### Using Strengths-Based Assessment Data to Predict Outcomes in Community Mental Health
+
+**Poster | AEA 2026 | Charlotte, NC**
+
+*Pasquarella, F. J., Schueler, C., Pham, P., Jones, A., Emde, J., Lee, J., & Odom, M.*
+
+[View poster](assets/presentations/aea_2026_cans_strengths.pdf){target="_blank"}
+
+:::
+
+
+::: {.presentation-entry}
+
 ### Navigating Telemental Health: Provider Perceptions and Decision-Making
 **Poster | SSWR 2025 | Seattle, WA**
 *Pasquarella, F. J., Aubry, A., Berger, S., Drake, B., Patel, P., Schueler, C., & Lee, S.*

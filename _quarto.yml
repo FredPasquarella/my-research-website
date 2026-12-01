@@ -2,6 +2,7 @@ project:
   type: website
   output-dir: docs
   resources:
+    - assets/presentations/aea_2026_cans_strengths.pdf
     - assets/interactive/sampling-math.mjs
     - assets/interactive/sampling-distributions.mjs
     - assets/interactive/interactive-lessons.css

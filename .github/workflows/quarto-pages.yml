@@ -84,6 +84,11 @@ jobs:
           for page in index about research presentations teaching contact; do
             test -s "docs/${page}.html"
           done
+          # Poster link must resolve to the exact binary file supplied for review.
+          test -s assets/presentations/aea_2026_cans_strengths.pdf
+          test -s docs/assets/presentations/aea_2026_cans_strengths.pdf
+          cmp assets/presentations/aea_2026_cans_strengths.pdf docs/assets/presentations/aea_2026_cans_strengths.pdf
+          grep -Fq 'aea_2026_cans_strengths.pdf' docs/presentations.html
           test -s CNAME
           test -s docs/courses/elementary-statistics/index.html
           test -s docs/courses/elementary-statistics/lessons/sampling-distributions.html

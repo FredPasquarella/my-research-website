@@ -43,7 +43,7 @@ test("checks come after the technical explanation and the Lab 3 subsection is re
   const technicalSection = lesson.indexOf("## What Is It Telling Us?");
   const practiceExplanation = lesson.indexOf("**Why this makes sense:**");
   const reviewSection = lesson.indexOf("## Check Your Understanding");
-  const returnLink = lesson.indexOf("[Back to Elementary Statistics]");
+  const returnLink = lesson.indexOf("[Back to Elementary Statistics for Psychology]");
   assert.ok(technicalSection !== -1 && practiceExplanation > technicalSection);
   assert.ok(reviewSection > practiceExplanation);
   assert.ok(returnLink > reviewSection);

@@ -1,11 +1,11 @@
 ---
 title: "Distributions, Center, and Variability"
-subtitle: "Elementary Statistics | Weeks 3–4 | Interactive lesson"
+subtitle: "Elementary Statistics for Psychology | Weeks 3–4 | Interactive lesson"
 toc: true
 toc-depth: 2
 ---
 
-[Elementary Statistics](../index.qmd) / Descriptive statistics
+[Elementary Statistics for Psychology](../index.qmd) / Descriptive statistics
 
 ~~~{=html}
 <link rel="stylesheet" href="../../../assets/interactive/interactive-lessons.css">
@@ -58,7 +58,7 @@ toc-depth: 2
 <script type="module" src="../../../assets/interactive/descriptive-lesson.mjs"></script>
 ~~~
 
-[Back to Elementary Statistics](../index.qmd)
+[Back to Elementary Statistics for Psychology](../index.qmd)
 
 ---
 

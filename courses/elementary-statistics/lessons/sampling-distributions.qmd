@@ -1,11 +1,11 @@
 ---
 title: "Sampling Distributions and the Central Limit Theorem"
-subtitle: "Elementary Statistics | Week 6 | Interactive lesson"
+subtitle: "Elementary Statistics for Psychology | Week 6 | Interactive lesson"
 toc: true
 toc-depth: 2
 ---
 
-[Elementary Statistics](../index.qmd) / Sampling distributions
+[Elementary Statistics for Psychology](../index.qmd) / Sampling distributions
 
 ## Learning Goals
 
@@ -26,7 +26,7 @@ After the activity, you should be able to:
 
 Imagine two researchers want to estimate the average attention-test score at the same college. Both randomly sample students, but they report different averages. Does that mean one of them made a mistake?
 
-Even well-designed studies can produce different estimates because they observe different people. How much should we expect those averages to vary, and how does collecting more observations help? The sampling distribution of the mean lets us investigate that question. This optional lesson accompanies Week 6 of the proposed Elementary Statistics sequence.
+Even well-designed studies can produce different estimates because they observe different people. How much should we expect those averages to vary, and how does collecting more observations help? The sampling distribution of the mean lets us investigate that question. This lesson explores how sample size affects the variability and shape of the sampling distribution.
 
 ## Check Your Intuition
 
@@ -188,7 +188,7 @@ All calculations and responses stay in your browser. Nothing is submitted or sto
 
 Different random samples can give different estimates without anyone making a mistake. A sampling distribution describes the variation of a statistic across repeated samples, not the spread of the individual data. Standard error quantifies that variation; more independent observations make averages more precise. The central limit theorem helps explain why the distribution of averages can approach normality. These ideas provide the foundation for confidence intervals and hypothesis testing.
 
-[Back to Elementary Statistics](../index.qmd)
+[Back to Elementary Statistics for Psychology](../index.qmd)
 
 ---
 

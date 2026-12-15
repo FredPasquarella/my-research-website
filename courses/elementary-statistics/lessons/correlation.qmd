@@ -1,12 +1,10 @@
 ---
 title: "Correlation and Scatterplots"
-subtitle: "Elementary Statistics | Week 14"
+subtitle: "Elementary Statistics for Psychology | Week 14"
 toc: false
 ---
 
-[Elementary Statistics](../index.qmd) / Correlation and Scatterplots
-
-**Working draft:** This learning resource is available for instructional review and may be revised.
+[Elementary Statistics for Psychology](../index.qmd) / Correlation and Scatterplots
 
 [Learning Goals](#learning-goals) · [The Problem](#problem) · [Check Your Intuition](#intuition) · [Explore](#explore) · [Interpret What You Find](#interpret) · [What Is It Telling Us?](#explanation) · [Check Your Understanding](#knowledge-check) · [Key Takeaway](#takeaway)
 
@@ -17,7 +15,7 @@ toc: false
 <script type="module" src="../../../assets/interactive/batch-review.mjs"></script>
 ~~~
 
-[Back to Elementary Statistics](../index.qmd)
+[Back to Elementary Statistics for Psychology](../index.qmd)
 
 ---
 

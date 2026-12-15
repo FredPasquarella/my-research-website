@@ -1,12 +1,12 @@
 ---
 title: "Teaching & Learning"
 subtitle: "Courses, lectures, and resources for understanding data"
-description: "Course materials, planned lectures and videos, and Fred J. Pasquarella's approach to teaching and research project guidance."
+description: "College-level statistics learning resources, interactive activities, and Fred J. Pasquarella’s approach to teaching and research project guidance."
 toc: true
 toc-depth: 2
 ---
 
-I am developing learning materials for students and others who want to understand statistics, research, and the use of data in practice. Elementary Statistics is the first course collection, but this section is intended to grow to include other courses, individual lectures, videos, and interactive resources.
+I develop learning materials for students and others who want to understand statistics, research, and the use of data in practice. Elementary Statistics for Psychology is the first course collection. This section will also include additional courses, individual lectures, videos, and standalone interactive resources as they become available.
 
 ## Courses and learning pathways
 
@@ -14,15 +14,15 @@ Courses bring related topics together in a sequence. Each course can have its ow
 
 ::: {.course-feature}
 
-<span class="course-eyebrow">First course collection · In development</span>
+<span class="course-eyebrow">College-level introductory statistics</span>
 
-### Elementary Statistics
+### Elementary Statistics for Psychology
 
-This proposed course covers distributions, sampling, statistical inference, comparisons between groups, correlation, and regression. The overview includes an 18-week learning pathway and plans for laboratory activities.
+An interactive introduction to statistical reasoning, data analysis, and research methods in psychology and the behavioral sciences. The course covers descriptive statistics, sampling, probability, statistical inference, group comparisons, categorical data analysis, correlation, regression, and communicating results.
 
-The course page is a sample design, not a currently assigned class. A first interactive Week 6 sampling distributions lesson is available as a development prototype; the remaining lessons are in progress.
+The 18-week learning pathway includes 17 browser-based resources, with guided activities, knowledge checks, and a cumulative diagnostic review. Learners can follow the sequence or explore individual topics independently.
 
-[Explore Elementary Statistics](courses/elementary-statistics/index.qmd){.btn .btn-primary}
+[Explore Elementary Statistics for Psychology](courses/elementary-statistics/index.qmd){.btn .btn-primary}
 
 :::
 
@@ -34,20 +34,21 @@ Not every topic needs a full course. I also plan to share shorter resources that
 
 This collection will be organized by topic so that visitors can find a specific explanation without following an entire course. There are no standalone lectures or videos available here yet; links will be added when the materials are ready.
 
-## Planned Elementary Statistics activities
+## Featured interactive lessons
 
-These are the first interactive resources in the development plan. The Week 6 sampling distributions activity is published. A Week 5 normal probability simulation is now in development; other lessons are planned.
+The course overview contains the complete collection in learning order. These examples illustrate different ways to explore statistical concepts.
 
-| Topic | Proposed weeks | Activity in development |
-|---|---|---|
-| Describing distributions | 3 to 4 | Explore how outliers and distribution shape affect numerical summaries |
-| [Probability and the normal distribution](courses/elementary-statistics/lessons/normal-probability.qmd) | 5 | Interactive prototype: compare normal probabilities with simulated frequencies |
-| [Sampling distributions and the central limit theorem](courses/elementary-statistics/lessons/sampling-distributions.qmd) | 6 | Interactive prototype: compare sample means and standard error at different sample sizes |
-| Confidence intervals | 7 | Investigate coverage across repeated samples |
-| Hypothesis tests and power | 8 | Explore sample size, variability, effect size, and statistical power |
-| Correlation and regression | 14 to 15 | Examine association, prediction, outliers, and causal limitations |
+| Lesson | What you can explore |
+|---|---|
+| [Distributions, Center, and Variability](courses/elementary-statistics/lessons/distributions-and-variability.qmd) | How distribution shape and unusual observations affect summaries |
+| [Sampling Distributions and the Central Limit Theorem](courses/elementary-statistics/lessons/sampling-distributions.qmd) | How repeated sampling and sample size affect estimates |
+| [Choosing a Statistical Method](courses/elementary-statistics/lessons/method-selection.qmd) | How a research question, variables, and study design guide analysis |
+| [Communicating Results](courses/elementary-statistics/lessons/interpretation-review.qmd) | How to translate statistical output and build informative graphs |
+| [Cumulative Review](courses/elementary-statistics/lessons/cumulative-review.qmd) | Practice statistical reasoning and receive targeted study recommendations |
 
-Future activities will use browser-based tools where interaction improves learning. I will aim to include keyboard-accessible controls, clear explanations, and appropriate alternatives. Graded work and student records would remain in institutional course systems.
+[View all 17 interactive resources](courses/elementary-statistics/index.qmd)
+
+The browser-based activities include explanations, keyboard-operable controls, and text or numerical summaries of visual information where appropriate. These resources are intended for learning and practice, not for collecting student records or graded submissions.
 
 ## Teaching approach
 
@@ -62,8 +63,6 @@ Since 2016, I have provided periodic guidance to doctoral psychology interns at 
 The contact is limited and focused on the project, generally consisting of several hours of meetings each month and occasional follow-up. This is one part of my research position, not a formal college teaching appointment.
 
 ## Related work
-
-The [Elementary Statistics course overview](courses/elementary-statistics/index.qmd) is based on a **proposed PSYC 210 sample syllabus for Cerritos College**. It is not an active or officially adopted class section. Final requirements would follow the college's approved course outline and departmental decisions.
 
 My [research publications](research.qmd) and [conference presentations](presentations.qmd) provide examples of applied methods and communicating findings.
 

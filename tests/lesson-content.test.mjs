@@ -16,11 +16,11 @@ const questionIds = ["distribution", "sample-size", "standard-error", "clt"];
 test("four independent end-of-lesson checks align with four learning objectives", () => {
   const goals = lesson.match(/^\d\. /gm) ?? [];
   // There are also numbered interpretation steps. Scope objectives to their own section.
-  const goalsText = lesson.split("**Learning goals**")[1]?.split("**Before starting:**")[0] ?? "";
+  const goalsText = lesson.split("## Learning Goals")[1]?.split("**Before starting:**")[0] ?? "";
   const goalCount = (goalsText.match(/^\d\. /gm) ?? []).length;
   assert.equal(goalCount, 4);
 
-  const reviewSection = lesson.slice(lesson.indexOf("## Check your understanding"));
+  const reviewSection = lesson.slice(lesson.indexOf("## Check Your Understanding"));
   const ids = [...reviewSection.matchAll(/<fieldset class="clt-question" data-question="([^"]+)"/g)]
     .map((match) => match[1]);
 
@@ -28,15 +28,21 @@ test("four independent end-of-lesson checks align with four learning objectives"
   assert.equal((reviewSection.match(/data-action="knowledge-check"/g) ?? []).length, 4);
   assert.equal((reviewSection.match(/data-output="check-feedback"/g) ?? []).length, 4);
 
-  for (const id of questionIds) {
-    assert.match(controller, new RegExp('"' + id + '": \\{'));
+  assert.match(controller, /bindInlineFeedback\(/);
+  const fields = [...reviewSection.matchAll(/<fieldset[^>]+data-question="([^"]+)"[^>]+data-correct="([^"]+)"[^>]*>([\s\S]*?)<\/fieldset>/g)];
+  assert.equal(fields.length, 4);
+  for (const [, id, key, body] of fields) {
+    const options = [...body.matchAll(/value="([^"]+)" data-reason="([^"]+)"/g)];
+    assert.equal(options.length, 3, id);
+    assert.ok(options.some(o => o[1] === key), id);
+    assert.equal(new Set(options.map(o => o[2])).size, 3, id);
   }
 });
 
 test("checks come after the technical explanation and the Lab 3 subsection is removed", () => {
-  const technicalSection = lesson.indexOf("## What is the central limit theorem saying?");
+  const technicalSection = lesson.indexOf("## What Is It Telling Us?");
   const practiceExplanation = lesson.indexOf("**Why this makes sense:**");
-  const reviewSection = lesson.indexOf("## Check your understanding");
+  const reviewSection = lesson.indexOf("## Check Your Understanding");
   const returnLink = lesson.indexOf("[Back to Elementary Statistics]");
   assert.ok(technicalSection !== -1 && practiceExplanation > technicalSection);
   assert.ok(reviewSection > practiceExplanation);
@@ -50,20 +56,23 @@ test("each answer has its own radio group and a live feedback region", () => {
     assert.ok(lesson.includes('name="clt-check-' + id + '"'));
   }
   assert.equal(
-    (lesson.slice(lesson.indexOf("## Check your understanding"))
+    (lesson.slice(lesson.indexOf("## Check Your Understanding"))
       .match(/role="status" aria-live="polite"/g) ?? []).length,
     4
   );
-  assert.match(controller, /question\.querySelector\('\[data-action="knowledge-check"\]'\)/);
-  assert.match(controller, /input\.addEventListener\("change", \(\) => clearAnswerFeedback\(feedback\)\)/);
+  const feedback=readFileSync(new URL("../assets/interactive/lesson-feedback.mjs",import.meta.url),"utf8");
+  assert.match(controller,/bindInlineFeedback\(/);
+  assert.match(feedback,/q\.querySelector\('button'\)\.addEventListener\('click'/);
+  assert.match(feedback,/i\.addEventListener\('change'/);
 });
 
 test("answer feedback explicitly labels both outcomes with thematic, accessible colors", () => {
-  assert.match(controller, /correct: "Correct\."/);
-  assert.match(controller, /incorrect: "Incorrect\."/);
-  assert.match(controller, /setAnswerFeedback\(feedback, "correct", answer\.yes\)/);
-  assert.match(controller, /setAnswerFeedback\(feedback, "incorrect", answer\.no\)/);
-  assert.match(controller, /setAnswerFeedback\(predictionFeedback, "incorrect"/);
+  const feedback=readFileSync(new URL("../assets/interactive/lesson-feedback.mjs",import.meta.url),"utf8");
+  assert.match(controller,/bindInlineFeedback\(/);
+  assert.match(feedback,/'Correct\. '/);
+  assert.match(feedback,/'Incorrect\. '/);
+  assert.match(feedback,/chosen\.dataset\.reason/);
+  assert.match(feedback,/chosen\.value===correct/);
 
   const css = readFileSync(
     new URL("../assets/interactive/interactive-lessons.css", import.meta.url),

@@ -1,0 +1,39 @@
+// Integration test for the rendered site. Chrome is available on the CI runner.
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile,stat} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+import {chromium} from 'playwright-core';
+import {questions} from '../assets/interactive/cumulative-review.mjs';
+import {scenarios} from '../assets/interactive/method-selector.mjs';
+import {reportingCases} from '../assets/interactive/reporting-lesson.mjs';
+const root=resolve('docs');
+const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.jpg':'image/jpeg'};
+const server=createServer(async(req,res)=>{try{let p=resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(p!==root&&!p.startsWith(root+sep))throw Error('outside root');if((await stat(p)).isDirectory())p=resolve(p,'index.html');const b=await readFile(p);res.writeHead(200,{'Content-Type':types[extname(p)]||'application/octet-stream'});res.end(b);}catch{res.writeHead(404);res.end('Not found');}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const base='http://127.0.0.1:'+server.address().port+'/courses/elementary-statistics/lessons/';
+const order=['sampling-bias','distributions-and-variability','normal-probability','conditional-probability','sampling-distributions','confidence-intervals','hypothesis-testing','statistical-power','t-tests','anova','assumptions','chi-square','correlation','regression','method-selection','interpretation-review','cumulative-review'];
+let browser;
+try{
+ browser=await chromium.launch({executablePath:process.env.CHROME_BIN,args:['--no-sandbox','--disable-dev-shm-usage'],headless:true});
+ const page=await browser.newPage({viewport:{width:1280,height:900}});page.setDefaultTimeout(8000);
+ let errors=[];page.on('pageerror',e=>errors.push(e.message));
+ // Network access outside the local site is not needed for lesson controls.
+ await page.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:')?route.continue():route.abort());
+ async function visit(slug){errors=[];const response=await page.goto(base+slug+'.html',{waitUntil:'domcontentloaded'});assert.equal(response.status(),200,slug);await page.waitForLoadState('load');assert.deepEqual(errors,[],slug+' module initialization');}
+ async function text(sel){return (await page.locator(sel).innerText()).trim();}
+ async function radioCheckAll(slug){const fs=page.locator('fieldset.clt-question[data-question]');const n=await fs.count();assert.equal(n,slug==='method-selection'?1:5,slug+' question count');for(let i=0;i<n;i++){const q=fs.nth(i),radios=q.locator('input[type=radio]'),button=q.locator('button'),out=q.locator('.clt-feedback'),messages=[],status=[];for(let j=0;j<await radios.count();j++){await radios.nth(j).check();await button.click();const txt=(await out.innerText()).trim();assert.match(txt,/^(Correct|Incorrect)\./,slug+' question '+i);messages.push(txt);status.push(await out.getAttribute('data-result'));}assert.equal(new Set(messages).size,messages.length,slug+' distinct feedback');assert.equal(status.filter(s=>s==='correct').length,1,slug+' exactly one correct choice');}}
+ for(const slug of order.slice(0,-1)){await visit(slug);await radioCheckAll(slug);assert.deepEqual(errors,[],slug+' answer feedback');console.log('All radio feedback checked:',slug);}
+ await visit('chi-square');assert.equal(await text('#gof-stat'),'16.250');await page.click('#gof-equal');assert.equal(await text('#gof-stat'),'0.000');assert.equal(await text('#gof-p'),'1.000');await page.click('#gof-reset');assert.equal(await text('#gof-stat'),'16.250');await page.click('#ind-equal');assert.match(await text('#ind-rate-text'),/50\.0% of attendees versus 50\.0%/);assert.equal(await text('#ind-stat'),'0.000');await page.click('#ind-reset');assert.match(await text('#ind-rate-text'),/75\.0%.*33\.3%/);assert.deepEqual(errors,[]);
+ await visit('method-selection');const keys=['goal','outcome','structure'];for(let j=0;j<3;j++)await page.selectOption('#explorer-'+keys[j],['compare','quant','paired'][j]);assert.match(await text('#method-result'),/Paired-samples t-test/);await page.selectOption('#explorer-structure','other');assert.match(await text('#method-result'),/No single course method/);
+ for(let i=0;i<scenarios.length;i++){for(let j=0;j<3;j++)await page.selectOption('#scenario-'+i+'-'+keys[j],scenarios[i][1][j]);const s=page.locator('[data-scenario="'+i+'"]');await s.locator('[data-check-scenario]').click();assert.equal(await s.locator('[data-result=correct]').count(),3);assert.equal(await s.locator('.result-panel').count(),1);}
+ await page.selectOption('#scenario-3-structure','independent');const s=page.locator('[data-scenario="3"]');await s.locator('[data-check-scenario]').click();assert.equal(await s.locator('[data-result=incorrect]').count(),1);assert.match(await s.locator('[data-result=incorrect]').innerText(),/same clients/);assert.deepEqual(errors,[]);
+ await visit('interpretation-review');for(let i=0;i<reportingCases.length;i++){await page.selectOption('#report-case',String(i));for(let j=0;j<reportingCases[i].items.length;j++)await page.selectOption('#report-response-'+j,String(reportingCases[i].items[j][2]));await page.click('#report-check');assert.equal(await page.locator('#report-feedback [data-result=correct]').count(),3);}
+ await page.selectOption('#report-response-0',String((reportingCases.at(-1).items[0][2]+1)%3));await page.click('#report-check');assert.equal(await page.locator('#report-feedback [data-result=incorrect]').count(),1);
+ await page.selectOption('#graph-kind','dots');await page.selectOption('#graph-scale','narrow');assert.match(await text('#graph-summary'),/observations lie outside/);await page.selectOption('#graph-scale','full');await page.click('#graph-check');assert.equal(await page.locator('#graph-feedback [data-result=correct]').count(),4);assert.deepEqual(errors,[]);
+ await visit('cumulative-review');let q=page.locator('#review-question');await q.locator('input').nth((questions[0][3]+1)%3).check();await q.locator('button').click();assert.match(await q.locator('.clt-feedback').innerText(),/^Incorrect/);await q.locator('input').nth(questions[0][3]).check();await q.locator('button').click();assert.match(await q.locator('.clt-feedback').innerText(),/^Correct/);
+ await page.click('#review-next');await q.locator('input').nth(questions[1][3]).check();await q.locator('button').click();await page.click('#review-summary');assert.match(await text('#review-summary-content'),/1 of 2 first attempts correct; 36 questions not yet checked/);assert.match(await text('#review-summary-content'),/Coverage/);assert.ok(await page.locator('#review-summary-content a[href="sampling-bias.html"]').count());await page.getByRole('button',{name:'Return to question 1',exact:true}).click();assert.match(await text('#review-progress'),/Question 1 of 38/);page.once('dialog',d=>d.accept());await page.click('#review-reset');assert.match(await text('#review-progress'),/0 first attempts checked/);assert.deepEqual(errors,[]);
+ await page.setViewportSize({width:390,height:844});
+ for(const slug of ['chi-square','method-selection','interpretation-review','cumulative-review']){await visit(slug);const overflowing=await page.locator('.workshop-lesson').evaluateAll(els=>els.some(e=>e.scrollWidth>e.clientWidth+3));assert.equal(overflowing,false,slug+' mobile horizontal overflow');assert.deepEqual(errors,[]);console.log('Mobile layout:',slug);}
+ console.log('All instructional browser checks passed.');
+}finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}

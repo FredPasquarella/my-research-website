@@ -21,6 +21,6 @@ toc: false
 
 ---
 
-**Lesson 11 of 16** · [All lessons](../index.qmd)
+**Lesson 11 of 17** · [All lessons](../index.qmd)
 
 [Previous: One-Way ANOVA](anova.qmd) · [Next: Chi-Square Tests](chi-square.qmd)

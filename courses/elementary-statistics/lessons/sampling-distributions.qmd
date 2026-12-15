@@ -192,6 +192,6 @@ Different random samples can give different estimates without anyone making a mi
 
 ---
 
-**Lesson 5 of 16** · [All lessons](../index.qmd)
+**Lesson 5 of 17** · [All lessons](../index.qmd)
 
 [Previous: Conditional Probability and Independence](conditional-probability.qmd) · [Next: Confidence Intervals and Coverage](confidence-intervals.qmd)

@@ -189,6 +189,6 @@ A normal model lets us translate a score's position in a distribution into an ex
 
 ---
 
-**Lesson 3 of 16** · [All lessons](../index.qmd)
+**Lesson 3 of 17** · [All lessons](../index.qmd)
 
 [Previous: Distributions, Center, and Variability](distributions-and-variability.qmd) · [Next: Conditional Probability and Independence](conditional-probability.qmd)

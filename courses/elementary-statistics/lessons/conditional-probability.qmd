@@ -62,6 +62,6 @@ toc-depth: 2
 
 ---
 
-**Lesson 4 of 16** · [All lessons](../index.qmd)
+**Lesson 4 of 17** · [All lessons](../index.qmd)
 
 [Previous: Probability and the Normal Distribution](normal-probability.qmd) · [Next: Sampling Distributions and CLT](sampling-distributions.qmd)

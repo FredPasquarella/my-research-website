@@ -74,6 +74,6 @@ toc-depth: 2
 
 ---
 
-**Lesson 6 of 16** · [All lessons](../index.qmd)
+**Lesson 6 of 17** · [All lessons](../index.qmd)
 
 [Previous: Sampling Distributions and CLT](sampling-distributions.qmd) · [Next: Hypothesis Testing and P-values](hypothesis-testing.qmd)

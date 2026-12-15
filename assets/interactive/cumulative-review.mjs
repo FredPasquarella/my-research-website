@@ -1,4 +1,4 @@
-export const questions=[
+const bank=[
   [
     "sampling-bias",
     "Coverage",
@@ -608,6 +608,12 @@ export const questions=[
     ]
   ]
 ];
+// Deterministic non-cyclic answer order. Explanations and keys travel with the option.
+let orderSeed=1729;
+export const questions=bank.map(q=>{
+ const order=[0,1,2];for(let i=2;i>0;i--){orderSeed=(Math.imul(orderSeed,1664525)+1013904223)>>>0;const j=orderSeed%(i+1);[order[i],order[j]]=[order[j],order[i]];}
+ return [q[0],q[1],q[2],order.indexOf(q[3]),order.map(i=>q[4][i]),order.map(i=>q[5][i])];
+});
 export const lessonTitles={
   "sampling-bias": "Sampling Methods and Bias",
   "distributions-and-variability": "Distributions, Center, and Variability",

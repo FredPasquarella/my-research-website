@@ -62,6 +62,6 @@ toc-depth: 2
 
 ---
 
-**Lesson 1 of 16** · [All lessons](../index.qmd)
+**Lesson 1 of 17** · [All lessons](../index.qmd)
 
 [Next: Distributions, Center, and Variability](distributions-and-variability.qmd)

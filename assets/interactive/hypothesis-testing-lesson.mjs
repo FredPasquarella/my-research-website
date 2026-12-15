@@ -1,3 +1,4 @@
+import {bindLessonFeedback,lessonFeedback} from './lesson-feedback.mjs';
 import {testMean,drawNullZ,isExtreme} from './hypothesis-testing-math.mjs';
 const root=document.getElementById('ht-lesson');
 if(root){
@@ -38,5 +39,4 @@ if(root){
  $('[data-action="reset"]').addEventListener('click',()=>reset());n.addEventListener('change',()=>reset('Sample size changed. Previous simulated samples cleared.'));mean.addEventListener('input',render);alpha.addEventListener('change',render);render();
  if(typeof ResizeObserver!=='undefined'){let w=0;const o=new ResizeObserver(es=>{const next=Math.round(es[0].contentRect.width);if(next!==w){w=next;const d=testMean(Number(mean.value),Number(n.value),Number(alpha.value));chart('null',d);chart('empirical',d)}});o.observe($('[data-chart="null"]'))}
 }
-const answers={prediction:['smaller','An observed mean farther from 50 is more extreme under the same null sampling distribution, making the two-sided p-value smaller.'],meaning:['extreme','The p-value is the probability, assuming the null model, of a test statistic at least as extreme as observed.'],distance:['smaller','Holding sample size and variability fixed, greater distance from the null mean produces a larger absolute z and a smaller p-value.'],alpha:['unchanged','Alpha is the decision threshold chosen before data analysis. It does not change the data or the p-value.'],decision:['insufficient','Failure to reject means insufficient evidence against the null under the model; it does not prove no effect.']};
-document.querySelectorAll('.ht-lesson [data-question]').forEach(q=>{const [correct,explain]=answers[q.dataset.question],f=q.querySelector('[data-output="feedback"]');q.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{f.textContent='';f.removeAttribute('data-result')}));q.querySelector('button').addEventListener('click',()=>{const s=q.querySelector('input:checked');if(!s){f.dataset.result='pending';f.textContent='Choose an answer first.';return}const ok=s.value===correct;f.dataset.result=ok?'correct':'incorrect';f.textContent=(ok?'Correct. ':'Incorrect. ')+explain})});
+bindLessonFeedback('.ht-lesson [data-question]',lessonFeedback["hypothesis-testing"]);

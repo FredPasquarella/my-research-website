@@ -32,6 +32,7 @@ project:
     - assets/interactive/batch-review-math.mjs
     - assets/interactive/batch-review.mjs
     - assets/interactive/batch-review.css
+    - assets/interactive/lesson-feedback.mjs
 website:
   title: "Fred J. Pasquarella"
   search: true

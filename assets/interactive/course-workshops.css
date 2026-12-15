@@ -1,0 +1,19 @@
+/* Shared workshop components. Scoped to the redesigned lessons. */
+.workshop-lesson .workshop-bars{display:grid;gap:.8rem;margin:1rem 0}
+.workshop-lesson .workshop-bar-row{display:grid;grid-template-columns:minmax(0,1fr) 105px;gap:.5rem;align-items:center;margin:.25rem 0;font-size:.9rem}
+.workshop-lesson .workshop-track{display:block;height:18px;background:#eef2f0;border:1px solid #b6c6c4;overflow:hidden}
+.workshop-lesson .workshop-track span{display:block;height:100%;box-sizing:border-box}
+.workshop-lesson .workshop-track .observed{background:#456f76}
+.workshop-lesson .workshop-track .expected{background:#e6d6c7;border:1px solid #8a4a21}
+.workshop-lesson .response-grid{display:grid;gap:.8rem;margin:.9rem 0}
+.workshop-lesson .response-grid label{font-weight:600;display:block}
+.workshop-lesson select{display:block;width:100%;max-width:100%;padding:.45rem;border:1px solid #81969a;border-radius:4px;background:white;color:#26363e;font:inherit}
+.workshop-lesson .response-note{padding:.5rem .7rem;margin:.3rem 0;border-left:3px solid #81969a}
+.workshop-lesson .response-note[data-result="correct"]{background:#edf3f6;border-color:#304d63;color:#304d63}
+.workshop-lesson .response-note[data-result="incorrect"]{background:#fbf2e9;border-color:#8a4a21;color:#8a4a21}
+.workshop-lesson .result-panel{margin:1rem 0;background:#eef4f3;border-left:3px solid #30545b;padding:.8rem}
+.workshop-lesson .review-topic{padding:.7rem 0;border-bottom:1px solid #dadfd9}
+.workshop-lesson .review-topic ul{margin:.35rem 0}
+.workshop-lesson [hidden]{display:none!important}
+.workshop-lesson .graph-preview svg{display:block;width:100%;height:auto;max-width:650px;margin:auto}
+@media(max-width:575px){.workshop-lesson .workshop-bar-row{grid-template-columns:minmax(0,1fr) 90px;font-size:.82rem}}

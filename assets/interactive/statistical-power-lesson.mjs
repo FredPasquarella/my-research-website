@@ -1,3 +1,4 @@
+import {bindInlineFeedback} from './lesson-feedback.mjs';
 import {powerModel,drawStudy,NULL_MEAN} from './statistical-power-math.mjs';
 const root=document.getElementById('power-lesson');
 const modelPct=x=>x>=.9999?'>99.99%':x<=.0001?'<0.01%':`${(100*x).toFixed(2)}%`;
@@ -44,5 +45,4 @@ if(root){
  $('[data-action="reset"]').addEventListener('click',()=>reset());controls.forEach(e=>e.addEventListener('change',()=>reset('Settings changed. Previous studies cleared so the observed rates match the current model.')));render();
  if(typeof ResizeObserver!=='undefined'){let w=0;const o=new ResizeObserver(es=>{const next=Math.round(es[0].contentRect.width);if(next!==w){w=next;chart(model())}});o.observe($('[data-chart="distributions"]'));}
 }
-const answers={prediction:['higher','A larger sample reduces standard error, making a fixed real difference easier to detect.'],errors:['type1','Rejecting a true null is a Type I error. Missing a specified real effect is a Type II error.'],power:['detect','Power is the probability of rejecting the null when a specified alternative is true. It is not the probability that the alternative is true.'],design:['larger','Holding alpha, SD and the real difference fixed, a larger sample increases power.'],tradeoff:['less','A smaller alpha reduces false positives but makes rejection harder, reducing power for a fixed design and specified effect.']};
-document.querySelectorAll('.power-lesson [data-question]').forEach(q=>{const [correct,why]=answers[q.dataset.question],f=q.querySelector('[data-output="feedback"]');q.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{f.textContent='';f.removeAttribute('data-result')}));q.querySelector('button').addEventListener('click',()=>{const selected=q.querySelector('input:checked');if(!selected){f.dataset.result='pending';f.textContent='Choose an answer first.';return}const ok=selected.value===correct;f.dataset.result=ok?'correct':'incorrect';f.textContent=(ok?'Correct. ':'Incorrect. ')+why;});});
+bindInlineFeedback('.power-lesson [data-question]');

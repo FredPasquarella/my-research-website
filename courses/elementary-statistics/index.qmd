@@ -20,7 +20,7 @@ This sequence draws from my **proposed Elementary Statistics (PSYC 210) sample s
 
 ## Learning pathway
 
-The proposed 18-week syllabus is organized here into seven units. The week labels refer to the sample syllabus, not scheduled course dates. All 16 interactive learning resources for Weeks 2–18 are available for instructional review. The eight resources for Weeks 9–18 are marked as working drafts; all materials may be revised.
+The proposed 18-week syllabus is organized here into seven units. The week labels refer to the sample syllabus, not scheduled course dates. All 17 interactive learning resources for Weeks 2–18 are available for instructional review. The nine resources for Weeks 9–18 are marked as working drafts; all materials may be revised.
 
 [Start the interactive learning pathway](lessons/sampling-bias.qmd). Each lesson includes links to the previous and next resource and back to this overview.
 
@@ -200,9 +200,13 @@ Week 16 focuses on integrating methods, analysis selection, effect size, power, 
 
 [Explore Choosing a Statistical Method](lessons/method-selection.qmd)
 
-**Weeks 17–18 interactive lesson (working draft):** Interpret results, communicate uncertainty and limitations, and practice cumulative statistical reasoning.
+**Week 17 interactive lesson (working draft):** Translate statistical output into formal reports and plain-language conclusions, and build informative graphs.
 
-[Explore Communicating Results and Cumulative Review](lessons/interpretation-review.qmd)
+[Explore Communicating Results](lessons/interpretation-review.qmd)
+
+**Week 18 interactive review (working draft):** Complete a 38-question diagnostic and receive study recommendations linked to the concepts and lessons you missed.
+
+[Explore Cumulative Review](lessons/cumulative-review.qmd)
 
 :::
 :::
@@ -223,6 +227,6 @@ The sample syllabus identifies the freely available [OpenStax *Introductory Stat
 
 Browser-based activities will include explanatory text, keyboard-operable controls, and accessible alternatives as appropriate. Course announcements, graded assessments, and student records would remain in Canvas.
 
-<p class="learning-status">Development status: All 16 interactive resources are available for review. The proposed course and lesson narratives remain under development; this is not a currently running course.</p>
+<p class="learning-status">Development status: All 17 interactive resources are available for review. The proposed course and lesson narratives remain under development; this is not a currently running course.</p>
 
 [Return to Teaching & Learning](../../teaching.qmd)

@@ -1,3 +1,4 @@
+import {bindInlineFeedback} from './lesson-feedback.mjs';
 import {
   MODEL_MEAN,
   MODEL_SD,
@@ -284,63 +285,7 @@ if (root) {
   root.querySelector('[data-action="reset"]').addEventListener("click",
     () => reset("Simulation reset. No observations have been drawn."));
 
-  function feedback(target, result, reason = "") {
-    const heading = result === "correct" ? "Correct."
-      : result === "incorrect" ? "Incorrect." : "Choose an answer first.";
-    target.dataset.result = result;
-    target.textContent = heading + (reason ? " " + reason : "");
-  }
-  function clear(target) {
-    target.removeAttribute("data-result");
-    target.textContent = "";
-  }
-
-  root.querySelectorAll('input[name="normal-prediction"]').forEach(input =>
-    input.addEventListener("change", () => clear(prediction)));
-  root.querySelector('[data-action="prediction"]').addEventListener("click", () => {
-    const selected = root.querySelector('input[name="normal-prediction"]:checked');
-    if (!selected) return feedback(prediction, "pending");
-    return feedback(prediction, selected.value === "below50" ? "correct" : "incorrect",
-      selected.value === "below50"
-        ? "Half the scores are below the mean of 50, but only about 7% are above 65."
-        : "For a symmetric normal distribution, 50% are below 50. Only a small upper tail lies above 65.");
-  });
-
-  const answers = Object.freeze({
-    "area": {
-      key: "above",
-      correct: "The shaded area represents P(score > 60) when Above is selected and the threshold is 60.",
-      incorrect: "The chosen side of the threshold determines which scores count. The area represents a probability, not a count.",
-    },
-    "z": {
-      key: "one",
-      correct: "A score of 60 is 10 points above the mean, or one population SD of 10 above it.",
-      incorrect: "Use z = (score minus mean) divided by SD, so (60 minus 50) divided by 10.",
-    },
-    "threshold": {
-      key: "smaller",
-      correct: "As the right-tail cutoff rises, fewer observations are expected to exceed it.",
-      incorrect: "Moving a cutoff farther right leaves less area under the normal curve to its right.",
-    },
-    "frequency": {
-      key: "close",
-      correct: "With many independent draws, the observed percentage generally gets closer to the theoretical probability, though it can fluctuate along the way.",
-      incorrect: "A theoretical probability is a long-run proportion. Repeated random draws are variable and do not match it exactly each time.",
-    },
-  });
-  if (questions) {
-    questions.querySelectorAll("[data-question]").forEach(question => {
-      const answer = answers[question.dataset.question];
-      const response = question.querySelector('[data-output="feedback"]');
-      question.querySelectorAll('input[type="radio"]').forEach(input =>
-        input.addEventListener("change", () => clear(response)));
-      question.querySelector('[data-action="check-answer"]').addEventListener("click", () => {
-        const selected = question.querySelector('input[type="radio"]:checked');
-        if (!selected) return feedback(response, "pending");
-        return feedback(response, selected.value === answer.key ? "correct" : "incorrect",
-          selected.value === answer.key ? answer.correct : answer.incorrect);
-      });
-    });
-  }
   reset("Ready. Choose a threshold and a region, then draw observations.");
 }
+
+bindInlineFeedback('.normal-lesson [data-correct]');

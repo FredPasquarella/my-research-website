@@ -7,15 +7,9 @@ toc-depth: 2
 
 [Elementary Statistics](../index.qmd) / Sampling distributions
 
-## What are we trying to understand?
-
-Imagine repeating the same study many times, each time selecting a new random sample from the same population. You would not get exactly the same sample mean every time. The **sampling distribution of the mean** describes how those means vary across repeated samples.
-
-This optional lesson accompanies Week 6 of the proposed Elementary Statistics sequence. It can also be used as a standalone introduction to sampling distributions.
+## Learning Goals
 
 ::: {.clt-overview}
-
-**Learning goals**
 
 After the activity, you should be able to:
 
@@ -28,22 +22,24 @@ After the activity, you should be able to:
 
 :::
 
-## Make a prediction
+## The Problem
 
-The two populations in this simulation both have a mean of 50 and a standard deviation of 10. For any sample size, we take independent observations from the selected theoretical population and calculate one sample mean.
+Imagine two researchers want to estimate the average attention-test score at the same college. Both randomly sample students, but they report different averages. Does that mean one of them made a mistake?
 
-Before running the simulation, consider what should happen if we increase the number of observations **within each sample** from 5 to 30.
+Even well-designed studies can produce different estimates because they observe different people. How much should we expect those averages to vary, and how does collecting more observations help? The sampling distribution of the mean lets us investigate that question. This optional lesson accompanies Week 6 of the proposed Elementary Statistics sequence.
+
+## Check Your Intuition
 
 ```{=html}
 <link rel="stylesheet" href="../../../assets/interactive/interactive-lessons.css">
 <div id="clt-lab" class="clt-lesson">
-  <fieldset class="clt-question" aria-describedby="clt-prediction-help">
-    <legend>What will happen to the variability of the sample means as sample size increases?</legend>
+  <fieldset class="clt-question" aria-describedby="clt-prediction-help" data-question="prediction" data-correct="smaller">
+    <legend>Suppose several researchers each randomly sample 5 students, and several others each randomly sample 30 from the same population. Which group's averages would you expect to be more consistent from study to study?</legend>
     <p id="clt-prediction-help" class="clt-help">Choose the answer you expect before drawing samples.</p>
-    <label class="clt-choice"><input type="radio" name="clt-prediction" value="smaller"> The sample means will be less variable.</label>
-    <label class="clt-choice"><input type="radio" name="clt-prediction" value="same"> The sample means will have about the same variability.</label>
-    <label class="clt-choice"><input type="radio" name="clt-prediction" value="larger"> The sample means will be more variable.</label>
-    <button type="button" class="clt-btn clt-secondary" data-action="prediction">Check prediction</button>
+    <label class="clt-choice"><input type="radio" name="clt-prediction" value="smaller" data-reason="Averages from 30 people combine more information, so individual high or low scores have less influence and the averages are generally more consistent."> The averages from samples of 30 will be more consistent.</label>
+    <label class="clt-choice"><input type="radio" name="clt-prediction" value="same" data-reason="Both sample sizes draw from the same population, but averaging more observations reduces the variation of the resulting means."> Both groups of averages will be equally consistent.</label>
+    <label class="clt-choice"><input type="radio" name="clt-prediction" value="larger" data-reason="The population does not become more variable when we collect more observations. The average of 30 observations fluctuates less than the average of 5."> The averages from samples of 5 will be more consistent.</label>
+    <button type="button" class="clt-btn clt-secondary" data-action="prediction">Check intuition</button>
     <p class="clt-feedback" data-output="prediction-feedback" role="status" aria-live="polite"></p>
   </fieldset>
 
@@ -119,14 +115,14 @@ Before running the simulation, consider what should happen if we increase the nu
 <script type="module" src="../../../assets/interactive/sampling-distributions.mjs"></script>
 ```
 
-## Interpret what you find
+## Interpret What You Find
 
 Try two comparisons and note what you observe:
 
 1. Choose the **right-skewed population** and draw 1,000 samples with **n = 2**, then again with **n = 30**. How do the shape and spread of the sample means change?
-2. Compare the observed SD of the sample means with the theoretical standard error. Then switch the population shape while keeping n fixed. What changes, and what stays the same?
+2. Compare the **observed SD of the sample means** with the **theoretical standard error**. Then **switch the population shape** while keeping n fixed. What changes, and what stays the same?
 
-## What is the central limit theorem saying?
+## What Is It Telling Us?
 
 The central limit theorem describes why a sampling distribution of means can become approximately normal as sample size increases, even when the original population is not normally distributed. The required sample size depends on the population's shape and the purpose of the approximation. A sample size of 30 is a common teaching example, not a universal cutoff.
 
@@ -142,44 +138,44 @@ In this simulation, the population standard deviation is 10, so the standard err
 
 The population graph shows individual values. The sampling distribution graph shows averages from repeated samples. The central limit theorem concerns the latter.
 
-## Check your understanding
+## Check Your Understanding
 
 These four questions revisit the learning goals. Select one answer for each, then check your response. Your answers stay in your browser.
 
 ```{=html}
 <section id="clt-knowledge-check" class="clt-lesson" aria-label="Four learning goal review questions">
-  <fieldset class="clt-question" data-question="distribution">
+  <fieldset class="clt-question" data-question="distribution" data-correct="means">
     <legend>1. What does the histogram of sample means represent?</legend>
-    <label class="clt-choice"><input type="radio" name="clt-check-distribution" value="observations"> Individual observations from the population</label>
-    <label class="clt-choice"><input type="radio" name="clt-check-distribution" value="means"> One mean from each repeated random sample</label>
-    <label class="clt-choice"><input type="radio" name="clt-check-distribution" value="errors"> Mistakes made when sampling</label>
+    <label class="clt-choice"><input type="radio" name="clt-check-distribution" value="observations" data-reason="The population graph shows individual values. The sampling histogram uses one average per sample."> Individual observations from the population</label>
+    <label class="clt-choice"><input type="radio" name="clt-check-distribution" value="means" data-reason="Each repeated sample contributes exactly one sample mean to this histogram."> One mean from each repeated random sample</label>
+    <label class="clt-choice"><input type="radio" name="clt-check-distribution" value="errors" data-reason="Variation among sample means is expected even with flawless random sampling; the histogram is not a record of mistakes."> Mistakes made when sampling</label>
     <button type="button" class="clt-btn clt-secondary" data-action="knowledge-check">Check answer</button>
     <p class="clt-feedback" data-output="check-feedback" role="status" aria-live="polite"></p>
   </fieldset>
 
-  <fieldset class="clt-question" data-question="sample-size">
+  <fieldset class="clt-question" data-question="sample-size" data-correct="less">
     <legend>2. If sample size increases from 5 to 30, what usually happens across repeated samples?</legend>
-    <label class="clt-choice"><input type="radio" name="clt-check-sample-size" value="less"> The sample means become less variable.</label>
-    <label class="clt-choice"><input type="radio" name="clt-check-sample-size" value="same"> The sample means have the same variability.</label>
-    <label class="clt-choice"><input type="radio" name="clt-check-sample-size" value="more"> The sample means become more variable.</label>
+    <label class="clt-choice"><input type="radio" name="clt-check-sample-size" value="less" data-reason="Increasing sample size reduces standard error, so sample means cluster more tightly around the population mean."> The sample means become less variable.</label>
+    <label class="clt-choice"><input type="radio" name="clt-check-sample-size" value="same" data-reason="The underlying population spread stays fixed, but the spread of sample averages decreases with n."> The sample means have the same variability.</label>
+    <label class="clt-choice"><input type="radio" name="clt-check-sample-size" value="more" data-reason="More observations give a more stable average; the standard error decreases rather than increases."> The sample means become more variable.</label>
     <button type="button" class="clt-btn clt-secondary" data-action="knowledge-check">Check answer</button>
     <p class="clt-feedback" data-output="check-feedback" role="status" aria-live="polite"></p>
   </fieldset>
 
-  <fieldset class="clt-question" data-question="standard-error">
+  <fieldset class="clt-question" data-question="standard-error" data-correct="se">
     <legend>3. After drawing many samples, what should the observed SD of the sample means approach?</legend>
-    <label class="clt-choice"><input type="radio" name="clt-check-standard-error" value="population-sd"> The population SD of 10</label>
-    <label class="clt-choice"><input type="radio" name="clt-check-standard-error" value="se"> The theoretical standard error of 10 divided by the square root of n</label>
-    <label class="clt-choice"><input type="radio" name="clt-check-standard-error" value="population-mean"> The population mean of 50</label>
+    <label class="clt-choice"><input type="radio" name="clt-check-standard-error" value="population-sd" data-reason="Ten is the SD of individual scores. The spread of averages is smaller when n exceeds one."> The population SD of 10</label>
+    <label class="clt-choice"><input type="radio" name="clt-check-standard-error" value="se" data-reason="The SD of repeated means approaches the theoretical standard error, population SD divided by square root of n."> The theoretical standard error of 10 divided by the square root of n</label>
+    <label class="clt-choice"><input type="radio" name="clt-check-standard-error" value="population-mean" data-reason="Fifty describes the center of the sampling distribution, not its spread."> The population mean of 50</label>
     <button type="button" class="clt-btn clt-secondary" data-action="knowledge-check">Check answer</button>
     <p class="clt-feedback" data-output="check-feedback" role="status" aria-live="polite"></p>
   </fieldset>
 
-  <fieldset class="clt-question" data-question="clt">
+  <fieldset class="clt-question" data-question="clt" data-correct="means-normal">
     <legend>4. For a right-skewed population, what can happen as sample size increases?</legend>
-    <label class="clt-choice"><input type="radio" name="clt-check-clt" value="population-normal"> The original population becomes normal.</label>
-    <label class="clt-choice"><input type="radio" name="clt-check-clt" value="means-normal"> The sampling distribution of means becomes more approximately normal.</label>
-    <label class="clt-choice"><input type="radio" name="clt-check-clt" value="no-change"> Neither distribution can change shape.</label>
+    <label class="clt-choice"><input type="radio" name="clt-check-clt" value="population-normal" data-reason="Sampling and averaging do not change the shape of the original population."> The original population becomes normal.</label>
+    <label class="clt-choice"><input type="radio" name="clt-check-clt" value="means-normal" data-reason="The sampling distribution of means tends toward a normal shape as sample size increases under the theorem's conditions."> The sampling distribution of means becomes more approximately normal.</label>
+    <label class="clt-choice"><input type="radio" name="clt-check-clt" value="no-change" data-reason="The original population remains skewed, but the distribution of averages can become more nearly normal."> Neither distribution can change shape.</label>
     <button type="button" class="clt-btn clt-secondary" data-action="knowledge-check">Check answer</button>
     <p class="clt-feedback" data-output="check-feedback" role="status" aria-live="polite"></p>
   </fieldset>
@@ -188,10 +184,14 @@ These four questions revisit the learning goals. Select one answer for each, the
 
 All calculations and responses stay in your browser. Nothing is submitted or stored by this activity.
 
+## Key Takeaway
+
+Different random samples can give different estimates without anyone making a mistake. A sampling distribution describes the variation of a statistic across repeated samples, not the spread of the individual data. Standard error quantifies that variation; more independent observations make averages more precise. The central limit theorem helps explain why the distribution of averages can approach normality. These ideas provide the foundation for confidence intervals and hypothesis testing.
+
 [Back to Elementary Statistics](../index.qmd)
 
 ---
 
-**Lesson 5 of 16** · [All lessons](../index.qmd)
+**Lesson 5 of 17** · [All lessons](../index.qmd)
 
 [Previous: Conditional Probability and Independence](conditional-probability.qmd) · [Next: Confidence Intervals and Coverage](confidence-intervals.qmd)

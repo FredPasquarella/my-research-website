@@ -146,3 +146,19 @@ export const lessonFeedback = {
     }
   }
 };
+
+/** Bind a question with a correct option and an explanation on each radio. */
+export function bindInlineFeedback(selector,doc=document) {
+  for (const q of doc.querySelectorAll(selector)) {
+    const f=q.querySelector('.clt-feedback'),correct=q.dataset.correct;
+    const inputs=[...q.querySelectorAll('input[type="radio"]')];
+    if (!f || !inputs.some(i=>i.value===correct) || inputs.some(i=>!i.dataset.reason)) throw new Error('Incomplete inline feedback: '+q.dataset.question);
+    for(const i of inputs)i.addEventListener('change',()=>{f.textContent='';f.removeAttribute('data-result');});
+    q.querySelector('button').addEventListener('click',()=>{
+      const chosen=q.querySelector('input:checked');
+      if(!chosen){f.dataset.result='pending';f.textContent='Choose an answer first.';return;}
+      const ok=chosen.value===correct;f.dataset.result=ok?'correct':'incorrect';
+      f.textContent=(ok?'Correct. ':'Incorrect. ')+chosen.dataset.reason;
+    });
+  }
+}

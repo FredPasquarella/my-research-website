@@ -160,21 +160,26 @@ const browser = readFileSync(
 );
 
 test("Week 5 lesson aligns four objectives with end-of-lesson questions", () => {
-  const goals = lesson.split("**Learning goals**")[1]?.split("**Before starting:**")[0] ?? "";
+  const goals = lesson.split("## Learning Goals")[1]?.split("**Before starting:**")[0] ?? "";
   assert.equal((goals.match(/^\d\. /gm) || []).length, 4);
-  const ids = [...lesson.matchAll(/data-question="([^"]+)"/g)].map(m => m[1]);
+  const ids = [...lesson.slice(lesson.indexOf("## Check Your Understanding")).matchAll(/data-question="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(ids, ["area", "z", "threshold", "frequency"]);
-  assert.ok(lesson.indexOf("## Check your understanding") >
-    lesson.indexOf("## What is the normal model telling us?"));
+  assert.ok(lesson.indexOf("## Check Your Understanding") >
+    lesson.indexOf("## What Is It Telling Us?"));
   assert.equal((lesson.match(/data-action="check-answer"/g) || []).length, 4);
   // Prediction, activity status, histogram summary, and four question responses.
   assert.equal((lesson.match(/aria-live="polite"/g) || []).length, 7);
 });
 
 test("feedback reuses explicit theme labels and separate correct/incorrect responses", () => {
-  assert.match(browser, /"Correct\."/);
-  assert.match(browser, /"Incorrect\."/);
-  assert.match(browser, /feedback\(response, selected\.value === answer\.key \? "correct" : "incorrect"/);
+  const feedback=readFileSync(new URL("../assets/interactive/lesson-feedback.mjs",import.meta.url),"utf8");
+  assert.match(browser,/bindInlineFeedback\(/);
+  assert.match(feedback,/'Correct\. '/);
+  assert.match(feedback,/'Incorrect\. '/);
+  assert.match(feedback,/chosen\.dataset\.reason/);
+  for (const [field] of lesson.matchAll(/<fieldset[^>]*data-question="[^"]+"[^>]*>[\s\S]*?<\/fieldset>/g)) {
+    assert.equal(new Set([...field.matchAll(/data-reason="([^"]+)"/g)].map(m=>m[1])).size,3);
+  }
   assert.match(lesson, /normal-probability-lesson\.mjs/);
   assert.match(lesson, /normal-probability-lesson\.css/);
   assert.match(lesson, /normal-probability-check/);

@@ -1,8 +1,9 @@
+import {bindInlineFeedback} from './lesson-feedback.mjs';
 import {makeTable,evaluate,isIndependent,drawCategory,QUERIES} from './conditional-probability-math.mjs';
 const root=document.getElementById('cp-lesson');
 const percent=p=>p===null?'Undefined':(p*100).toFixed(1)+'%';
 const decimal=p=>p===null?'Undefined':p.toFixed(3);
-const labels=['Attended and met criterion','Attended and did not meet criterion','Did not attend and met criterion','Did not attend and did not meet criterion'];
+const labels=['Attended and passed test','Attended and did not pass test','Did not attend and passed test','Did not attend and did not pass test'];
 if(root){
  const $=s=>root.querySelector(s),out=(k,v)=>{$(`[data-output="${k}"]`).textContent=v;};
  const overlap=$('#cp-overlap'),query=$('#cp-query');let observed=[0,0,0,0],latest=null;const limit=20000;
@@ -21,5 +22,4 @@ if(root){
  overlap.addEventListener('input',()=>clear('Overlap changed. Previous draws cleared to match the new population.'));query.addEventListener('change',()=>{render();out('status','Probability question changed. Existing draws reclassified.');});
  root.querySelectorAll('[data-overlap]').forEach(b=>b.addEventListener('click',()=>{overlap.value=b.dataset.overlap;clear('Population scenario changed. Previous draws cleared.');}));root.querySelectorAll('[data-draw]').forEach(b=>b.addEventListener('click',()=>draw(Number(b.dataset.draw))));$('[data-action="reset"]').addEventListener('click',()=>clear());render();
 }
-const answers={prediction:['40','Conditioning on workshop attendance restricts the denominator to the 40 students who attended.'],conditional:['75','There are 30 students meeting the criterion among the 40 who attended: 30/40 = 75%.'],direction:['50','P(A | B) restricts the denominator to the 50 students meeting the criterion. The overlap is still 30.'],independence:['20','Independence requires P(A and B) = P(A) × P(B) = .40 × .50 = .20; that is 20 of 100.'],exclusive:['no','Mutually exclusive events cannot both occur. Since both marginal probabilities are positive, their intersection of zero is not the product .20.']};
-document.querySelectorAll('.cp-lesson [data-question]').forEach(q=>{const [correct,why]=answers[q.dataset.question],f=q.querySelector('[data-output="feedback"]');q.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{f.textContent='';f.removeAttribute('data-result');}));q.querySelector('button').addEventListener('click',()=>{const s=q.querySelector('input:checked');if(!s){f.dataset.result='pending';f.textContent='Choose an answer first.';return;}const ok=s.value===correct;f.dataset.result=ok?'correct':'incorrect';f.textContent=(ok?'Correct. ':'Incorrect. ')+why;});});
+bindInlineFeedback('.cp-lesson [data-question]');

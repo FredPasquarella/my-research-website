@@ -1,3 +1,4 @@
+import {bindInlineFeedback} from './lesson-feedback.mjs';
 import {tDensity,tP,tCritical,describe,oneSample,paired,welch,example} from './t-tests-math.mjs';
 const root=document.getElementById('tt-lesson');
 const fmt=v=>v.toFixed(2),fp=p=>p<.0001?p.toExponential(2):p.toFixed(4);
@@ -26,5 +27,4 @@ if(root){
  }
  for(const el of [df,alpha,method,pattern])el.addEventListener('change',render);delta.addEventListener('input',render);$('[data-action="reset"]').addEventListener('click',()=>{df.value='5';alpha.value='.05';method.value='paired';delta.value='3';pattern.value='aligned';render();});render();if(typeof ResizeObserver!=='undefined'){let w=0;const o=new ResizeObserver(es=>{const next=Math.round(es[0].contentRect.width);if(next!==w){w=next;render();}});o.observe($('[data-chart="distribution"]'));}
 }
-const answers={prediction:['wider','Estimating variability from a small sample adds uncertainty. The t distribution has heavier tails and a larger critical value than the normal distribution.'],tails:['heavy','With fewer degrees of freedom, the t distribution has heavier tails; as df increases it approaches the standard normal.'],choice:['paired','The same students are measured twice. Analyze their within-person differences with a paired t-test.'],precision:['difference','The paired test uses the variability of the within-person differences, not the two marginal SDs separately.'],decision:['insufficient','Failure to reject means insufficient evidence against the null under the model, not proof that the means are equal.']};
-document.querySelectorAll('.tt-lesson [data-question]').forEach(q=>{const [correct,why]=answers[q.dataset.question],f=q.querySelector('[data-output="feedback"]');q.querySelectorAll('input').forEach(i=>i.addEventListener('change',()=>{f.textContent='';f.removeAttribute('data-result');}));q.querySelector('button').addEventListener('click',()=>{const selected=q.querySelector('input:checked');if(!selected){f.dataset.result='pending';f.textContent='Choose an answer first.';return;}const ok=selected.value===correct;f.dataset.result=ok?'correct':'incorrect';f.textContent=(ok?'Correct. ':'Incorrect. ')+why;});});
+bindInlineFeedback('.tt-lesson [data-question]');

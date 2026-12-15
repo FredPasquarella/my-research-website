@@ -1,26 +1,118 @@
 ---
 title: "Chi-Square Tests"
 subtitle: "Elementary Statistics | Week 13"
-toc: false
+toc: true
+toc-depth: 2
 ---
 
 [Elementary Statistics](../index.qmd) / Chi-Square Tests
 
 **Working draft:** This learning resource is available for instructional review and may be revised.
 
-[Learning goals](#learning-goals) · [Explore](#explore) · [Interpret](#interpret) · [Explanation](#explanation) · [Knowledge check](#knowledge-check)
-
 ~~~{=html}
 <link rel="stylesheet" href="../../../assets/interactive/interactive-lessons.css">
 <link rel="stylesheet" href="../../../assets/interactive/batch-review.css">
-<div class="clt-lesson batch-lesson" data-lesson="chi"><h2 id="learning-goals">What are we trying to understand?</h2><p><strong>How different are observed counts from the counts we would expect under a null model?</strong></p><p>Return to the workshop example from conditional probability. Now imagine the counts are a sample of 100 independent observations rather than a known population. Compare a test of independence with a goodness-of-fit test against specified category proportions.</p><div class="clt-overview"><strong>Learning goals</strong><ol><li>Compute expected counts under the null.</li><li>Explain how each cell contributes to the chi-square statistic.</li><li>Distinguish independence and goodness-of-fit questions.</li><li>Interpret the p-value and expected-count condition.</li></ol></div><h2 id="explore">Make a prediction and explore</h2><section class="clt-simulator"><p>Predict which setting produces χ² = 0.</p><div class="controls"><div><label for="mode">Research question</label><select id="mode"><option value="ind">Independence (2 × 2 table)</option><option value="gof">Goodness of fit (three categories)</option></select></div><div><label for="shift"><span id="shift-label">Students in both categories</span>: <output id="shift-v">30</output></label><input id="shift" type="range" min="0" max="40" step="1" value="30"></div></div><p id="null"></p><div class="metrics"><div class="metric"><span>χ² statistic</span><strong id="chi">—</strong></div><div class="metric"><span>Degrees of freedom</span><strong id="df">—</strong></div><div class="metric"><span>p-value</span><strong id="p">—</strong></div></div><div id="chart" class="plot"></div><p class="note">Dark bars: observed. Light bars: expected under H₀. Counts are also shown below.</p><table class="data-table"><caption>Cell-by-cell comparison</caption><thead><tr><th scope="col">Category</th><th scope="col">Observed</th><th scope="col">Expected</th><th scope="col">Contribution</th></tr></thead><tbody id="chi-table"></tbody></table><p id="decision" role="status"></p><p class="note">Expected counts are at least 20 in both scenarios. Illustrative tables are constructed, not actual research findings.</p></section><h2 id="interpret">Interpret what you find</h2><ol><li>Select independence and set the overlap to 20. Verify every observed count equals its expected count.</li><li>Compare overlap 10 and 30. Why are the chi-square statistics equal?</li><li>Select goodness of fit, set the shift to zero, then move away from zero. Identify the largest cell contribution.</li><li>Explain why independence is a population hypothesis and why a finite sample need not match expected counts exactly.</li></ol><h2 id="explanation">What is the method telling us?</h2><div class="formula">χ² = Σ (observed − expected)² / expected<br>Independence: expected = row total × column total / grand total; df = (rows − 1)(columns − 1)<br>Goodness of fit: expected = n × hypothesized category probability; df = categories − 1 when probabilities are fully specified</div><p>The chi-square statistic is nonnegative and uses the upper tail. A large discrepancy is evidence against the null, not proof of causation. The usual chi-square approximation assumes independent observations and sufficiently large expected counts (a common introductory rule is at least five per cell). Goodness of fit compares one variable with a specified distribution; independence compares two categorical variables.</p><h2 id="knowledge-check">Check your understanding</h2><p>Choose an answer, then check your reasoning. Responses stay in your browser.</p><fieldset class="clt-question" data-question data-correct="1" data-why="Multiply the row and column totals and divide by the grand total."><legend>Under independence, expected counts come from what?</legend><label class="clt-choice"><input type="radio" name="q0" value="0"> Observed cell count alone</label><label class="clt-choice"><input type="radio" name="q0" value="1"> Row and column totals and grand total</label><label class="clt-choice"><input type="radio" name="q0" value="2"> The largest cell</label><button class="clt-btn clt-secondary" type="button">Check answer</button><p class="clt-feedback" role="status" aria-live="polite"></p></fieldset><fieldset class="clt-question" data-question data-correct="0" data-why="Every squared discrepancy is zero."><legend>When all observed counts match expected counts, χ² is what?</legend><label class="clt-choice"><input type="radio" name="q1" value="0"> Zero</label><label class="clt-choice"><input type="radio" name="q1" value="1"> One</label><label class="clt-choice"><input type="radio" name="q1" value="2"> Negative</label><button class="clt-btn clt-secondary" type="button">Check answer</button><p class="clt-feedback" role="status" aria-live="polite"></p></fieldset><fieldset class="clt-question" data-question data-correct="1" data-why="Goodness of fit tests a specified categorical distribution."><legend>Which test compares three observed categories with fixed probabilities?</legend><label class="clt-choice"><input type="radio" name="q2" value="0"> Paired t-test</label><label class="clt-choice"><input type="radio" name="q2" value="1"> Chi-square goodness of fit</label><label class="clt-choice"><input type="radio" name="q2" value="2"> Correlation</label><button class="clt-btn clt-secondary" type="button">Check answer</button><p class="clt-feedback" role="status" aria-live="polite"></p></fieldset><fieldset class="clt-question" data-question data-correct="2" data-why="Association does not establish causation."><legend>A significant independence test proves what?</legend><label class="clt-choice"><input type="radio" name="q3" value="0"> One variable causes the other</label><label class="clt-choice"><input type="radio" name="q3" value="1"> The sample contains a perfect relationship</label><label class="clt-choice"><input type="radio" name="q3" value="2"> Evidence of association under the model</label><button class="clt-btn clt-secondary" type="button">Check answer</button><p class="clt-feedback" role="status" aria-live="polite"></p></fieldset><p class="note">Textbook connection: OpenStax Introductory Statistics 2e, Chapter 11 (chi-square distribution).</p></div>
-<script type="module" src="../../../assets/interactive/batch-review.mjs"></script>
+<link rel="stylesheet" href="../../../assets/interactive/course-workshops.css">
 ~~~
+
+## Learning Goals
+
+1. Explain the difference between observed and expected categorical counts.
+2. Distinguish a goodness-of-fit question from a test of independence.
+3. Interpret the chi-square statistic as a measure of discrepancy and its p-value as evidence under a null model.
+4. Examine assumptions and interpret association without assuming causation.
+
+**Before starting:** Review conditional probability, independence, and hypothesis testing.
+
+## The Problem
+
+Imagine a college wants to know which of three student-support services students would prefer. If all three services are equally popular, we would expect roughly the same number of students to choose each one. Instead, in a hypothetical survey of 120 students, 60 choose tutoring, 35 choose academic advising, and 25 choose study workshops.
+
+Do those differences provide evidence of unequal preferences, or could they arise through ordinary sampling variation?
+
+Now consider a different question: are students who attend a study-skills workshop more likely to pass an attention test? In both problems, we have categories rather than numerical scores to average. We need a way to compare **what we observed** with **what we would expect if our starting assumption were true**.
+
+## Check Your Intuition
+
+~~~{=html}
+<div class="clt-lesson batch-lesson workshop-lesson" data-workshop="chi">
+<fieldset class="clt-question" data-question="chi-intuition" data-correct="2"><legend>Suppose 120 students choose one of three services, and all services are equally popular. Which survey result would make you question that assumption most?</legend><label class="clt-choice"><input type="radio" name="chi-intuition" value="0" data-reason="Equal observed counts match the expectation of 40 per service exactly."> 40, 40, and 40 students</label><label class="clt-choice"><input type="radio" name="chi-intuition" value="1" data-reason="These counts differ only slightly from the expected 40 per service, a pattern easily compatible with ordinary sampling variation."> 41, 39, and 40 students</label><label class="clt-choice"><input type="radio" name="chi-intuition" value="2" data-reason="These counts differ substantially from the equal-popularity expectation. The chi-square test helps quantify how unusual the discrepancy would be."> 60, 35, and 25 students</label><button class="clt-btn clt-secondary" type="button">Check intuition</button><p class="clt-feedback" role="status" aria-live="polite"></p></fieldset>
+<section class="clt-simulator" aria-labelledby="gof-title">
+<h2 id="gof-title">Activity 1: Are the services equally popular?</h2>
+<p>Each of 120 independently sampled students chooses exactly one service. Begin with the observed counts from the problem. If the three services are equally popular in the population, the expected count for each is 120 ÷ 3 = 40.</p>
+<div class="controls"><div><label for="gof-a">Students choosing tutoring: <output id="gof-a-value">60</output></label><input id="gof-a" type="range" min="0" max="120" value="60" step="1"></div><div><label for="gof-b">Students choosing advising: <output id="gof-b-value">35</output></label><input id="gof-b" type="range" min="0" max="60" value="35" step="1"></div></div>
+<p>The remaining students choose study workshops: <strong id="gof-c-value">25</strong>. Total stays at 120.</p>
+<div class="clt-action-row"><button type="button" class="clt-btn clt-secondary" id="gof-equal">Equal counts (40, 40, 40)</button><button type="button" class="clt-btn clt-secondary" id="gof-reset">Starting example</button></div>
+<div id="gof-bars" class="workshop-bars" aria-hidden="true"></div>
+<p class="note">Dark bars are observed counts; outlined bars are expected counts. All bars use the same count scale.</p>
+<table class="data-table"><caption>Observed and expected counts, with contributions to the chi-square statistic</caption><thead><tr><th scope="col">Service</th><th scope="col">Observed</th><th scope="col">Expected</th><th scope="col">Contribution</th></tr></thead><tbody id="gof-table"></tbody></table>
+<div class="metrics"><div class="metric"><span>Chi-square statistic</span><strong id="gof-stat">—</strong></div><div class="metric"><span>Degrees of freedom</span><strong>2</strong></div><div class="metric"><span>p-value</span><strong id="gof-p">—</strong></div></div>
+<p id="gof-result" role="status" aria-live="polite"></p>
+<p class="note">The counts are constructed examples; the test illustrates inference under the assumption of independent random observations.</p>
+</section>
+<section class="clt-simulator" aria-labelledby="ind-title">
+<h2 id="ind-title">Activity 2: Is workshop attendance associated with passing?</h2>
+<p>Return to the conditional probability example, but now treat the 100 students as a hypothetical independent random sample. Forty attended a workshop and 50 passed the attention test. If attendance and passing were unrelated, what would we expect the passing rate to be in each group?</p>
+<div class="controls"><div><label for="ind-both">Attended and passed: <output id="ind-both-value">30</output></label><input id="ind-both" type="range" min="0" max="40" value="30" step="1"></div></div>
+<div class="clt-action-row"><button class="clt-btn clt-secondary" type="button" id="ind-equal">Equal passing rates</button><button class="clt-btn clt-secondary" type="button" id="ind-reset">Starting example</button></div>
+<p>The total number attending (40) and passing (50) stay fixed. Moving the slider redistributes the students between cells.</p>
+<h3>First compare the passing rates</h3><div id="ind-rates" class="workshop-bars" aria-hidden="true"></div>
+<p id="ind-rate-text" role="status" aria-live="polite"></p>
+<h3>Then compare observed and expected counts</h3>
+<table class="data-table"><caption>Contingency table: observed count (expected count under independence)</caption><thead><tr><th scope="col">Workshop</th><th scope="col">Passed</th><th scope="col">Did not pass</th><th scope="col">Total</th></tr></thead><tbody id="ind-table"></tbody></table>
+<table class="data-table"><caption>Contributions to chi-square</caption><thead><tr><th scope="col">Group and outcome</th><th scope="col">Observed</th><th scope="col">Expected</th><th scope="col">Contribution</th></tr></thead><tbody id="ind-parts"></tbody></table>
+<div class="metrics"><div class="metric"><span>Chi-square statistic</span><strong id="ind-stat">—</strong></div><div class="metric"><span>Degrees of freedom</span><strong>1</strong></div><div class="metric"><span>p-value</span><strong id="ind-p">—</strong></div></div><p id="ind-result" role="status" aria-live="polite"></p>
+<p class="note">Expected counts describe the fitted null model, not guaranteed sample counts. Inference requires an appropriate sampling design and independent observations.</p>
+</section></div>
+~~~
+
+## Interpret What You Find
+
+1. Start with **60, 35, and 25** students choosing the three services. Identify which category contributes most to the statistic. Select **equal counts**, then compare the statistic and p-value.
+2. Return to the starting example. Redistribute students to make the observed counts closer to **40 per service**. What happens to the discrepancy and p-value?
+3. In Activity 2, compare **30 attended and passed** with **20 attended and passed**. Compare passing rates, observed counts, and expected counts.
+4. Compare **10 and 30 attended and passed**. The direction of association reverses, yet the chi-square statistic is the same. Why does squaring the discrepancies remove their signs?
+
+**Think about it:** If a significant difference in passing rates is observed, what other factors could explain it?
+
+## What Is It Telling Us?
+
+Both tests ask whether categorical counts differ more than we would expect by chance under a particular null model. Goodness of fit compares one categorical variable with specified proportions. Independence compares two categorical variables, using the overall proportions to calculate expected counts for each combination. Squaring the differences prevents positive and negative discrepancies from canceling, and dividing by expected counts puts them on a comparable scale.
+
+::: {.callout-note appearance="simple" title="How We Calculate Chi-Square"}
+
+$$
+\chi^2=\sum\frac{(O-E)^2}{E}
+$$
+
+For goodness of fit, expected count = sample size × hypothesized proportion. For independence, expected count = row total × column total / grand total. Degrees of freedom are categories minus one for fully specified proportions, or (rows − 1)(columns − 1) for independence.
+
+:::
+
+A larger chi-square statistic means a larger discrepancy. The p-value is the upper-tail probability of a statistic at least that large under the null reference distribution. The chi-square approximation assumes independent observations and adequately large expected counts; all expected counts in these activities are at least 20. These constructed examples illustrate calculations rather than evidence from a real study.
+
+## Check Your Understanding
+
+~~~{=html}
+<div class="clt-lesson batch-lesson workshop-lesson" id="chi-knowledge-check">
+<fieldset class="clt-question" data-question="chi-expected" data-correct="1"><legend>A survey of 120 students tests whether three services are equally popular. What count should we expect for tutoring?</legend><label class="clt-choice"><input type="radio" name="chi-expected" value="0" data-reason="The observed count comes from the data; the expected count comes from the null model."> The observed tutoring count</label><label class="clt-choice"><input type="radio" name="chi-expected" value="1" data-reason="Equal popularity gives each service probability one third, so 120 × 1/3 = 40."> 40</label><label class="clt-choice"><input type="radio" name="chi-expected" value="2" data-reason="120 is the total across all three services, not the expected count for one."> 120</label><button class="clt-btn clt-secondary" type="button">Check answer</button><p class="clt-feedback" role="status" aria-live="polite"></p></fieldset>
+<fieldset class="clt-question" data-question="chi-zero" data-correct="0"><legend>If observed and expected counts agree in every category, what is the chi-square statistic?</legend><label class="clt-choice"><input type="radio" name="chi-zero" value="0" data-reason="Each observed-minus-expected difference is zero, so every contribution is zero."> Zero</label><label class="clt-choice"><input type="radio" name="chi-zero" value="1" data-reason="The statistic is not a ratio with a default of one; it sums squared discrepancies divided by expected counts."> One</label><label class="clt-choice"><input type="radio" name="chi-zero" value="2" data-reason="Every contribution is nonnegative because the discrepancy is squared and expected counts are positive."> Negative</label><button class="clt-btn clt-secondary" type="button">Check answer</button><p class="clt-feedback" role="status" aria-live="polite"></p></fieldset>
+<fieldset class="clt-question" data-question="chi-test" data-correct="1"><legend>A researcher records whether students attended a workshop and whether they passed. What question can chi-square independence address?</legend><label class="clt-choice"><input type="radio" name="chi-test" value="0" data-reason="A mean comparison requires numerical scores; here the data are categorical outcomes."> Whether mean numerical test scores differ</label><label class="clt-choice"><input type="radio" name="chi-test" value="1" data-reason="The test compares observed joint counts with expected counts if attendance and passing are independent."> Whether the two categorical variables are associated</label><label class="clt-choice"><input type="radio" name="chi-test" value="2" data-reason="An association test cannot rule out confounding or establish a causal effect."> Whether attending necessarily caused passing</label><button class="clt-btn clt-secondary" type="button">Check answer</button><p class="clt-feedback" role="status" aria-live="polite"></p></fieldset>
+<fieldset class="clt-question" data-question="chi-interpret" data-correct="2"><legend>A significant test of independence supports which conclusion?</legend><label class="clt-choice"><input type="radio" name="chi-interpret" value="0" data-reason="Significance does not imply a perfect association or guarantee an individual outcome."> Every attendee passes</label><label class="clt-choice"><input type="radio" name="chi-interpret" value="1" data-reason="Practical importance depends on the size and context of the association, not simply the p-value."> The association is necessarily practically important</label><label class="clt-choice"><input type="radio" name="chi-interpret" value="2" data-reason="A significant discrepancy provides evidence against independence under the assumptions, without establishing causation."> The data provide evidence against independence under the model</label><button class="clt-btn clt-secondary" type="button">Check answer</button><p class="clt-feedback" role="status" aria-live="polite"></p></fieldset>
+</div>
+<script type="module" src="../../../assets/interactive/chi-square-lesson.mjs"></script>
+~~~
+
+## Key Takeaway
+
+Chi-square tests help researchers assess whether categorical patterns differ from a specified expectation. Start by asking what the counts would look like if the null model were true. Examine the actual category proportions, the discrepancies, the assumptions, and the substantive context rather than relying on the p-value alone. A significant association does not necessarily imply a strong or causal relationship.
+
+Textbook connection: OpenStax *Introductory Statistics 2e*, Chapter 11.
 
 [Back to Elementary Statistics](../index.qmd)
 
 ---
 
-**Lesson 12 of 16** · [All lessons](../index.qmd)
+**Lesson 12 of 17** · [All lessons](../index.qmd)
 
 [Previous: Assumptions and Analysis Sensitivity](assumptions.qmd) · [Next: Correlation and Scatterplots](correlation.qmd)

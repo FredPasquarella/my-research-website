@@ -7,15 +7,9 @@ toc-depth: 2
 
 [Elementary Statistics](../index.qmd) / Normal probability
 
-## What does a probability tell us?
-
-Suppose scores on a **hypothetical attention test** follow a normal distribution with a mean of 50 and a standard deviation of 10. What fraction of scores would you expect to be above 60? If we randomly generated many scores, would the observed fraction match that prediction?
-
-This optional activity focuses on **normal probabilities and the connection between probability and repeated observations**, part of Week 5 in the proposed Elementary Statistics course. Conditional probability and independence will receive separate instruction.
+## Learning Goals
 
 ::: {.normal-overview}
-
-**Learning goals**
 
 After this activity, you should be able to:
 
@@ -28,21 +22,25 @@ After this activity, you should be able to:
 
 :::
 
-## Make a prediction
+## The Problem
 
-In this model, which event is more likely: a score **below 50** or a score **above 65**? Choose an answer before exploring the curve.
+Suppose scores on a **hypothetical attention test** follow a normal distribution with a mean of 50 and a standard deviation of 10. If we randomly generated 100 attention-test scores, how many would you expect to find above 60? Would the observed number match your prediction exactly?
+
+A probability model gives us a way to anticipate how common or unusual particular scores might be. This optional activity explores normal probabilities and repeated observations in Week 5 of the proposed Elementary Statistics course.
+
+## Check Your Intuition
 
 ~~~{=html}
 <link rel="stylesheet" href="../../../assets/interactive/interactive-lessons.css">
 <link rel="stylesheet" href="../../../assets/interactive/normal-probability-lesson.css">
 
 <div id="normal-probability-activity" class="clt-lesson normal-lesson">
-  <fieldset class="clt-question">
-    <legend>Which event is more likely?</legend>
-    <label class="clt-choice"><input type="radio" name="normal-prediction" value="below50"> A randomly drawn score is below 50.</label>
-    <label class="clt-choice"><input type="radio" name="normal-prediction" value="above65"> A randomly drawn score is above 65.</label>
-    <label class="clt-choice"><input type="radio" name="normal-prediction" value="same"> Both events are equally likely.</label>
-    <button type="button" class="clt-btn clt-secondary" data-action="prediction">Check prediction</button>
+  <fieldset class="clt-question" data-question="prediction" data-correct="below50">
+    <legend>In the hypothetical attention-test sample, which event would you expect to occur more often: a score below 50 or a score above 65?</legend>
+    <label class="clt-choice"><input type="radio" name="normal-prediction" value="below50" data-reason="Half the scores lie below 50 in this symmetric model, whereas only a small fraction are above 65."> A randomly drawn score is below 50.</label>
+    <label class="clt-choice"><input type="radio" name="normal-prediction" value="above65" data-reason="A score above 65 is in the upper tail, far from the center of 50. The entire lower half is more common."> A randomly drawn score is above 65.</label>
+    <label class="clt-choice"><input type="radio" name="normal-prediction" value="same" data-reason="The two regions are unequal: below 50 includes half the distribution, but above 65 includes only a small upper tail."> Both events are equally likely.</label>
+    <button type="button" class="clt-btn clt-secondary" data-action="prediction">Check intuition</button>
     <p class="clt-feedback" data-output="prediction-feedback" role="status" aria-live="polite"></p>
   </fieldset>
 
@@ -117,58 +115,64 @@ In this model, which event is more likely: a score **below 50** or a score **abo
 <script type="module" src="../../../assets/interactive/normal-probability-lesson.mjs"></script>
 ~~~
 
-## Interpret what you find
+## Interpret What You Find
 
 1. Set the threshold to **60**, choose **above**, and draw 100 observations. Compare the observed percentage with the model's probability. Draw 1,000 more. Does it have to move closer every time?
 2. Keep **above** selected, then change the threshold to **65** and **70**. What happens to the shaded probability?
 3. Choose **below**, with the threshold at **50**. How does the normal curve's symmetry help you predict the probability?
 
-## What is the normal model telling us?
+## What Is It Telling Us?
+
+The normal model helps us distinguish common observations near the center from unusual observations in the tails. To estimate the chance of a particular score, first locate it relative to the center and spread. Then use the area under the curve to describe the proportion expected in the region of interest.
+
+::: {.callout-note appearance="simple" title="How We Calculate a Normal Probability"}
 
 For a normally distributed variable with mean $\mu$ and standard deviation $\sigma$, a score $x$ can be standardized as $z=(x-\mu)/\sigma$. In this model, a score of 60 has $z=(60-50)/10=1$, meaning it is one population standard deviation above the mean. The **area under the curve** to the right of 60 is approximately 15.9%, so $P(X>60)\approx0.159$.
+
+:::
 
 **Why this makes sense:** Scores near the middle are more common in this model than scores far into either tail. Early draws may look uneven, but as you add observations, the histogram generally starts to resemble the normal curve. The proportion of scores beyond the selected cutoff also tends toward the theoretical probability. Neither the shape nor that percentage has to improve after every new batch.
 
 The normal curve is a model, not a guarantee that real attention-test scores follow this shape. The simulation draws from the model deliberately so that the predicted and observed probabilities can be compared.
 
-## Check your understanding
+## Check Your Understanding
 
 These four questions revisit the learning goals. Select an answer for each to receive immediate feedback.
 
 ~~~{=html}
 <section id="normal-probability-check" class="clt-lesson normal-lesson" aria-label="Four learning objective questions">
-  <fieldset class="clt-question" data-question="area">
+  <fieldset class="clt-question" data-question="area" data-correct="above">
     <legend>1. If the threshold is 60 and "above" is selected, what does the shaded area mean?</legend>
-    <label class="clt-choice"><input type="radio" name="normal-check-area" value="above"> The probability a random score is above 60</label>
-    <label class="clt-choice"><input type="radio" name="normal-check-area" value="sixty"> A total of 60 simulated scores</label>
-    <label class="clt-choice"><input type="radio" name="normal-check-area" value="mean"> The population mean</label>
+    <label class="clt-choice"><input type="radio" name="normal-check-area" value="above" data-reason="The shaded area is the probability that a randomly selected score exceeds 60."> The probability a random score is above 60</label>
+    <label class="clt-choice"><input type="radio" name="normal-check-area" value="sixty" data-reason="The cutoff is a score of 60, not a count of observations. Area represents a proportion."> A total of 60 simulated scores</label>
+    <label class="clt-choice"><input type="radio" name="normal-check-area" value="mean" data-reason="The mean marks the center of the distribution, not the probability in a selected tail."> The population mean</label>
     <button type="button" class="clt-btn clt-secondary" data-action="check-answer">Check answer</button>
     <p class="clt-feedback" data-output="feedback" role="status" aria-live="polite"></p>
   </fieldset>
 
-  <fieldset class="clt-question" data-question="z">
+  <fieldset class="clt-question" data-question="z" data-correct="one">
     <legend>2. If the population mean is 50 and SD is 10, what is the z-score for a score of 60?</legend>
-    <label class="clt-choice"><input type="radio" name="normal-check-z" value="one"> +1, or one SD above the mean</label>
-    <label class="clt-choice"><input type="radio" name="normal-check-z" value="ten"> +10, because the score is 10 points higher</label>
-    <label class="clt-choice"><input type="radio" name="normal-check-z" value="negative"> -1, or one SD below the mean</label>
+    <label class="clt-choice"><input type="radio" name="normal-check-z" value="one" data-reason="Sixty is ten points above the mean, or one standard deviation of ten above it."> +1, or one SD above the mean</label>
+    <label class="clt-choice"><input type="radio" name="normal-check-z" value="ten" data-reason="Ten is the raw difference in points; divide it by the standard deviation of ten to express it in SD units."> +10, because the score is 10 points higher</label>
+    <label class="clt-choice"><input type="radio" name="normal-check-z" value="negative" data-reason="Sixty is above the mean, so its standardized score is positive, not negative."> -1, or one SD below the mean</label>
     <button type="button" class="clt-btn clt-secondary" data-action="check-answer">Check answer</button>
     <p class="clt-feedback" data-output="feedback" role="status" aria-live="polite"></p>
   </fieldset>
 
-  <fieldset class="clt-question" data-question="threshold">
+  <fieldset class="clt-question" data-question="threshold" data-correct="smaller">
     <legend>3. As a threshold moves from 60 to 70, what happens to the probability of scoring above it?</legend>
-    <label class="clt-choice"><input type="radio" name="normal-check-threshold" value="smaller"> It becomes smaller.</label>
-    <label class="clt-choice"><input type="radio" name="normal-check-threshold" value="same"> It stays the same.</label>
-    <label class="clt-choice"><input type="radio" name="normal-check-threshold" value="larger"> It becomes larger.</label>
+    <label class="clt-choice"><input type="radio" name="normal-check-threshold" value="smaller" data-reason="Moving the threshold right leaves less area above it, so the chance of exceeding it decreases."> It becomes smaller.</label>
+    <label class="clt-choice"><input type="radio" name="normal-check-threshold" value="same" data-reason="The distribution is unchanged, but the region counted becomes smaller as the cutoff increases."> It stays the same.</label>
+    <label class="clt-choice"><input type="radio" name="normal-check-threshold" value="larger" data-reason="Raising the cutoff excludes scores between the old and new cutoffs. It cannot increase the upper-tail probability."> It becomes larger.</label>
     <button type="button" class="clt-btn clt-secondary" data-action="check-answer">Check answer</button>
     <p class="clt-feedback" data-output="feedback" role="status" aria-live="polite"></p>
   </fieldset>
 
-  <fieldset class="clt-question" data-question="frequency">
+  <fieldset class="clt-question" data-question="frequency" data-correct="close">
     <legend>4. Why might the observed percentage differ from the theoretical probability after only 100 draws?</legend>
-    <label class="clt-choice"><input type="radio" name="normal-check-frequency" value="model-wrong"> The normal model must be wrong.</label>
-    <label class="clt-choice"><input type="radio" name="normal-check-frequency" value="close"> Random variation makes observed percentages fluctuate, especially with fewer draws.</label>
-    <label class="clt-choice"><input type="radio" name="normal-check-frequency" value="exact"> Every batch of 100 must match the probability exactly.</label>
+    <label class="clt-choice"><input type="radio" name="normal-check-frequency" value="model-wrong" data-reason="Samples can fluctuate even when generated from exactly the assumed model. A finite-run discrepancy alone is not evidence the model is wrong."> The normal model must be wrong.</label>
+    <label class="clt-choice"><input type="radio" name="normal-check-frequency" value="close" data-reason="Random observations produce fluctuating percentages; larger runs generally give more stable proportions."> Random variation makes observed percentages fluctuate, especially with fewer draws.</label>
+    <label class="clt-choice"><input type="radio" name="normal-check-frequency" value="exact" data-reason="A theoretical probability is a long-run proportion, not a requirement that every batch contain exactly the expected number."> Every batch of 100 must match the probability exactly.</label>
     <button type="button" class="clt-btn clt-secondary" data-action="check-answer">Check answer</button>
     <p class="clt-feedback" data-output="feedback" role="status" aria-live="polite"></p>
   </fieldset>
@@ -176,6 +180,10 @@ These four questions revisit the learning goals. Select an answer for each to re
 ~~~
 
 All responses and simulation results stay in your browser. Nothing is saved or submitted.
+
+## Key Takeaway
+
+A normal model lets us translate a score's position in a distribution into an expected proportion of observations. Remember that probability describes a long-run pattern, not an exact promise about a particular sample. Check whether a normal model is appropriate for the actual distribution before using it to estimate probabilities.
 
 [Back to Elementary Statistics](../index.qmd)
 

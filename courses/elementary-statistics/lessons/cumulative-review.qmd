@@ -1,0 +1,58 @@
+---
+title: "Cumulative Review"
+subtitle: "Elementary Statistics | Week 18"
+toc: true
+toc-depth: 2
+---
+
+[Elementary Statistics](../index.qmd) / Cumulative review
+
+**Working draft:** This learning resource is available for instructional review and may be revised.
+
+~~~{=html}
+<link rel="stylesheet" href="../../../assets/interactive/interactive-lessons.css">
+<link rel="stylesheet" href="../../../assets/interactive/batch-review.css">
+<link rel="stylesheet" href="../../../assets/interactive/course-workshops.css">
+~~~
+
+## Learning Goals
+
+1. Apply statistical reasoning across the major course topics.
+2. Identify misconceptions and areas requiring practice.
+3. Use targeted recommendations to plan independent review.
+
+## The Problem
+
+Imagine preparing for a cumulative statistics assessment. You have practiced each individual method, but you may not know which concepts you can apply in unfamiliar situations. Reviewing everything equally may not be the best use of your study time. How can you identify what to revisit and why?
+
+## Cumulative diagnostic review
+
+This ungraded review contains 38 questions spanning the 16 preceding learning resources. Choose an answer and check your reasoning. Move backward or forward, or skip questions and return later. Every option has its own explanation.
+
+Recommendations are based on your **first checked response** to each question, even if you subsequently correct it. Unattempted questions are separate. This is a study guide, not a grade or a validated measure of mastery. Responses stay in the current page and are not submitted or stored.
+
+~~~{=html}
+<div class="clt-lesson batch-lesson workshop-lesson" id="diagnostic-review">
+<section class="clt-simulator"><h2>Review questions</h2><p id="review-progress" class="progress" role="status" aria-live="polite"></p><div id="review-question"></div>
+<div class="clt-action-row"><button class="clt-btn clt-secondary" id="review-prev" type="button">Previous</button><button class="clt-btn" id="review-next" type="button">Next</button><button class="clt-btn clt-secondary" id="review-summary" type="button">View study recommendations</button><button class="clt-btn clt-secondary" id="review-reset" type="button">Restart review</button></div>
+<p class="note">Restart clears your first attempts and selected answers.</p></section>
+<section class="clt-simulator" id="review-results" hidden><h2 id="results-title" tabindex="-1">Study recommendations</h2><div id="review-summary-content" aria-live="polite"></div></section>
+</div>
+<script type="module" src="../../../assets/interactive/cumulative-review.mjs"></script>
+~~~
+
+## Interpret What You Find
+
+Use the results to build a study plan rather than focusing only on a total score. Begin with misconceptions that affect later methods, such as sampling variability or hypothesis testing. Return to the linked activities and complete unattempted questions before assessing those topics.
+
+## Key Takeaway
+
+Learning statistics is about reasoning through unfamiliar questions rather than recognizing the name of a formula. Treat mistakes as information about what to revisit. Explain your corrected reasoning, connect it to the original activity, and apply it in a new context.
+
+[Back to Elementary Statistics](../index.qmd)
+
+---
+
+**Lesson 17 of 17** · [All lessons](../index.qmd)
+
+[Previous: Communicating Results](interpretation-review.qmd)

@@ -60,6 +60,7 @@ jobs:
           node --check assets/interactive/t-tests-lesson.mjs
           node --check assets/interactive/batch-review-math.mjs
           node --check assets/interactive/batch-review.mjs
+          node --check assets/interactive/lesson-feedback.mjs
           node --test tests/*.test.mjs
 
       - name: Set up Quarto
@@ -165,6 +166,7 @@ jobs:
             grep -Fq 'knowledge-check' "docs/courses/elementary-statistics/lessons/${lesson}.html"
           done
           grep -Fq 't-tests-lesson.mjs' docs/courses/elementary-statistics/lessons/t-tests.html
+          test -s docs/assets/interactive/lesson-feedback.mjs
           # Verify that the published artifact uses the approved stylesheet.
           test -s docs/styles.css
           cmp styles.css docs/styles.css

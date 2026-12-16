@@ -1,0 +1,27 @@
+/* Shared lecture style; deliberately independent of website page layouts. */
+.reveal { font-family: "Source Sans 3", system-ui, sans-serif; color: #26363e; font-size: 32px; }
+.reveal .slides { text-align: left; }
+.reveal .slide-background { background: #faf9f6; }
+.reveal h1,.reveal h2,.reveal h3 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; color: #26363e; letter-spacing: 0; text-transform: none; }
+.reveal h1 { font-size: 2.05em; }
+.reveal h2 { font-size: 1.45em; line-height: 1.14; margin-bottom: .55em; }
+.reveal h3 { font-size: 1.1em; }
+.reveal p,.reveal li { line-height: 1.4; }
+.reveal li { margin: .3em 0; }
+.reveal a { color: #30545b; text-decoration: underline; text-underline-offset: .15em; }
+.reveal .section-divider { padding-top: 10%; border-top: 3px solid #456f76; }
+.reveal .section-divider h2 { font-size: 1.9em; }
+.reveal .lecture-data { padding: .6em 0; margin: .75em 0; border-block: 1px solid #dadfd9; font-variant-numeric: tabular-nums; color: #30545b; }
+.reveal .lecture-example { padding: .6em .75em; background: #eef4f3; border-left: 3px solid #456f76; font-size: .83em; }
+.reveal .lecture-example p { margin: .35em 0; }
+.reveal table { font-size: .82em; }
+.reveal .footer,.reveal .slide-number { font-size: 15px; color: #53656c; }
+.reveal .lecture-interaction { padding: .5em 0; font-size: .8em; }
+.reveal .lecture-controls { display: flex; align-items: center; gap: 1em; margin: .4em 0; }
+.reveal .lecture-controls input { flex: 1; min-width: 0; accent-color: #30545b; }
+.reveal .lecture-controls button { background: white; border: 1px solid #456f76; border-radius: 4px; padding: .35em .6em; color: #30545b; font: inherit; cursor: pointer; }
+.reveal .lecture-controls :focus-visible { outline: 3px solid #8a4a21; outline-offset: 3px; }
+.reveal .lecture-plot svg { width: 100%; height: auto; max-height: 225px; display: block; }
+.reveal .lecture-metrics { display: flex; gap: 2em; font-variant-numeric: tabular-nums; }
+.reveal .lecture-metrics strong { color: #30545b; margin-left: .25em; }
+.reveal .lecture-caption { font-size: .85em; color: #53656c; }

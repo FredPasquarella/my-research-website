@@ -38,6 +38,8 @@ project:
     - assets/interactive/method-selector.mjs
     - assets/interactive/reporting-lesson.mjs
     - assets/interactive/cumulative-review.mjs
+    - assets/lectures/academic.css
+    - assets/lectures/central-tendency.mjs
 website:
   title: "Fred J. Pasquarella"
   search: true

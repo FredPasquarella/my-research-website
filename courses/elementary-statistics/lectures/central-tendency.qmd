@@ -1,0 +1,170 @@
+---
+title: "Central Tendency"
+subtitle: "Elementary Statistics for Psychology"
+author: "Fred J. Pasquarella"
+format:
+  revealjs:
+    theme: white
+    css: ../../../assets/lectures/academic.css
+    width: 1280
+    height: 720
+    margin: 0.07
+    slide-number: c/t
+    controls: true
+    progress: true
+    transition: none
+    hash: true
+    center: false
+    footer: "Elementary Statistics for Psychology · Week 3"
+---
+
+## The problem
+
+A program evaluator needs to summarize attention-test scores for a group of students.
+
+What would a single number communicate about their performance? What might it conceal?
+
+::: {.lecture-data}
+38 · 42 · 45 · 47 · 49 · 50 · 51 · 53 · 55 · 58 · 62
+:::
+
+::: {.notes}
+Illustrative scores, not real student data. Ask students to describe these scores in words before discussing calculations. Invite different answers: typical score, range, and where most scores appear to fall. Explain that this lecture focuses on center while recognizing the importance of distribution shape.
+:::
+
+## Learning goals
+
+By the end of this lecture, you should be able to:
+
+- Calculate and interpret the mean, median, and mode.
+- Explain why different measures of center can describe the same data differently.
+- Choose a measure of center that fits the distribution and research question.
+- Recognize when a single summary obscures meaningful information.
+
+::: {.notes}
+This is a design and interaction pilot for the previously agreed lecture, not a replacement for the complete lecture outline. The full presentation will expand the worked examples, mode and measurement scales, applied contexts, and student practice.
+:::
+
+## Measuring center {.section-divider}
+
+Mean, median, and mode
+
+## The arithmetic mean
+
+:::: {.columns}
+::: {.column width="52%"}
+The mean uses every observation. It expresses the total as an equal share across observations.
+
+$$
+\bar{x}=\frac{\sum_{i=1}^{n}x_i}{n}
+$$
+:::
+::: {.column width="48%"}
+::: {.lecture-example}
+**Worked example**
+
+Scores: 38, 42, 45, 47, 49, 50, 51, 53, 55, 58, 62
+
+Sum = 550
+
+Number of observations = 11
+
+**Mean = 550 / 11 = 50**
+:::
+:::
+::::
+
+::: {.notes}
+Explain the numerator and denominator. A mean need not equal a score anyone actually obtained. Here the symmetric example happens to have a mean of 50. Connect the concept to the idea of a balance point.
+:::
+
+## The median
+
+The median is the middle observation after the data are ordered.
+
+::: {.lecture-data}
+38 · 42 · 45 · 47 · 49 · **50** · 51 · 53 · 55 · 58 · 62
+:::
+
+With an even number of observations, average the two middle values.
+
+::: {.fragment}
+The median depends on the order of the observations rather than the magnitude of every observation.
+:::
+
+::: {.notes}
+Ask where the median would be if an additional high score were included. With 12 scores and the same 11 starting scores, the two middle values would be 50 and 51, giving 50.5. Point out that resistance to an extreme value does not mean the median is unaffected by every possible change in a dataset.
+:::
+
+## The mode
+
+The mode is the most frequently occurring value or category.
+
+:::: {.columns}
+::: {.column width="55%"}
+Suppose students select a preferred study strategy.
+
+| Strategy | Students |
+|---|---:|
+| Practice questions | 12 |
+| Re-reading | 8 |
+| Study group | 15 |
+
+:::
+::: {.column width="45%"}
+::: {.lecture-example}
+**Mode:** Study group
+
+The mode can summarize categorical data, where calculating an arithmetic mean would not make sense.
+:::
+:::
+::::
+
+::: {.notes}
+Explain that a distribution may have multiple modes if several values tie for greatest frequency. For the course's descriptive explorer, a numerical dataset with all unique values reports no mode. Distinguish the most frequent observed category from a claim about the population.
+:::
+
+## How does the mean respond to an unusual score?
+
+~~~{=html}
+<div class="lecture-interaction" data-center-explorer>
+  <label for="center-high">Change the highest score: <output id="center-high-value" for="center-high">62</output></label>
+  <div class="lecture-controls"><input id="center-high" type="range" min="58" max="100" step="1" value="62"><button id="center-reset" type="button">Reset</button></div>
+  <div id="center-plot" class="lecture-plot" aria-hidden="true"></div>
+  <div class="lecture-metrics" role="status" aria-live="polite"><span>Mean <strong id="center-mean">50.00</strong></span><span>Median <strong id="center-median">50.00</strong></span></div>
+  <p id="center-summary" class="lecture-caption">The highest score changes; the other ten scores stay fixed.</p>
+</div>
+<script type="module" src="../../../assets/lectures/central-tendency.mjs"></script>
+~~~
+
+::: {.notes}
+Before moving the slider, ask students to predict which statistic will change and why. Increase the highest score from 62 to 95; the mean becomes 53 and the median remains 50. Ask why the median stays fixed and whether that would always be the case if a different observation changed. This activity uses the same pure statistical functions as the existing interactive lesson.
+:::
+
+## Choosing a useful summary {.section-divider}
+
+From calculation to interpretation
+
+## What would you report?
+
+Two classrooms have an average attention score of 50. One has tightly clustered scores; the other has substantial variability.
+
+- Would reporting the mean alone be enough?
+- When might a median be more informative?
+- What would you show a reader who cannot inspect the original observations?
+
+::: {.notes}
+Use discussion before moving to the conclusion. If time allows, open the full descriptive statistics explorer to compare shape, center, and spread. Do not frame the median as universally preferable to the mean; the choice depends on the research question and what the distribution shows.
+:::
+
+## Key takeaway
+
+Examine the distribution before choosing how to describe its center.
+
+A measure of central tendency is a summary, not a substitute for the data. Choose statistics that communicate the relevant characteristics of the distribution, and recognize when additional summaries or a graph are needed.
+
+[Explore the full distributions, center, and variability lesson](../lessons/distributions-and-variability.qmd)
+
+::: {.notes}
+Connect the mean to later sampling distributions, confidence intervals, and comparisons of means. This closing reflects the instructor's approved principle that researchers are responsible for communicating an informative representation to readers who may never see the full data.
+:::

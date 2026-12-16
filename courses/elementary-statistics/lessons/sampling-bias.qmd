@@ -1,11 +1,11 @@
 ---
 title: "Sampling Methods and Bias"
-subtitle: "Elementary Statistics | Week 2 | Interactive lesson"
+subtitle: "Elementary Statistics for Psychology | Week 2 | Interactive lesson"
 toc: true
 toc-depth: 2
 ---
 
-[Elementary Statistics](../index.qmd) / Sampling methods
+[Elementary Statistics for Psychology](../index.qmd) / Sampling methods
 
 ~~~{=html}
 <link rel="stylesheet" href="../../../assets/interactive/interactive-lessons.css">
@@ -58,7 +58,7 @@ toc-depth: 2
 <script type="module" src="../../../assets/interactive/sampling-bias-lesson.mjs"></script>
 ~~~
 
-[Back to Elementary Statistics](../index.qmd)
+[Back to Elementary Statistics for Psychology](../index.qmd)
 
 ---
 

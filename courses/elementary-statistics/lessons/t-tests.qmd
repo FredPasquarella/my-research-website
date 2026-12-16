@@ -1,13 +1,11 @@
 ---
 title: "The t-Distribution and Comparing Means"
-subtitle: "Elementary Statistics | Weeks 9–10 | Interactive lesson"
+subtitle: "Elementary Statistics for Psychology | Weeks 9–10 | Interactive lesson"
 toc: true
 toc-depth: 2
 ---
 
-[Elementary Statistics](../index.qmd) / Comparing means
-
-**Working draft:** This learning resource is available for instructional review and may be revised.
+[Elementary Statistics for Psychology](../index.qmd) / Comparing means
 
 ~~~{=html}
 <link rel="stylesheet" href="../../../assets/interactive/interactive-lessons.css">
@@ -60,7 +58,7 @@ toc-depth: 2
 <script type="module" src="../../../assets/interactive/t-tests-lesson.mjs"></script>
 ~~~
 
-[Back to Elementary Statistics](../index.qmd)
+[Back to Elementary Statistics for Psychology](../index.qmd)
 
 ---
 

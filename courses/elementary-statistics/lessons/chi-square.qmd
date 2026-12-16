@@ -1,13 +1,11 @@
 ---
 title: "Chi-Square Tests"
-subtitle: "Elementary Statistics | Week 13"
+subtitle: "Elementary Statistics for Psychology | Week 13"
 toc: true
 toc-depth: 2
 ---
 
-[Elementary Statistics](../index.qmd) / Chi-Square Tests
-
-**Working draft:** This learning resource is available for instructional review and may be revised.
+[Elementary Statistics for Psychology](../index.qmd) / Chi-Square Tests
 
 ~~~{=html}
 <link rel="stylesheet" href="../../../assets/interactive/interactive-lessons.css">
@@ -109,7 +107,7 @@ Chi-square tests help researchers assess whether categorical patterns differ fro
 
 Textbook connection: OpenStax *Introductory Statistics 2e*, Chapter 11.
 
-[Back to Elementary Statistics](../index.qmd)
+[Back to Elementary Statistics for Psychology](../index.qmd)
 
 ---
 

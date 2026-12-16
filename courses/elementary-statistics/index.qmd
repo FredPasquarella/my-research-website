@@ -1,26 +1,25 @@
 ---
-title: "Elementary Statistics"
+title: "Elementary Statistics for Psychology"
 subtitle: "Course overview and learning sequence"
-description: "A proposed Elementary Statistics learning sequence and activities for psychology and the behavioral sciences."
+description: "An interactive college-level introduction to statistical reasoning, data analysis, and research methods in psychology and the behavioral sciences."
 toc: true
 toc-depth: 2
 ---
 
-[Teaching & Learning](../../teaching.qmd) / Elementary Statistics
+[Teaching & Learning](../../teaching.qmd) / Elementary Statistics for Psychology
 
 ::: {.course-introduction}
 
-<span class="course-eyebrow">Sample course design</span>
+<span class="course-eyebrow">College-level introductory statistics</span>
 
-Statistics provides ways to describe patterns in data, investigate questions, and draw appropriately cautious conclusions. Materials in this collection will include short explanations, worked examples, practice questions, and demonstrations that let learners explore how statistical ideas work.
+This course introduces fundamental statistical concepts and methods used in psychology and the behavioral sciences. Through conceptual explanations, interactive demonstrations, applied research examples, and guided practice, learners develop the skills to analyze data, evaluate evidence, select appropriate statistical methods, and communicate findings responsibly.
 
-This sequence draws from my **proposed Elementary Statistics (PSYC 210) sample syllabus for Cerritos College**. It is **not an assigned, approved, or currently running course**. The institution's approved course outline would determine final content, materials, and requirements.
-
+The learning pathway emphasizes conceptual understanding and practical application. It can be followed independently or used to supplement college-level statistics instruction.
 :::
 
 ## Learning pathway
 
-The proposed 18-week syllabus is organized here into seven units. The week labels refer to the sample syllabus, not scheduled course dates. All 17 interactive learning resources for Weeks 2–18 are available for instructional review. The nine resources for Weeks 9–18 are marked as working drafts; all materials may be revised.
+The 18-week learning pathway is organized into seven units, beginning with research questions and descriptive statistics and progressing toward statistical inference, analysis, and communication. All 17 interactive resources are available for independent practice. The week labels suggest a semester-length sequence; learners can work through the material at their own pace.
 
 [Start the interactive learning pathway](lessons/sampling-bias.qmd). Each lesson includes links to the previous and next resource and back to this overview.
 
@@ -63,7 +62,7 @@ Populations and samples; observational and experimental research; variables, mea
 
 Basic and conditional probability, independence, normal distributions, sampling distributions, the central limit theorem, and standard error.
 
-**Week 5 interactive prototype:** Explore how the area under a normal curve represents probability, then compare theoretical probabilities with repeated simulated observations.
+**Week 5 interactive lesson:** Explore how the area under a normal curve represents probability, then compare theoretical probabilities with repeated simulated observations.
 
 [Explore Probability and the Normal Distribution](lessons/normal-probability.qmd)
 
@@ -119,17 +118,17 @@ Point estimates, confidence intervals, precision, hypothesis testing, p-values, 
 
 <span class="course-module__weeks">Weeks 9 to 12</span>
 
-The Week 9 midterm covers Weeks 1 to 8. Instruction then moves to the t-distribution and one-sample t-test, followed by independent-samples and paired-samples t-tests, one-way ANOVA, assumptions, and selected nonparametric alternatives.
+After reviewing the foundations from Weeks 1 to 8, explore the t-distribution and one-sample t-test, followed by independent-samples and paired-samples t-tests, one-way ANOVA, assumptions, and selected nonparametric alternatives.
 
-**Weeks 9–10 interactive lesson (working draft):** Compare Student’s t and normal distributions, one-sample, independent-samples, and paired-samples t-tests.
+**Weeks 9–10 interactive lesson:** Compare Student’s t and normal distributions, one-sample, independent-samples, and paired-samples t-tests.
 
 [Explore The t-Distribution and Comparing Means](lessons/t-tests.qmd)
 
-**Week 11 interactive lesson (working draft):** Explore between-group and within-group variability, the F-statistic, and effect size.
+**Week 11 interactive lesson:** Explore between-group and within-group variability, the F-statistic, and effect size.
 
 [Explore One-Way ANOVA](lessons/anova.qmd)
 
-**Week 12 interactive lesson (working draft):** Examine unusual observations, assumptions, and sensitivity to analysis choices.
+**Week 12 interactive lesson:** Examine unusual observations, assumptions, and sensitivity to analysis choices.
 
 [Explore Assumptions and Analysis Sensitivity](lessons/assumptions.qmd)
 
@@ -150,7 +149,7 @@ The Week 9 midterm covers Weeks 1 to 8. Instruction then moves to the t-distribu
 
 Chi-square goodness-of-fit and independence tests, observed and expected counts, and categorical association.
 
-**Week 13 interactive lesson (working draft):** Compare observed and expected counts in goodness-of-fit and independence tests.
+**Week 13 interactive lesson:** Compare observed and expected counts in goodness-of-fit and independence tests.
 
 [Explore Chi-Square Tests](lessons/chi-square.qmd)
 
@@ -171,11 +170,11 @@ Chi-square goodness-of-fit and independence tests, observed and expected counts,
 
 Correlation, direction and strength, outliers, restricted range, confounding and causation; simple linear regression, slopes, residuals, prediction, and limits of extrapolation.
 
-**Week 14 interactive lesson (working draft):** Investigate direction, strength, outliers, and restricted range in scatterplots.
+**Week 14 interactive lesson:** Investigate direction, strength, outliers, and restricted range in scatterplots.
 
 [Explore Correlation and Scatterplots](lessons/correlation.qmd)
 
-**Week 15 interactive lesson (working draft):** Fit a regression line, examine residuals, and explore prediction and extrapolation.
+**Week 15 interactive lesson:** Fit a regression line, examine residuals, and explore prediction and extrapolation.
 
 [Explore Simple Linear Regression](lessons/regression.qmd)
 
@@ -194,39 +193,37 @@ Correlation, direction and strength, outliers, restricted range, confounding and
 
 <span class="course-module__weeks">Weeks 16 to 18</span>
 
-Week 16 focuses on integrating methods, analysis selection, effect size, power, practical importance, and preliminary project results. Week 17 covers communicating findings, project presentations, and cumulative review. The cumulative final examination occurs in Week 18.
+Week 16 integrates method selection, effect size, power, and practical importance. Week 17 focuses on communicating findings and presenting results. Week 18 provides a cumulative diagnostic review to identify concepts that need further practice.
 
-**Week 16 interactive lesson (working draft):** Choose an analytical method for applied research scenarios and explain why it fits.
+**Week 16 interactive lesson:** Choose an analytical method for applied research scenarios and explain why it fits.
 
 [Explore Choosing a Statistical Method](lessons/method-selection.qmd)
 
-**Week 17 interactive lesson (working draft):** Translate statistical output into formal reports and plain-language conclusions, and build informative graphs.
+**Week 17 interactive lesson:** Translate statistical output into formal reports and plain-language conclusions, and build informative graphs.
 
 [Explore Communicating Results](lessons/interpretation-review.qmd)
 
-**Week 18 interactive review (working draft):** Complete a 38-question diagnostic and receive study recommendations linked to the concepts and lessons you missed.
+**Week 18 interactive review:** Complete a 38-question diagnostic and receive study recommendations linked to the concepts and lessons you missed.
 
 [Explore Cumulative Review](lessons/cumulative-review.qmd)
 
 :::
 :::
 
-## Laboratory and applied project
+## Suggested applied practice and research project
 
-The sample syllabus proposes **eight graded laboratory reports**, alongside guided practice and project development. The Week 6 sampling distributions activity supports **Lab 3**, which asks students to simulate sampling variability and examine the effect of sample size. The interactive lesson is practice material, not a graded laboratory submission.
+To complement the browser-based activities, learners can practice analyzing datasets with free statistical software such as R or jamovi. No prior programming experience is assumed for the interactive lessons. Laboratory-style practice can reinforce descriptive statistics, sampling variability, confidence intervals, group comparisons, categorical analysis, and regression.
 
-The proposed software approach uses free tools: R with instructor-provided scripts and guidance, or potentially jamovi, depending on departmental preferences. Prior programming experience is not assumed.
+An optional applied project can bring these concepts together. Begin with a research question and a public, de-identified, or simulated dataset. Develop an analysis plan, examine the data, choose and justify a statistical method, and communicate the findings with appropriate summaries, uncertainty, and limitations.
 
-Project milestones in the sample syllabus are a research question and dataset proposal in **Week 5**, a preliminary analysis plan in **Week 12**, a revised analysis plan and preliminary results in **Week 16**, and a final submission and brief presentation or accessible equivalent in **Week 17**.
-
-For the project, students would use an instructor-approved public, de-identified, or simulated dataset and explain their research question, descriptive results, analysis choices, assumptions, practical importance, and limitations. Collecting sensitive personal information is not required.
+A suggested project sequence is to identify a question and dataset in **Week 5**, develop an analysis plan in **Week 12**, examine preliminary results in **Week 16**, and prepare a written or visual report in **Week 17**. Collecting sensitive personal information is not required.
 
 ## Learning materials and accessibility
 
-The sample syllabus identifies the freely available [OpenStax *Introductory Statistics 2e*](https://openstax.org/details/books/introductory-statistics-2e) as a potential textbook.
+The freely available [OpenStax *Introductory Statistics 2e*](https://openstax.org/details/books/introductory-statistics-2e) provides a companion textbook for the learning pathway. Individual lessons include relevant textbook connections where appropriate.
 
-Browser-based activities will include explanatory text, keyboard-operable controls, and accessible alternatives as appropriate. Course announcements, graded assessments, and student records would remain in Canvas.
+Browser-based activities include explanatory text, keyboard-operable controls, and numerical or text alternatives for visual information where appropriate. These independent resources are intended for learning and practice and do not collect grades or student records.
 
-<p class="learning-status">Development status: All 17 interactive resources are available for review. The proposed course and lesson narratives remain under development; this is not a currently running course.</p>
+
 
 [Return to Teaching & Learning](../../teaching.qmd)

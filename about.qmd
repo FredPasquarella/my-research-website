@@ -24,9 +24,9 @@ My interests include statistical modeling, psychological measurement, research m
 
 Since 2016, I have provided periodic guidance on the annual applied research or evaluation projects completed by doctoral psychology interns at Didi Hirsch Mental Health Services. I meet with interns to discuss the project and provide additional feedback when needed. This is a limited, project-focused responsibility within my research role rather than a formal college teaching appointment.
 
-I am also building learning resources in statistics and research methods. The [Teaching & Learning section](teaching.qmd) is organized to accommodate multiple courses, short lectures, videos, and independent activities as those materials become available.
+I also develop independent learning resources in statistics and research methods. The [Teaching & Learning section](teaching.qmd) includes Elementary Statistics for Psychology, an interactive college-level learning pathway, and provides space for future courses, lectures, videos, and standalone activities.
 
-[Explore Teaching & Learning](teaching.qmd) · [View Elementary Statistics](courses/elementary-statistics/index.qmd)
+[Explore Teaching & Learning](teaching.qmd) · [View Elementary Statistics for Psychology](courses/elementary-statistics/index.qmd)
 
 ## Research and collaboration
 

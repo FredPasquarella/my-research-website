@@ -1,13 +1,11 @@
 ---
 title: "Communicating Results"
-subtitle: "Elementary Statistics | Week 17"
+subtitle: "Elementary Statistics for Psychology | Week 17"
 toc: true
 toc-depth: 2
 ---
 
-[Elementary Statistics](../index.qmd) / Communicating results
-
-**Working draft:** This learning resource is available for instructional review and may be revised.
+[Elementary Statistics for Psychology](../index.qmd) / Communicating results
 
 ~~~{=html}
 <link rel="stylesheet" href="../../../assets/interactive/interactive-lessons.css">
@@ -83,7 +81,7 @@ A graph should serve the question, not simply decorate the report. Use labels, u
 
 Reporting is a responsibility, not just a final calculation. Readers may never see the original data, so choose statistics and graphs that communicate the relevant patterns accurately. Report magnitude, direction, uncertainty, design, and limitations in language appropriate to the audience. Avoid claims that go beyond the evidence, even when a result is statistically significant.
 
-[Continue to Cumulative Review](cumulative-review.qmd) · [Back to Elementary Statistics](../index.qmd)
+[Continue to Cumulative Review](cumulative-review.qmd) · [Back to Elementary Statistics for Psychology](../index.qmd)
 
 ---
 

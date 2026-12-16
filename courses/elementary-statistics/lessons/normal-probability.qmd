@@ -1,11 +1,11 @@
 ---
 title: "Probability and the Normal Distribution"
-subtitle: "Elementary Statistics | Week 5 | Interactive lesson"
+subtitle: "Elementary Statistics for Psychology | Week 5 | Interactive lesson"
 toc: true
 toc-depth: 2
 ---
 
-[Elementary Statistics](../index.qmd) / Normal probability
+[Elementary Statistics for Psychology](../index.qmd) / Normal probability
 
 ## Learning Goals
 
@@ -26,7 +26,7 @@ After this activity, you should be able to:
 
 Suppose scores on a **hypothetical attention test** follow a normal distribution with a mean of 50 and a standard deviation of 10. If we randomly generated 100 attention-test scores, how many would you expect to find above 60? Would the observed number match your prediction exactly?
 
-A probability model gives us a way to anticipate how common or unusual particular scores might be. This optional activity explores normal probabilities and repeated observations in Week 5 of the proposed Elementary Statistics course.
+A probability model gives us a way to anticipate how common or unusual particular scores might be. In this lesson, we explore normal probabilities and compare them with repeated observations.
 
 ## Check Your Intuition
 
@@ -185,7 +185,7 @@ All responses and simulation results stay in your browser. Nothing is saved or s
 
 A normal model lets us translate a score's position in a distribution into an expected proportion of observations. Remember that probability describes a long-run pattern, not an exact promise about a particular sample. Check whether a normal model is appropriate for the actual distribution before using it to estimate probabilities.
 
-[Back to Elementary Statistics](../index.qmd)
+[Back to Elementary Statistics for Psychology](../index.qmd)
 
 ---
 

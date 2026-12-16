@@ -1,11 +1,11 @@
 ---
 title: "Conditional Probability and Independence"
-subtitle: "Elementary Statistics | Week 5 | Interactive lesson"
+subtitle: "Elementary Statistics for Psychology | Week 5 | Interactive lesson"
 toc: true
 toc-depth: 2
 ---
 
-[Elementary Statistics](../index.qmd) / Conditional probability
+[Elementary Statistics for Psychology](../index.qmd) / Conditional probability
 
 ~~~{=html}
 <link rel="stylesheet" href="../../../assets/interactive/interactive-lessons.css">
@@ -58,7 +58,7 @@ toc-depth: 2
 <script type="module" src="../../../assets/interactive/conditional-probability-lesson.mjs"></script>
 ~~~
 
-[Back to Elementary Statistics](../index.qmd)
+[Back to Elementary Statistics for Psychology](../index.qmd)
 
 ---
 

@@ -1,11 +1,11 @@
 ---
 title: "Confidence Intervals and Coverage"
-subtitle: "Elementary Statistics | Week 7 | Interactive lesson"
+subtitle: "Elementary Statistics for Psychology | Week 7 | Interactive lesson"
 toc: true
 toc-depth: 2
 ---
 
-[Elementary Statistics](../index.qmd) / Confidence intervals
+[Elementary Statistics for Psychology](../index.qmd) / Confidence intervals
 
 ~~~{=html}
 <link rel="stylesheet" href="../../../assets/interactive/interactive-lessons.css">
@@ -70,7 +70,7 @@ toc-depth: 2
 <script type="module" src="../../../assets/interactive/confidence-interval-lesson.mjs"></script>
 ~~~
 
-[Back to Elementary Statistics](../index.qmd)
+[Back to Elementary Statistics for Psychology](../index.qmd)
 
 ---
 

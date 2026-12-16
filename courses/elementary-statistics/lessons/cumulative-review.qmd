@@ -1,13 +1,11 @@
 ---
 title: "Cumulative Review"
-subtitle: "Elementary Statistics | Week 18"
+subtitle: "Elementary Statistics for Psychology | Week 18"
 toc: true
 toc-depth: 2
 ---
 
-[Elementary Statistics](../index.qmd) / Cumulative review
-
-**Working draft:** This learning resource is available for instructional review and may be revised.
+[Elementary Statistics for Psychology](../index.qmd) / Cumulative review
 
 ~~~{=html}
 <link rel="stylesheet" href="../../../assets/interactive/interactive-lessons.css">
@@ -49,7 +47,7 @@ Use the results to build a study plan rather than focusing only on a total score
 
 Learning statistics is about reasoning through unfamiliar questions rather than recognizing the name of a formula. Treat mistakes as information about what to revisit. Explain your corrected reasoning, connect it to the original activity, and apply it in a new context.
 
-[Back to Elementary Statistics](../index.qmd)
+[Back to Elementary Statistics for Psychology](../index.qmd)
 
 ---
 

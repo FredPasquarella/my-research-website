@@ -1,12 +1,10 @@
 ---
 title: "Assumptions and Analysis Sensitivity"
-subtitle: "Elementary Statistics | Week 12"
+subtitle: "Elementary Statistics for Psychology | Week 12"
 toc: false
 ---
 
-[Elementary Statistics](../index.qmd) / Assumptions and Analysis Sensitivity
-
-**Working draft:** This learning resource is available for instructional review and may be revised.
+[Elementary Statistics for Psychology](../index.qmd) / Assumptions and Analysis Sensitivity
 
 [Learning Goals](#learning-goals) · [The Problem](#problem) · [Check Your Intuition](#intuition) · [Explore](#explore) · [Interpret What You Find](#interpret) · [What Is It Telling Us?](#explanation) · [Check Your Understanding](#knowledge-check) · [Key Takeaway](#takeaway)
 
@@ -17,7 +15,7 @@ toc: false
 <script type="module" src="../../../assets/interactive/batch-review.mjs"></script>
 ~~~
 
-[Back to Elementary Statistics](../index.qmd)
+[Back to Elementary Statistics for Psychology](../index.qmd)
 
 ---
 

@@ -93,3 +93,6 @@ body.reading #knowledge-check .lecture-content .quiz-actions button { font-size:
 .reveal .slide .lecture-content .fragment:not(.visible) {visibility:hidden;}
 .reveal .footer {font-size:16px;color:#475569;}
 .reveal .slide-number {font-size:16px;}
+
+/* Keep the custom, approved cover rather than adding a duplicate visual heading. */
+.reveal .slides section#title > h2 { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }

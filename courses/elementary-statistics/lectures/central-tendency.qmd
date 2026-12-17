@@ -1,12 +1,13 @@
 ---
-title: "Measures of Central Tendency"
-author: "Fred J. Pasquarella, M.A."
+pagetitle: "Measures of Central Tendency"
 format:
   revealjs:
-    title-slide: false
+    include-after-body:
+      - include-components.html
+      - include-central-tendency.html
 ---
 
-##  {#title .dark-slide background-color="#183247"}
+## Measures of Central Tendency {#title .dark-slide background-color="#183247"}
 
 ~~~{=html}
 <div class="lecture-content"><div class="title-body"><p class="dark-copy course-title">Elementary Statistics for Psychology</p><h1>Measures of<br/>Central Tendency</h1><div class="dark-rule"></div><p class="dark-copy">Fred J. Pasquarella, M.A.</p><p class="dark-copy title-topic">Descriptive Statistics</p></div></div>
@@ -396,6 +397,3 @@ Counseling center waits: mean 10, median 5, mode 4. Ask students to calculate an
 Return to the opening three classes. Central tendency tells us where observations are centered; variability tells us how different they are. (2 min)
 :::
 
-~~~{=html}
-<script src="../../../assets/lectures/central-tendency.js" defer></script>
-~~~

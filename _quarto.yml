@@ -2,6 +2,9 @@ project:
   type: website
   output-dir: docs
   resources:
+    - assets/lectures/lecture-components.css
+    - assets/lectures/lecture-components.js
+    - assets/lectures/central-tendency.js
     - assets/interactive/sampling-math.mjs
     - assets/interactive/sampling-distributions.mjs
     - assets/interactive/interactive-lessons.css

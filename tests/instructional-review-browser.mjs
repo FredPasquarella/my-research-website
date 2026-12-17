@@ -35,5 +35,23 @@ try{
  await page.click('#review-next');await q.locator('input').nth(questions[1][3]).check();await q.locator('button').click();await page.click('#review-summary');assert.match(await text('#review-summary-content'),/1 of 2 first attempts correct; 36 questions not yet checked/);assert.match(await text('#review-summary-content'),/Coverage/);assert.ok(await page.locator('#review-summary-content a[href="sampling-bias.html"]').count());await page.getByRole('button',{name:'Return to question 1',exact:true}).click();assert.match(await text('#review-progress'),/Question 1 of 38/);page.once('dialog',d=>d.accept());await page.click('#review-reset');assert.match(await text('#review-progress'),/0 first attempts checked/);assert.deepEqual(errors,[]);
  await page.setViewportSize({width:390,height:844});
  for(const slug of ['chi-square','method-selection','interpretation-review','cumulative-review']){await visit(slug);const overflowing=await page.locator('.workshop-lesson').evaluateAll(els=>els.some(e=>e.scrollWidth>e.clientWidth+3));assert.equal(overflowing,false,slug+' mobile horizontal overflow');assert.deepEqual(errors,[]);console.log('Mobile layout:',slug);}
- console.log('All instructional browser checks passed.');
+ await page.setViewportSize({width:1280,height:900});
+ errors=[];
+ const lecture=base.replace('/lessons/','/lectures/')+'central-tendency.html';
+ const response=await page.goto(lecture);assert.ok(response.ok(),'lecture loads');
+ await page.waitForFunction(()=>window.Reveal?.isReady());
+ assert.equal(await page.evaluate(()=>Reveal.getTotalSlides()),39);
+ await page.evaluate(()=>Reveal.slide(13));
+ await page.locator('#largest').evaluate(e=>{e.value=100;e.dispatchEvent(new Event('input',{bubbles:true}));});
+ assert.equal(await page.locator('[data-explorer] [data-mean]').textContent(),'34.0');
+ assert.equal(await page.locator('[data-explorer] [data-median]').textContent(),'20.0');
+ await page.locator('[data-explorer] [data-reset]').click();
+ assert.equal(await page.locator('[data-explorer] [data-mean]').textContent(),'20.0');
+ await page.evaluate(()=>Reveal.slide(36));
+ const lectureQuestion=page.locator('#knowledge-check [data-question]').first();
+ await lectureQuestion.locator('input[value="'+await lectureQuestion.getAttribute('data-answer')+'"]').check();
+ await lectureQuestion.locator('[data-submit]').click();
+ assert.match(await lectureQuestion.locator('.feedback').innerText(),/^Correct/);
+ assert.deepEqual(errors,[]);
+ console.log('All instructional browser checks passed, including native lecture.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}

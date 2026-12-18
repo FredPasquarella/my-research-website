@@ -75,5 +75,25 @@ try{
  await page.locator('[data-quiz] [data-check]').click();
  assert.match(await page.locator('[data-quiz] [data-feedback]').innerText(),/^Correct/);
  assert.deepEqual(errors,[]);
- console.log('All instructional browser checks passed, including native lecture.');
+ console.log('Central tendency browser checks passed.');
+ errors=[];
+ const variabilityResponse=await page.goto(base.replace('/lessons/','/lectures/')+'variability.html');assert.ok(variabilityResponse.ok(),'variability lecture loads');
+ await page.waitForFunction(()=>window.Reveal?.isReady()&&window.VariabilityTeaching);
+ assert.equal(await page.evaluate(()=>Reveal.getTotalSlides()),42);
+ await goLecture('spread-explorer');
+ const spread=page.locator('[data-var="spread"]');
+ const setRange=async(root,value)=>root.locator('input[type=range]').evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},value);
+ await setRange(spread,0);assert.match(await spread.locator('[data-results]').innerText(),/B sample SD\s*0\.00/);
+ await setRange(spread,25);assert.match(await spread.locator('[data-results]').innerText(),/B range\s*100/);
+ await spread.locator('[data-reset]').click();assert.match(await spread.locator('[data-results]').innerText(),/B sample SD\s*3\.16/);
+ await goLecture('overlap');const overlap=page.locator('[data-var="overlap"]');await setRange(overlap,20);assert.match(await overlap.locator('[data-results]').innerText(),/Standardized difference\s*1\.00/);
+ await goLecture('model-fitting');const regression=page.locator('[data-var="regression"]');await setRange(regression,0);assert.match(await regression.locator('[data-results]').innerText(),/R²\s*1\.00/);
+ await setRange(regression,8);assert.match(await regression.locator('[data-results]').innerText(),/Residual SS\s*640\.00/);assert.match(await regression.locator('[data-results]').innerText(),/R²\s*0\.41/);
+ await regression.locator('[data-model="mean"]').click();assert.match(await regression.locator('[data-results]').innerText(),/Residual SS\s*1088\.00/);assert.match(await regression.locator('[data-results]').innerText(),/R²\s*0\.00/);
+ await regression.locator('[data-reset]').click();assert.match(await regression.locator('[data-results]').innerText(),/Residual SS\s*90\.00/);
+ await goLecture('knowledge-check');const vq=page.locator('#knowledge-check [data-question]').first();await vq.locator('input[value="0"]').check();await vq.locator('[data-submit]').click();assert.match(await vq.locator('.feedback').innerText(),/^Not quite/);await vq.locator('input[value="2"]').check();await vq.locator('[data-submit]').click();assert.match(await vq.locator('.feedback').innerText(),/^Correct/);
+ await page.locator('#knowledge-check [data-qnext]').click();assert.equal(await page.locator('#knowledge-check [data-qcount]').textContent(),'2 / 5');
+ await goLecture('applied');const aq=page.locator('#applied [data-question]').first();await aq.locator('input[value="1"]').check();await aq.locator('[data-submit]').click();assert.match(await aq.locator('.feedback').innerText(),/8\.28/);
+ assert.deepEqual(errors,[]);
+ console.log('All instructional browser checks passed, including both native lectures.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}

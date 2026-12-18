@@ -1,0 +1,399 @@
+---
+pagetitle: "Measures of Central Tendency"
+format:
+  revealjs:
+    include-after-body:
+      - include-components.html
+      - include-central-tendency.html
+---
+
+## Measures of Central Tendency {#title .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content"><div class="title-body"><p class="dark-copy course-title">Elementary Statistics for Psychology</p><h1>Measures of<br/>Central Tendency</h1><div class="dark-rule"></div><p class="dark-copy">Fred J. Pasquarella, M.A.</p><p class="dark-copy title-topic">Descriptive Statistics</p></div></div>
+~~~
+
+::: {.notes}
+Introduce the problem of summarizing many observations with one number. Ask students for an average they encountered recently. (1 min)
+:::
+
+## Learning Goals {#learning-goals}
+
+~~~{=html}
+<div class="lecture-content"><p class="lead">By the end of this lecture, you should be able to:</p><ul class="goal-list"><li>Explain the purpose of measures of central tendency.</li><li>Calculate and interpret the mean, median, and mode.</li><li>Explain how distribution shape and extreme values influence these measures.</li><li>Select an appropriate measure for the data and the question.</li><li>Recognize misleading summaries and communicate results clearly.</li><li>Connect measures of center to other statistical methods.</li></ul></div>
+~~~
+
+::: {.notes}
+Explain that calculation, interpretation, method selection and communication are all objectives. (1 min)
+:::
+
+## What Does It Mean to Be Typical? {#problem}
+
+~~~{=html}
+<div class="lecture-content"><p>Three classes have the same mean examination score: 80.</p><svg viewBox="0 0 1080 337" role="img" aria-label="Examination score; Class A: 65, 70, 75, 80, 85, 90, 95; Class B: 80, 80, 80, 80, 80, 80, 80; Class C: 60, 60, 60, 80, 100, 100, 100"><text x="4" y="37" font-size="21" fill="#475569">Class A</text><line x1="95" x2="1025" y1="62" y2="62" stroke="#cbd5e1"/><circle cx="374.00" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="467.00" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="560.00" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="653.00" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="746.00" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="839.00" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="932.00" cy="52" r="5" fill="#176b70" stroke="white"/><line x1="653.0" x2="653.0" y1="10" y2="62" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><text x="4" y="131" font-size="21" fill="#475569">Class B</text><line x1="95" x2="1025" y1="156" y2="156" stroke="#cbd5e1"/><circle cx="653.00" cy="146" r="5" fill="#176b70" stroke="white"/><circle cx="653.00" cy="136" r="5" fill="#176b70" stroke="white"/><circle cx="653.00" cy="126" r="5" fill="#176b70" stroke="white"/><circle cx="653.00" cy="116" r="5" fill="#176b70" stroke="white"/><circle cx="653.00" cy="106" r="5" fill="#176b70" stroke="white"/><circle cx="653.00" cy="96" r="5" fill="#176b70" stroke="white"/><circle cx="653.00" cy="86" r="5" fill="#176b70" stroke="white"/><line x1="653.0" x2="653.0" y1="104" y2="156" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><text x="4" y="225" font-size="21" fill="#475569">Class C</text><line x1="95" x2="1025" y1="250" y2="250" stroke="#cbd5e1"/><circle cx="281.00" cy="240" r="5" fill="#176b70" stroke="white"/><circle cx="281.00" cy="230" r="5" fill="#176b70" stroke="white"/><circle cx="281.00" cy="220" r="5" fill="#176b70" stroke="white"/><circle cx="653.00" cy="240" r="5" fill="#176b70" stroke="white"/><circle cx="1025.00" cy="240" r="5" fill="#176b70" stroke="white"/><circle cx="1025.00" cy="230" r="5" fill="#176b70" stroke="white"/><circle cx="1025.00" cy="220" r="5" fill="#176b70" stroke="white"/><line x1="653.0" x2="653.0" y1="198" y2="250" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><text x="95.0" y="313" font-size="19" text-anchor="middle" fill="#475569">50</text><text x="281.0" y="313" font-size="19" text-anchor="middle" fill="#475569">60</text><text x="467.0" y="313" font-size="19" text-anchor="middle" fill="#475569">70</text><text x="653.0" y="313" font-size="19" text-anchor="middle" fill="#475569">80</text><text x="839.0" y="313" font-size="19" text-anchor="middle" fill="#475569">90</text><text x="1025.0" y="313" font-size="19" text-anchor="middle" fill="#475569">100</text><text x="560" y="334" font-size="18" text-anchor="middle" fill="#475569">Examination score</text></svg><p class="discussion">Would you describe performance in these classes in the same way?</p></div>
+~~~
+
+::: {.notes}
+Allow predictions before discussing the answer. All means and medians are 80; the spread and shape differ. Return to this example on slide 16. (3 min)
+:::
+
+## Measures of Central Tendency {#definition}
+
+~~~{=html}
+<div class="lecture-content"><p class="lead">A measure of central tendency summarizes the center or a typical value of a distribution.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Measure</th><th scope="col">What it describes</th></tr></thead><tbody><tr><th scope="row">Mean</th><td>Arithmetic average; the balance point</td></tr><tr><th scope="row">Median</th><td>Middle position in ordered data</td></tr><tr><th scope="row">Mode</th><td>Most frequently occurring value or category</td></tr></tbody></table></div><p class="discussion">These measures answer different questions about the same observations.</p></div>
+~~~
+
+::: {.notes}
+Distinguish summarizing data from describing every observation. A typical value may not be an actual observation. (2 min)
+:::
+
+## The Mean {#mean}
+
+~~~{=html}
+<div class="lecture-content"><p class="lead">The arithmetic mean is the value each observation would have if the total were distributed equally across all observations.</p><figure><svg aria-label="Original values 2, 4, 6, 8, 10 redistribute equally into five values of 6. Both totals are 30." role="img" viewBox="0 0 1120 300"><path d="M42 235 H452" stroke="#94a3b8" stroke-width="1.5"></path><rect fill="#176b70" height="38" rx="3" width="54" x="60" y="197"></rect><text fill="#183247" font-size="24" text-anchor="middle" x="87" y="188">2</text><rect fill="#176b70" height="76" rx="3" width="54" x="140" y="159"></rect><text fill="#183247" font-size="24" text-anchor="middle" x="167" y="150">4</text><rect fill="#176b70" height="114" rx="3" width="54" x="220" y="121"></rect><text fill="#183247" font-size="24" text-anchor="middle" x="247" y="112">6</text><rect fill="#176b70" height="152" rx="3" width="54" x="300" y="83"></rect><text fill="#183247" font-size="24" text-anchor="middle" x="327" y="74">8</text><rect fill="#176b70" height="190" rx="3" width="54" x="380" y="45"></rect><text fill="#183247" font-size="24" text-anchor="middle" x="407" y="36">10</text><text fill="#475569" font-size="23" text-anchor="middle" x="247" y="268">Original observations</text><path d="M632 235 H1042" stroke="#94a3b8" stroke-width="1.5"></path><rect fill="#53649a" height="114" rx="3" width="54" x="650" y="121"></rect><text fill="#183247" font-size="24" text-anchor="middle" x="677" y="112">6</text><rect fill="#53649a" height="114" rx="3" width="54" x="730" y="121"></rect><text fill="#183247" font-size="24" text-anchor="middle" x="757" y="112">6</text><rect fill="#53649a" height="114" rx="3" width="54" x="810" y="121"></rect><text fill="#183247" font-size="24" text-anchor="middle" x="837" y="112">6</text><rect fill="#53649a" height="114" rx="3" width="54" x="890" y="121"></rect><text fill="#183247" font-size="24" text-anchor="middle" x="917" y="112">6</text><rect fill="#53649a" height="114" rx="3" width="54" x="970" y="121"></rect><text fill="#183247" font-size="24" text-anchor="middle" x="997" y="112">6</text><text fill="#475569" font-size="23" text-anchor="middle" x="837" y="268">Equal distribution</text><path d="M506 143 H600 M583 129 L600 143 583 157" fill="none" stroke="#64748b" stroke-width="3"></path><text fill="#475569" font-size="19" text-anchor="middle" x="247" y="294">Total = 30</text><text fill="#475569" font-size="19" text-anchor="middle" x="837" y="294">Total = 30</text></svg></figure><p class="subtle">The mean is also the balance point of the distribution. It does not have to be an observed value.</p></div>
+~~~
+
+::: {.notes}
+Equal shares preserve the total. Ask why the resulting value need not be observed. (2 min)
+:::
+
+## Calculating the Mean {#calculate}
+
+~~~{=html}
+<div class="lecture-content"><div class="two-col"><div class="formula-panel"><p class="subtle">Sample mean</p><p aria-label="x bar equals the sum of x sub i divided by n" class="formula">x̄ = <span class="frac"><span>Σxᵢ</span><span>n</span></span></p><p>Σxᵢ = sum of observations<br/>n = sample size</p><p class="subtle">For a population, use μ and N.</p></div><div><p class="subtle">Worked example</p><p>2, 4, 6, 8, 10</p><div class="fragment"><p aria-label="x bar equals 30 divided by 5" class="formula">x̄ = <span class="frac"><span>30</span><span>5</span></span></p></div><p class="formula answer fragment">x̄ = 6</p></div></div><p class="discussion">The mean retains the original unit of measurement.</p></div>
+~~~
+
+::: {.notes}
+Reveal calculation in steps. x̄ is a sample statistic; μ = ΣX/N is the population mean, where N is population size. Both retain the original units. (3 min)
+:::
+
+## Properties of the Mean {#mean-properties}
+
+~~~{=html}
+<div class="lecture-content"><div class="two-col"><div><ul class="compact-list"><li>Uses every numerical observation.</li><li>Changes when an observation changes.</li><li>Can be sensitive to extreme values.</li><li>Is used in many subsequent methods.</li></ul></div><div><div class="formula-panel"><p class="formula">Σ(xᵢ − x̄) = 0</p><p>For 2, 4, 6, 8, 10, the mean is 6.</p><div class="fragment"><p class="answer">−4 − 2 + 0 + 2 + 4 = 0</p></div></div></div></div><p class="discussion">Why can signed deviations not be averaged to measure spread?</p></div>
+~~~
+
+::: {.notes}
+Discuss balance point; preview squared or absolute deviations. Do not introduce variance calculation yet. (2 min)
+:::
+
+## The Median {#median}
+
+~~~{=html}
+<div class="lecture-content"><p class="lead">The median describes the middle of an ordered set of observations.</p><p>Odd number of observations</p><div class="number-row">2 <span>4</span> <b>6</b> <span>8</span> 20</div><p class="answer">Median = 6</p><p>Even number of numerical observations</p><div class="number-row">2 <span>4</span> <b>6</b> <b>8</b> <span>10</span> 20</div><p class="formula">Median = (6 + 8) / 2 = 7</p></div>
+~~~
+
+::: {.notes}
+Order first. Explain the middle position versus the middle value. (2 min)
+:::
+
+## Calculating and Interpreting the Median {#median-calculate}
+
+~~~{=html}
+<div class="lecture-content"><div class="two-col"><div><ul class="compact-list"><li>Order the observations.</li><li>Count the observations.</li><li>For odd n, identify position (n + 1) / 2.</li><li>For even n, average the two middle numerical values.</li></ul></div><div><p>Example: 18, 3, 7, 2, 5, 3, 4</p><div class="fragment"><p>2, 3, 3, <strong>4</strong>, 5, 7, 18</p><p class="answer">Median = 4</p></div><p class="subtle">For ordered categories, identify the middle category or categories; do not automatically average category codes.</p></div></div><p class="discussion">The median corresponds to the 50th percentile in the usual introductory interpretation.</p></div>
+~~~
+
+::: {.notes}
+For even n, positions n/2 and n/2+1. Discuss ties and ordinal scales. (2 min)
+:::
+
+## The Mode {#mode}
+
+~~~{=html}
+<div class="lecture-content"><p>The mode is the most frequent value or category.</p><svg viewBox="0 0 1080 185" role="img" aria-label="Satisfaction rating frequencies: Rating 1 2, Rating 2 3, Rating 3 7, Rating 4 4, Rating 5 2"><text x="8" y="40" font-size="19" fill="#475569">Rating 1</text><rect x="200.00" y="25" width="200.00" height="19" fill="#176b70"/><text x="407.00" y="40" font-size="19" text-anchor="start" fill="#183247">2</text><text x="8" y="69" font-size="19" fill="#475569">Rating 2</text><rect x="200.00" y="54" width="300.00" height="19" fill="#176b70"/><text x="507.00" y="69" font-size="19" text-anchor="start" fill="#183247">3</text><text x="8" y="98" font-size="19" fill="#475569">Rating 3</text><rect x="200.00" y="83" width="700.00" height="19" fill="#176b70"/><text x="907.00" y="98" font-size="19" text-anchor="start" fill="#183247">7</text><text x="8" y="127" font-size="19" fill="#475569">Rating 4</text><rect x="200.00" y="112" width="400.00" height="19" fill="#176b70"/><text x="607.00" y="127" font-size="19" text-anchor="start" fill="#183247">4</text><text x="8" y="156" font-size="19" fill="#475569">Rating 5</text><rect x="200.00" y="141" width="200.00" height="19" fill="#176b70"/><text x="407.00" y="156" font-size="19" text-anchor="start" fill="#183247">2</text><line x1="200.0" x2="200.0" y1="12" y2="170" stroke="#475569" stroke-dasharray="4 4"/></svg><p class="answer">Mode = 3. A distribution can have multiple modes or no unique mode.</p><p class="subtle">Useful for nominal data, such as most frequently selected service type.</p></div>
+~~~
+
+::: {.notes}
+Separate a most frequent exact value from a peak in a continuous distribution. Tied highest frequencies may yield multiple modes; all unique observations have no useful unique mode. (2 min)
+:::
+
+## Comparing the Mean, Median, and Mode {#compare}
+
+~~~{=html}
+<div class="lecture-content"><p class="lead">2, 3, 3, 4, 5, 7, 18</p><div class="fragment"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Measure</th><th scope="col">Value</th><th scope="col">Interpretation</th></tr></thead><tbody><tr><th scope="row">Mean</th><td>6</td><td>42 divided by 7</td></tr><tr><th scope="row">Median</th><td>4</td><td>Fourth ordered value</td></tr><tr><th scope="row">Mode</th><td>3</td><td>Most frequent value</td></tr></tbody></table></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Data type</th><th scope="col">Possible summaries</th></tr></thead><tbody><tr><th scope="row">Nominal</th><td>Mode</td></tr><tr><th scope="row">Ordinal</th><td>Median or mode; mean requires justification</td></tr><tr><th scope="row">Quantitative</th><td>Mean, median or mode, depending on question</td></tr></tbody></table></div></div>
+~~~
+
+::: {.notes}
+Have students calculate first. Numerical magnitude matters for mean; ordering for median; frequency for mode. (3 min)
+:::
+
+## Distribution Shape and Measures of Center {#shape}
+
+~~~{=html}
+<div class="lecture-content"><p>The mean often moves toward a long tail. This is a tendency, not a universal ordering rule.</p><svg viewBox="0 0 1080 337" role="img" aria-label="Observation value; Symmetric: 1, 2, 3, 3, 3, 4, 5; Right-skewed: 1, 1, 1, 2, 3, 4, 10; Left-skewed: 0, 6, 7, 8, 9, 9, 9"><text x="4" y="37" font-size="21" fill="#475569">Symmetric</text><line x1="95" x2="1025" y1="62" y2="62" stroke="#cbd5e1"/><circle cx="188.00" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="281.00" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="374.00" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="374.00" cy="42" r="5" fill="#176b70" stroke="white"/><circle cx="374.00" cy="32" r="5" fill="#176b70" stroke="white"/><circle cx="467.00" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="560.00" cy="52" r="5" fill="#176b70" stroke="white"/><text x="4" y="131" font-size="21" fill="#475569">Right-skewed</text><line x1="95" x2="1025" y1="156" y2="156" stroke="#cbd5e1"/><circle cx="188.00" cy="146" r="5" fill="#176b70" stroke="white"/><circle cx="188.00" cy="136" r="5" fill="#176b70" stroke="white"/><circle cx="188.00" cy="126" r="5" fill="#176b70" stroke="white"/><circle cx="281.00" cy="146" r="5" fill="#176b70" stroke="white"/><circle cx="374.00" cy="146" r="5" fill="#176b70" stroke="white"/><circle cx="467.00" cy="146" r="5" fill="#176b70" stroke="white"/><circle cx="1025.00" cy="146" r="5" fill="#176b70" stroke="white"/><text x="4" y="225" font-size="21" fill="#475569">Left-skewed</text><line x1="95" x2="1025" y1="250" y2="250" stroke="#cbd5e1"/><circle cx="95.00" cy="240" r="5" fill="#176b70" stroke="white"/><circle cx="653.00" cy="240" r="5" fill="#176b70" stroke="white"/><circle cx="746.00" cy="240" r="5" fill="#176b70" stroke="white"/><circle cx="839.00" cy="240" r="5" fill="#176b70" stroke="white"/><circle cx="932.00" cy="240" r="5" fill="#176b70" stroke="white"/><circle cx="932.00" cy="230" r="5" fill="#176b70" stroke="white"/><circle cx="932.00" cy="220" r="5" fill="#176b70" stroke="white"/><text x="95.0" y="313" font-size="19" text-anchor="middle" fill="#475569">0</text><text x="281.0" y="313" font-size="19" text-anchor="middle" fill="#475569">2</text><text x="467.0" y="313" font-size="19" text-anchor="middle" fill="#475569">4</text><text x="653.0" y="313" font-size="19" text-anchor="middle" fill="#475569">6</text><text x="839.0" y="313" font-size="19" text-anchor="middle" fill="#475569">8</text><text x="1025.0" y="313" font-size="19" text-anchor="middle" fill="#475569">10</text><text x="560" y="334" font-size="18" text-anchor="middle" fill="#475569">Observation value</text></svg><p class="subtle">Symmetric: mean = median = mode = 3. Right-skewed: mean 3.14, median 2, mode 1. Left-skewed: mean 6.86, median 8, mode 9.</p></div>
+~~~
+
+::: {.notes}
+Explain symmetry with a finite mean and unique central peak. Skewness does not guarantee the order of all three measures. (3 min)
+:::
+
+## Check Your Intuition {#intuition}
+
+~~~{=html}
+<div class="lecture-content"><p class="lead">10, 15, 20, 25, 30</p><p>Suppose 30 is replaced by 100.</p><ul class="compact-list"><li>What happens to the mean?</li><li>What happens to the median?</li><li>Does a unique mode emerge?</li></ul><p class="discussion">Make a prediction before moving to the demonstration.</p></div>
+~~~
+
+::: {.notes}
+Mean rises from 20 to 34, median remains 20, no unique mode. Ask for reasoning before revealing. (1 min)
+:::
+
+## Influence of Extreme Values {#extreme-values}
+
+~~~{=html}
+<div class="lecture-content"><p>Predict what will happen to the mean and median as the largest value increases.</p><div class="sim-layout" data-explorer=""><div class="control-panel"><label for="largest">Largest observation: <output data-value="" for="largest">30</output></label><input aria-label="Largest observation" id="largest" max="150" min="30" step="5" type="range" value="30"/><div class="range-ends"><span>30</span><span>150</span></div><p class="subtle" style="margin-top:25px">Other observations: 10, 15, <span data-middle-text>20</span>, 25</p><label for="middle">Middle value: <output data-middle>20</output></label><input id="middle" type="range" min="15" max="25" step="1" value="20"><div class="range-ends"><span>15</span><span>25</span></div><label class="extra-choice"><input type="checkbox" data-extra> Add 10</label><label class="extra-choice"><input type="checkbox" data-remove> Remove 10</label><button data-reset type="button">Reset</button></div><div><div aria-live="polite" class="metrics"><div class="metric">Mean<strong class="mean" data-mean="">20.0</strong></div><div class="metric">Median<strong class="median" data-median="">20.0</strong></div></div><svg aria-label="Dot plot showing observations, mean and median" role="img" viewBox="0 0 730 240"></svg><p class="subtle" data-summary="">Move the slider to explore.</p></div></div><p class="discussion">When does the median change, and when is it resistant?</p></div>
+~~~
+
+::: {.notes}
+First change largest to 100 (mean 34). Reset, change middle to 25; both measures can change. Add or remove 10 to show how sample size and order matter. Explain resistance, not invariance. (4 min)
+:::
+
+## Choosing a Measure of Center {#choosing}
+
+~~~{=html}
+<div class="lecture-content"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Question or situation</th><th scope="col">Potential approach</th></tr></thead><tbody><tr><th scope="row">Most common category</th><td>Mode</td></tr><tr><th scope="row">Middle-ranked response</th><td>Median</td></tr><tr><th scope="row">Typical value in right-skewed data</th><td>Median</td></tr><tr><th scope="row">Arithmetic average or total resource use</th><td>Mean</td></tr><tr><th scope="row">Multiple peaks or distinct groups</th><td>Distribution and group-specific summaries</td></tr></tbody></table></div><p class="discussion">The distribution and the purpose of the analysis determine the appropriate statistic.</p></div>
+~~~
+
+::: {.notes}
+Use these as guidelines, not rules. Mean can be the relevant estimand for skewed data; median can conceal extremes. (2 min)
+:::
+
+## What Central Tendency Does Not Tell Us {#limits}
+
+~~~{=html}
+<div class="lecture-content"><p>Return to the three classes with mean = 80.</p><svg viewBox="0 0 1080 337" role="img" aria-label="Examination score; Class A: 65, 70, 75, 80, 85, 90, 95; Class B: 80, 80, 80, 80, 80, 80, 80; Class C: 60, 60, 60, 80, 100, 100, 100"><text x="4" y="37" font-size="21" fill="#475569">Class A</text><line x1="95" x2="1025" y1="62" y2="62" stroke="#cbd5e1"/><circle cx="374.00" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="467.00" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="560.00" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="653.00" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="746.00" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="839.00" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="932.00" cy="52" r="5" fill="#176b70" stroke="white"/><line x1="653.0" x2="653.0" y1="10" y2="62" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><text x="4" y="131" font-size="21" fill="#475569">Class B</text><line x1="95" x2="1025" y1="156" y2="156" stroke="#cbd5e1"/><circle cx="653.00" cy="146" r="5" fill="#176b70" stroke="white"/><circle cx="653.00" cy="136" r="5" fill="#176b70" stroke="white"/><circle cx="653.00" cy="126" r="5" fill="#176b70" stroke="white"/><circle cx="653.00" cy="116" r="5" fill="#176b70" stroke="white"/><circle cx="653.00" cy="106" r="5" fill="#176b70" stroke="white"/><circle cx="653.00" cy="96" r="5" fill="#176b70" stroke="white"/><circle cx="653.00" cy="86" r="5" fill="#176b70" stroke="white"/><line x1="653.0" x2="653.0" y1="104" y2="156" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><text x="4" y="225" font-size="21" fill="#475569">Class C</text><line x1="95" x2="1025" y1="250" y2="250" stroke="#cbd5e1"/><circle cx="281.00" cy="240" r="5" fill="#176b70" stroke="white"/><circle cx="281.00" cy="230" r="5" fill="#176b70" stroke="white"/><circle cx="281.00" cy="220" r="5" fill="#176b70" stroke="white"/><circle cx="653.00" cy="240" r="5" fill="#176b70" stroke="white"/><circle cx="1025.00" cy="240" r="5" fill="#176b70" stroke="white"/><circle cx="1025.00" cy="230" r="5" fill="#176b70" stroke="white"/><circle cx="1025.00" cy="220" r="5" fill="#176b70" stroke="white"/><line x1="653.0" x2="653.0" y1="198" y2="250" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><text x="95.0" y="313" font-size="19" text-anchor="middle" fill="#475569">50</text><text x="281.0" y="313" font-size="19" text-anchor="middle" fill="#475569">60</text><text x="467.0" y="313" font-size="19" text-anchor="middle" fill="#475569">70</text><text x="653.0" y="313" font-size="19" text-anchor="middle" fill="#475569">80</text><text x="839.0" y="313" font-size="19" text-anchor="middle" fill="#475569">90</text><text x="1025.0" y="313" font-size="19" text-anchor="middle" fill="#475569">100</text><text x="560" y="334" font-size="18" text-anchor="middle" fill="#475569">Examination score</text></svg><p class="discussion">Report the distribution, sample size, and a measure of variability alongside center.</p></div>
+~~~
+
+::: {.notes}
+Compare range: 30, 0, 40. Explain individual variation and clusters. Preview next lecture. (2 min)
+:::
+
+## Statistics in Everyday Life {#everyday}
+
+~~~{=html}
+<div class="lecture-content"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Context</th><th scope="col">Examples</th></tr></thead><tbody><tr><th scope="row">Income and wages</th><td>Median household income; average salary</td></tr><tr><th scope="row">Housing</th><td>Median sale price; average rent</td></tr><tr><th scope="row">Education</th><td>Mean exam score; grade-point average</td></tr><tr><th scope="row">Surveys</th><td>Average ratings; most common response</td></tr></tbody></table></div><p class="discussion">When someone reports an average, what exactly is being summarized?</p></div>
+~~~
+
+::: {.notes}
+Ask students to bring an example from media or their own experience. (2 min)
+:::
+
+## Interpreting Reported Averages {#income}
+
+~~~{=html}
+<div class="lecture-content"><p>Annual household incomes (thousands of dollars), hypothetical community:</p><svg viewBox="0 0 1080 330" role="img" aria-label="Annual household income in thousands: Household 1 40, Household 2 45, Household 3 50, Household 4 50, Household 5 55, Household 6 60, Household 7 65, Household 8 70, Household 9 75, Household 10 500"><text x="8" y="40" font-size="19" fill="#475569">Household 1</text><rect x="200.00" y="25" width="58.18" height="19" fill="#176b70"/><text x="265.18" y="40" font-size="19" text-anchor="start" fill="#183247">40</text><text x="8" y="69" font-size="19" fill="#475569">Household 2</text><rect x="200.00" y="54" width="65.45" height="19" fill="#176b70"/><text x="272.45" y="69" font-size="19" text-anchor="start" fill="#183247">45</text><text x="8" y="98" font-size="19" fill="#475569">Household 3</text><rect x="200.00" y="83" width="72.73" height="19" fill="#176b70"/><text x="279.73" y="98" font-size="19" text-anchor="start" fill="#183247">50</text><text x="8" y="127" font-size="19" fill="#475569">Household 4</text><rect x="200.00" y="112" width="72.73" height="19" fill="#176b70"/><text x="279.73" y="127" font-size="19" text-anchor="start" fill="#183247">50</text><text x="8" y="156" font-size="19" fill="#475569">Household 5</text><rect x="200.00" y="141" width="80.00" height="19" fill="#176b70"/><text x="287.00" y="156" font-size="19" text-anchor="start" fill="#183247">55</text><text x="8" y="185" font-size="19" fill="#475569">Household 6</text><rect x="200.00" y="170" width="87.27" height="19" fill="#176b70"/><text x="294.27" y="185" font-size="19" text-anchor="start" fill="#183247">60</text><text x="8" y="214" font-size="19" fill="#475569">Household 7</text><rect x="200.00" y="199" width="94.55" height="19" fill="#176b70"/><text x="301.55" y="214" font-size="19" text-anchor="start" fill="#183247">65</text><text x="8" y="243" font-size="19" fill="#475569">Household 8</text><rect x="200.00" y="228" width="101.82" height="19" fill="#176b70"/><text x="308.82" y="243" font-size="19" text-anchor="start" fill="#183247">70</text><text x="8" y="272" font-size="19" fill="#475569">Household 9</text><rect x="200.00" y="257" width="109.09" height="19" fill="#176b70"/><text x="316.09" y="272" font-size="19" text-anchor="start" fill="#183247">75</text><text x="8" y="301" font-size="19" fill="#475569">Household 10</text><rect x="200.00" y="286" width="727.27" height="19" fill="#176b70"/><text x="934.27" y="301" font-size="19" text-anchor="start" fill="#183247">500</text><line x1="200.0" x2="200.0" y1="12" y2="315" stroke="#475569" stroke-dasharray="4 4"/></svg><p class="answer">Mean = $101,000; median = $57,500.</p><p class="discussion">Which is more useful for describing a typical household? What if the question is total income?</p></div>
+~~~
+
+::: {.notes}
+Sum $1,010,000; divide by 10. Median average of 55 and 60. Neither is wrong. (3 min)
+:::
+
+## Professional Practice {#professional .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content"><div class="divider-body"><p class="dark-copy">Behavioral health program evaluation</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to a case about a grant performance objective. Divider is not an additional instructional slide.
+:::
+
+## Establishing a Grant Performance Objective {#grant}
+
+~~~{=html}
+<div class="lecture-content"><p class="lead">A behavioral health organization proposes an objective: increase average client length of stay.</p><p>The evaluation team must establish the baseline measure before the grant is finalized.</p><ul class="compact-list"><li>Is the goal typical retention, aggregate service use, or treatment completion?</li><li>How should a stay be defined?</li><li>Is a longer stay necessarily a better outcome?</li></ul></div>
+~~~
+
+::: {.notes}
+Explain operational definition, outcome versus indicator, and the importance of deciding in advance. (2 min)
+:::
+
+## Examining the Baseline Data {#baseline}
+
+~~~{=html}
+<div class="lecture-content"><p>Length of stay for nine clients (days; simulated data).</p><svg viewBox="0 0 1080 149" role="img" aria-label="Days; Baseline: 20, 25, 30, 35, 35, 40, 45, 180, 220"><text x="4" y="37" font-size="21" fill="#475569">Baseline</text><line x1="95" x2="1025" y1="62" y2="62" stroke="#cbd5e1"/><circle cx="169.40" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="188.00" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="206.60" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="225.20" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="225.20" cy="42" r="5" fill="#176b70" stroke="white"/><circle cx="243.80" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="262.40" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="764.60" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="913.40" cy="52" r="5" fill="#176b70" stroke="white"/><text x="95.0" y="125" font-size="19" text-anchor="middle" fill="#475569">0</text><text x="281.0" y="125" font-size="19" text-anchor="middle" fill="#475569">50</text><text x="467.0" y="125" font-size="19" text-anchor="middle" fill="#475569">100</text><text x="653.0" y="125" font-size="19" text-anchor="middle" fill="#475569">150</text><text x="839.0" y="125" font-size="19" text-anchor="middle" fill="#475569">200</text><text x="1025.0" y="125" font-size="19" text-anchor="middle" fill="#475569">250</text><text x="560" y="146" font-size="18" text-anchor="middle" fill="#475569">Days</text></svg><p>20, 25, 30, 35, 35, 40, 45, 180, 220</p><div class="fragment"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Mean</th><th scope="col">Median</th><th scope="col">Mode</th></tr></thead><tbody><tr><th scope="row">70 days</th><td>35 days</td><td>35 days</td></tr></tbody></table></div></div><p class="discussion">Seven of nine clients stayed 45 days or less.</p></div>
+~~~
+
+::: {.notes}
+Ask students to calculate and examine the right tail. (2 min)
+:::
+
+## Selecting a Performance Indicator {#recommend}
+
+~~~{=html}
+<div class="lecture-content"><p>Leadership requests the mean because it is familiar.</p><div class="two-col"><div><p>If the objective is typical client retention:</p><ul class="compact-list"><li>Median as the primary measure.</li><li>Distribution, variability, and n for context.</li></ul></div><div><p>If the objective is service utilization:</p><ul class="compact-list"><li>Mean may help estimate aggregate client-days.</li><li>Long stays are important information.</li></ul></div></div><p class="discussion">Explain your recommendation before the indicator is established.</p></div>
+~~~
+
+::: {.notes}
+Do not change the agreed indicator retrospectively to improve apparent performance. (2 min)
+:::
+
+## Comparing Length of Stay Over Time {#length-of-stay}
+
+~~~{=html}
+<div class="lecture-content"><p class="section-label">Program evaluation · Hypothetical client cohorts</p><p>A grant objective is based on increasing the typical length of stay. One year later, the follow-up cohort has no exceptionally long stays.</p><div class="two-col cohort-compare"><div><table class="data-table"><thead><tr><th scope="col">Measure</th><th scope="col">Baseline</th><th scope="col">Follow-up</th><th scope="col">Change</th></tr></thead><tbody><tr><th scope="row">Mean (days)</th><td>70.0</td><td>32.9</td><td>−53.1%</td></tr><tr><th scope="row">Median (days)</th><td>35.0</td><td>35.0</td><td>0.0%</td></tr><tr><th scope="row">Range (days)</th><td>20–220</td><td>20–45</td><td>—</td></tr><tr><th scope="row">Number of clients</th><td>9</td><td>7</td><td>−2</td></tr></tbody></table></div><div><div data-cohorts class="cohort-controls"><button type="button" data-cohort="both" aria-pressed="true">Both cohorts</button> <button type="button" data-cohort="base" aria-pressed="false">Baseline</button> <button type="button" data-cohort="follow" aria-pressed="false">Follow-up</button><div data-cohort-plot><svg viewBox="0 0 1080 243" role="img" aria-label="Days; Baseline: 20, 25, 30, 35, 35, 40, 45, 180, 220; Follow-up: 20, 25, 30, 35, 35, 40, 45"><text x="4" y="37" font-size="21" fill="#475569">Baseline</text><line x1="95" x2="1025" y1="62" y2="62" stroke="#cbd5e1"/><circle cx="169.40" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="188.00" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="206.60" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="225.20" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="225.20" cy="42" r="5" fill="#176b70" stroke="white"/><circle cx="243.80" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="262.40" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="764.60" cy="52" r="5" fill="#176b70" stroke="white"/><circle cx="913.40" cy="52" r="5" fill="#176b70" stroke="white"/><text x="4" y="131" font-size="21" fill="#475569">Follow-up</text><line x1="95" x2="1025" y1="156" y2="156" stroke="#cbd5e1"/><circle cx="169.40" cy="146" r="5" fill="#176b70" stroke="white"/><circle cx="188.00" cy="146" r="5" fill="#176b70" stroke="white"/><circle cx="206.60" cy="146" r="5" fill="#176b70" stroke="white"/><circle cx="225.20" cy="146" r="5" fill="#176b70" stroke="white"/><circle cx="225.20" cy="136" r="5" fill="#176b70" stroke="white"/><circle cx="243.80" cy="146" r="5" fill="#176b70" stroke="white"/><circle cx="262.40" cy="146" r="5" fill="#176b70" stroke="white"/><text x="95.0" y="219" font-size="19" text-anchor="middle" fill="#475569">0</text><text x="281.0" y="219" font-size="19" text-anchor="middle" fill="#475569">50</text><text x="467.0" y="219" font-size="19" text-anchor="middle" fill="#475569">100</text><text x="653.0" y="219" font-size="19" text-anchor="middle" fill="#475569">150</text><text x="839.0" y="219" font-size="19" text-anchor="middle" fill="#475569">200</text><text x="1025.0" y="219" font-size="19" text-anchor="middle" fill="#475569">250</text><text x="560" y="240" font-size="18" text-anchor="middle" fill="#475569">Days</text></svg></div></div></div></div><p class="discussion">How might the choice of performance indicator affect reporting to the funder?</p><p class="subtle fragment">The change in cohort composition affects the mean. An unchanged median does not establish that program performance is unchanged.</p></div>
+~~~
+
+::: {.notes}
+Baseline 20,25,30,35,35,40,45,180,220; follow-up 20,25,30,35,35,40,45. Mean drops 53.1%; median unchanged. Neither result alone establishes performance change. Discuss cohort composition. (3 min)
+:::
+
+## Reporting Findings to Leadership {#grant-consequences}
+
+~~~{=html}
+<div class="lecture-content"><p>A misleading interpretation may affect grant compliance, funding, resource allocation and staff accountability.</p><p>Write two or three sentences explaining the results to a program director.</p><div class="fragment"><div class="formula-panel"><p>The median remained 35 days. The mean fell from 70 to 32.9 days, reflecting the absence of exceptionally long stays in the follow-up cohort. Assess cohort comparability and service outcomes before attributing the change to program performance.</p></div></div><p class="subtle">Consider ongoing episodes and consistent eligibility and reporting definitions.</p></div>
+~~~
+
+::: {.notes}
+Discuss right censoring without technical detail: ongoing stays are incomplete. An unchanged median does not establish unchanged performance. (3 min)
+:::
+
+## Clinical Practice {#clinical .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content"><div class="divider-body"><p class="dark-copy">Assessing treatment progress</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition from organization-level measures to client-level outcomes.
+:::
+
+## Describing Clinical Treatment Outcomes {#clinical-problem}
+
+~~~{=html}
+<div class="lecture-content"><p class="lead">A clinician wants to understand how eight clients responded to treatment.</p><p>Clients completed a standardized symptom assessment before and after services.</p><ul class="compact-list"><li>Positive change score: numerical improvement.</li><li>Zero: no numerical change.</li><li>Negative: numerical worsening.</li></ul><p class="discussion">How would you summarize the outcomes of this caseload?</p></div>
+~~~
+
+::: {.notes}
+Explain change-score direction and distinguish numerical from clinical significance. (2 min)
+:::
+
+## Examining Individual Outcomes {#clinical-outcomes}
+
+~~~{=html}
+<div class="lecture-content"><p>Mean improvement = 7 points; median improvement = 1 point.</p><svg viewBox="0 0 1080 272" role="img" aria-label="Change in symptom score, positive indicates improvement: Client 1 -8, Client 2 -4, Client 3 0, Client 4 0, Client 5 2, Client 6 6, Client 7 25, Client 8 35"><text x="8" y="40" font-size="19" fill="#475569">Client 1</text><rect x="232.00" y="25" width="128.00" height="19" fill="#a45050"/><text x="225.00" y="40" font-size="19" text-anchor="end" fill="#183247">-8</text><text x="8" y="69" font-size="19" fill="#475569">Client 2</text><rect x="296.00" y="54" width="64.00" height="19" fill="#a45050"/><text x="289.00" y="69" font-size="19" text-anchor="end" fill="#183247">-4</text><text x="8" y="98" font-size="19" fill="#475569">Client 3</text><rect x="360.00" y="83" width="2.00" height="19" fill="#94a3b8"/><text x="367.00" y="98" font-size="19" text-anchor="start" fill="#183247">0</text><text x="8" y="127" font-size="19" fill="#475569">Client 4</text><rect x="360.00" y="112" width="2.00" height="19" fill="#94a3b8"/><text x="367.00" y="127" font-size="19" text-anchor="start" fill="#183247">0</text><text x="8" y="156" font-size="19" fill="#475569">Client 5</text><rect x="360.00" y="141" width="32.00" height="19" fill="#176b70"/><text x="399.00" y="156" font-size="19" text-anchor="start" fill="#183247">2</text><text x="8" y="185" font-size="19" fill="#475569">Client 6</text><rect x="360.00" y="170" width="96.00" height="19" fill="#176b70"/><text x="463.00" y="185" font-size="19" text-anchor="start" fill="#183247">6</text><text x="8" y="214" font-size="19" fill="#475569">Client 7</text><rect x="360.00" y="199" width="400.00" height="19" fill="#176b70"/><text x="767.00" y="214" font-size="19" text-anchor="start" fill="#183247">25</text><text x="8" y="243" font-size="19" fill="#475569">Client 8</text><rect x="360.00" y="228" width="560.00" height="19" fill="#176b70"/><text x="927.00" y="243" font-size="19" text-anchor="start" fill="#183247">35</text><line x1="360.0" x2="360.0" y1="12" y2="257" stroke="#475569" stroke-dasharray="4 4"/></svg><p class="discussion">Does the mean adequately describe the experience of these clients?</p></div>
+~~~
+
+::: {.notes}
+Reveal individual outcomes after asking what the average suggests. Two large numerical changes contribute disproportionately. (3 min)
+:::
+
+## Limitations of Aggregate Clinical Outcomes {#clinical-misuse}
+
+~~~{=html}
+<div class="lecture-content"><p>“On average, clients improved by seven points following treatment.”</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Direction of change</th><th scope="col">Clients</th><th scope="col">Percentage</th></tr></thead><tbody><tr><th scope="row">Improved</th><td>4</td><td>50%</td></tr><tr><th scope="row">No change</th><td>2</td><td>25%</td></tr><tr><th scope="row">Worsened</th><td>2</td><td>25%</td></tr></tbody></table></div><p class="discussion">The mean is accurate, but a clinician could miss clients whose scores worsened.</p><p class="subtle">Improvement after treatment does not establish that treatment caused improvement.</p></div>
+~~~
+
+::: {.notes}
+Discuss why individual review matters and why a pre/post design alone does not establish causation. These categories are not thresholds of clinical significance. (2 min)
+:::
+
+## Individual and Group-Level Interpretation {#clinical-judgment}
+
+~~~{=html}
+<div class="lecture-content"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Level</th><th scope="col">Question</th></tr></thead><tbody><tr><th scope="row">Individual client</th><td>How has this person changed?</td></tr><tr><th scope="row">Caseload</th><td>How are changes distributed?</td></tr><tr><th scope="row">Program</th><td>What are the overall patterns?</td></tr><tr><th scope="row">Research</th><td>How does treatment compare with an appropriate comparison?</td></tr></tbody></table></div><p class="discussion">What else would you request before judging treatment effectiveness?</p></div>
+~~~
+
+::: {.notes}
+Ask about baseline severity, reliability, meaningful change, trajectories, treatment exposure and comparison data. Preview clinical vs statistical significance. (3 min)
+:::
+
+## Research Practice {#research .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content"><div class="divider-body"><p class="dark-copy">Heterogeneity in treatment response</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Introduce the research case. Do not assume response groups are established by a histogram.
+:::
+
+## Summarizing Treatment Response {#research-problem}
+
+~~~{=html}
+<div class="lecture-content"><p class="lead">Researchers report an overall mean and median response score of approximately 50.</p><p>They describe the participants as generally experiencing moderate treatment response.</p><p class="discussion">Is that conclusion supported by the information presented?</p></div>
+~~~
+
+::: {.notes}
+Ask students what distributions could produce the same center. (2 min)
+:::
+
+## Central Tendency in Bimodal Distributions {#research-distribution}
+
+~~~{=html}
+<div class="lecture-content"><div data-switch><div class="quiz-actions"><button type="button" data-view="overall" aria-pressed="true">Overall distribution</button><button type="button" data-view="groups" aria-pressed="false">Known subgroups</button></div><div data-panel="overall"><svg viewBox="0 0 1080 310" role="img" aria-label="Bimodal overall distribution; low frequency near center"><rect x="60" y="245" width="44" height="0" fill="#94a3b8"/><rect x="108" y="225" width="44" height="20" fill="#94a3b8"/><rect x="156" y="195" width="44" height="50" fill="#94a3b8"/><rect x="204" y="135" width="44" height="110" fill="#94a3b8"/><rect x="252" y="75" width="44" height="170" fill="#94a3b8"/><rect x="300" y="55" width="44" height="190" fill="#94a3b8"/><rect x="348" y="85" width="44" height="160" fill="#94a3b8"/><rect x="396" y="145" width="44" height="100" fill="#94a3b8"/><rect x="444" y="185" width="44" height="60" fill="#94a3b8"/><rect x="492" y="195" width="44" height="50" fill="#94a3b8"/><rect x="540" y="195" width="44" height="50" fill="#94a3b8"/><rect x="588" y="185" width="44" height="60" fill="#94a3b8"/><rect x="636" y="145" width="44" height="100" fill="#94a3b8"/><rect x="684" y="85" width="44" height="160" fill="#94a3b8"/><rect x="732" y="55" width="44" height="190" fill="#94a3b8"/><rect x="780" y="75" width="44" height="170" fill="#94a3b8"/><rect x="828" y="135" width="44" height="110" fill="#94a3b8"/><rect x="876" y="195" width="44" height="50" fill="#94a3b8"/><rect x="924" y="225" width="44" height="20" fill="#94a3b8"/><rect x="972" y="245" width="44" height="0" fill="#94a3b8"/><text x="48" y="251" text-anchor="end" font-size="18" fill="#475569">0</text><text x="48" y="151" text-anchor="end" font-size="18" fill="#475569">10</text><text x="48" y="51" text-anchor="end" font-size="18" fill="#475569">20</text><line x1="60" x2="1020" y1="245" y2="245" stroke="#475569"/><line x1="540" x2="540" y1="20" y2="245" stroke="#966016" stroke-width="3" stroke-dasharray="7 5"/><text x="550" y="23" font-size="20" fill="#966016">Overall center = 50</text><text x="60.0" y="270" text-anchor="middle" font-size="18" fill="#475569">0</text><text x="300.0" y="270" text-anchor="middle" font-size="18" fill="#475569">25</text><text x="540.0" y="270" text-anchor="middle" font-size="18" fill="#475569">50</text><text x="780.0" y="270" text-anchor="middle" font-size="18" fill="#475569">75</text><text x="1020.0" y="270" text-anchor="middle" font-size="18" fill="#475569">100</text><text x="540" y="300" font-size="18" text-anchor="middle" fill="#475569">Treatment response score (0–100); frequency on vertical axis</text></svg></div><div data-panel="groups" hidden><svg viewBox="0 0 1080 310" role="img" aria-label="Stacked frequencies of known groups; overlapping scores"><rect x="60" y="245" width="44" height="0" fill="#53649a"/><rect x="60" y="245" width="44" height="0" fill="#176b70"/><rect x="108" y="225" width="44" height="20" fill="#53649a"/><rect x="108" y="225" width="44" height="0" fill="#176b70"/><rect x="156" y="195" width="44" height="50" fill="#53649a"/><rect x="156" y="195" width="44" height="0" fill="#176b70"/><rect x="204" y="135" width="44" height="110" fill="#53649a"/><rect x="204" y="135" width="44" height="0" fill="#176b70"/><rect x="252" y="75" width="44" height="170" fill="#53649a"/><rect x="252" y="75" width="44" height="0" fill="#176b70"/><rect x="300" y="55" width="44" height="190" fill="#53649a"/><rect x="300" y="55" width="44" height="0" fill="#176b70"/><rect x="348" y="95" width="44" height="150" fill="#53649a"/><rect x="348" y="85" width="44" height="10" fill="#176b70"/><rect x="396" y="155" width="44" height="90" fill="#53649a"/><rect x="396" y="145" width="44" height="10" fill="#176b70"/><rect x="444" y="195" width="44" height="50" fill="#53649a"/><rect x="444" y="185" width="44" height="10" fill="#176b70"/><rect x="492" y="215" width="44" height="30" fill="#53649a"/><rect x="492" y="195" width="44" height="20" fill="#176b70"/><rect x="540" y="225" width="44" height="20" fill="#53649a"/><rect x="540" y="195" width="44" height="30" fill="#176b70"/><rect x="588" y="235" width="44" height="10" fill="#53649a"/><rect x="588" y="185" width="44" height="50" fill="#176b70"/><rect x="636" y="235" width="44" height="10" fill="#53649a"/><rect x="636" y="145" width="44" height="90" fill="#176b70"/><rect x="684" y="235" width="44" height="10" fill="#53649a"/><rect x="684" y="85" width="44" height="150" fill="#176b70"/><rect x="732" y="245" width="44" height="0" fill="#53649a"/><rect x="732" y="55" width="44" height="190" fill="#176b70"/><rect x="780" y="245" width="44" height="0" fill="#53649a"/><rect x="780" y="75" width="44" height="170" fill="#176b70"/><rect x="828" y="245" width="44" height="0" fill="#53649a"/><rect x="828" y="135" width="44" height="110" fill="#176b70"/><rect x="876" y="245" width="44" height="0" fill="#53649a"/><rect x="876" y="195" width="44" height="50" fill="#176b70"/><rect x="924" y="245" width="44" height="0" fill="#53649a"/><rect x="924" y="225" width="44" height="20" fill="#176b70"/><rect x="972" y="245" width="44" height="0" fill="#53649a"/><rect x="972" y="245" width="44" height="0" fill="#176b70"/><text x="48" y="251" text-anchor="end" font-size="18" fill="#475569">0</text><text x="48" y="151" text-anchor="end" font-size="18" fill="#475569">10</text><text x="48" y="51" text-anchor="end" font-size="18" fill="#475569">20</text><line x1="60" x2="1020" y1="245" y2="245" stroke="#475569"/><line x1="540" x2="540" y1="20" y2="245" stroke="#966016" stroke-width="3" stroke-dasharray="7 5"/><text x="550" y="23" font-size="20" fill="#966016">Overall center = 50</text><text x="60.0" y="270" text-anchor="middle" font-size="18" fill="#475569">0</text><text x="300.0" y="270" text-anchor="middle" font-size="18" fill="#475569">25</text><text x="540.0" y="270" text-anchor="middle" font-size="18" fill="#475569">50</text><text x="780.0" y="270" text-anchor="middle" font-size="18" fill="#475569">75</text><text x="1020.0" y="270" text-anchor="middle" font-size="18" fill="#475569">100</text><text x="540" y="300" font-size="18" text-anchor="middle" fill="#475569">Treatment response score (0–100); frequency on vertical axis</text></svg><p class="subtle">Group A (purple); Group B (teal). Same observations, partitioned by known groups.</p></div></div><p class="discussion">Few observations lie near the overall center. What does the average conceal?</p></div>
+~~~
+
+::: {.notes}
+Hypothetical data using mirrored bin counts; overall center exactly 50 for bin-midpoint data. Known group memberships are illustrative. Bimodality alone does not prove latent groups. (3 min)
+:::
+
+## Reporting Heterogeneous Responses {#research-misuse}
+
+~~~{=html}
+<div class="lecture-content"><p>A single mean or median may conceal low- and high-response patterns.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Situation</th><th scope="col">Appropriate response</th></tr></thead><tbody><tr><th scope="row">Known groups</th><td>Show group-specific distributions and summaries.</td></tr><tr><th scope="row">Unknown groups</th><td>Investigate possible explanations for multiple peaks.</td></tr><tr><th scope="row">Overall mean is of interest</th><td>Report it with the distribution and relevant group context.</td></tr></tbody></table></div><p class="discussion">Avoid interpreting a moderate overall average as a moderate response for most participants.</p></div>
+~~~
+
+::: {.notes}
+Discuss consequences for treatment guidance and future research. A group difference requires appropriate design and inference. (3 min)
+:::
+
+## Research Activity: Reporting Results {#research-activity}
+
+~~~{=html}
+<div class="lecture-content"><p>You are preparing the results section of the study.</p><ul class="compact-list"><li>Choose statistics for the overall sample and known groups.</li><li>Choose a visualization that makes overlap visible.</li><li>Explain the limits of the overall center.</li><li>Distinguish descriptive differences from evidence of treatment effects.</li></ul><div class="fragment"><p class="formula-panel">Possible report: The pooled response distribution was bimodal, with relatively few observations near its center. Group-specific distributions showed distinct but overlapping response patterns. Further analysis is needed to explain the differences.</p></div></div>
+~~~
+
+::: {.notes}
+Give students a few minutes to draft and discuss. Preview moderators, ANOVA and regression; distinguish exploratory subgroup analysis from prespecified analyses. (4 min)
+:::
+
+## Central Tendency and Other Statistical Methods {#connections}
+
+~~~{=html}
+<div class="lecture-content"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Method</th><th scope="col">Connection</th></tr></thead><tbody><tr><th scope="row">Variability / z-scores</th><td>Spread and distance around the mean</td></tr><tr><th scope="row">Normal distribution</th><td>Mean as a location parameter</td></tr><tr><th scope="row">Sampling distributions</th><td>Variation in sample means across samples</td></tr><tr><th scope="row">Confidence intervals</th><td>Uncertainty in parameter estimates</td></tr><tr><th scope="row">Hypothesis tests / t-tests</th><td>Evidence concerning means or other parameters</td></tr><tr><th scope="row">ANOVA</th><td>Between-group vs within-group variation</td></tr><tr><th scope="row">Regression</th><td>Expected outcome conditional on predictors</td></tr></tbody></table></div></div>
+~~~
+
+::: {.notes}
+Preview concepts without asking students to master them. Include nonparametric methods as alternatives based on question, scale and assumptions. (3 min)
+:::
+
+## Extensions Beyond Elementary Statistics {#advanced}
+
+~~~{=html}
+<div class="lecture-content"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Problem</th><th scope="col">Approach</th></tr></thead><tbody><tr><th scope="row">Extreme values</th><td>Robust statistics</td></tr><tr><th scope="row">Different responses</th><td>Moderation / treatment heterogeneity</td></tr><tr><th scope="row">Multiple response clusters</th><td>Mixture models / latent class analysis</td></tr><tr><th scope="row">Ongoing treatment episodes</th><td>Survival and time-to-event analysis</td></tr><tr><th scope="row">Different typical outcomes by predictor</th><td>Quantile regression</td></tr><tr><th scope="row">Repeated observations over time</th><td>Longitudinal / multilevel analysis</td></tr></tbody></table></div><p class="subtle">Nonparametric methods may also be appropriate for some measurement scales or distributions.</p></div>
+~~~
+
+::: {.notes}
+These are previews only. Explain that advanced methods solve the same kinds of problems using more suitable tools. (3 min)
+:::
+
+## Check Your Understanding {#knowledge-check}
+
+~~~{=html}
+<div class="lecture-content"><div data-question-set><div class="quiz-actions"><button type="button" data-qprev>Previous question</button><span data-qcount>1 / 5</span><button type="button" data-qnext>Next question</button></div><div data-qpage="0"><div class="question" data-question data-answer="2" data-explanation="The sum is 50; divide by 5."><p>What is the mean of 4, 6, 6, 8, and 26?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="question-0" value="0">6</label><label><input type="radio" name="question-0" value="1">8</label><label><input type="radio" name="question-0" value="2">10</label><label><input type="radio" name="question-0" value="3">12</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="1" hidden><div class="question" data-question data-answer="0" data-explanation="The third ordered observation is 6."><p>What is the median of those observations?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="question-1" value="0">6</label><label><input type="radio" name="question-1" value="1">8</label><label><input type="radio" name="question-1" value="2">10</label><label><input type="radio" name="question-1" value="3">26</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="2" hidden><div class="question" data-question data-answer="1" data-explanation="Only the magnitude of the largest observation changes."><p>If 26 increases to 100, what happens?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="question-2" value="0">Both increase</label><label><input type="radio" name="question-2" value="1">Mean increases; median stays the same</label><label><input type="radio" name="question-2" value="2">Median increases; mean stays the same</label><label><input type="radio" name="question-2" value="3">Neither changes</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="3" hidden><div class="question" data-question data-answer="2" data-explanation="Mode can summarize nominal categories."><p>Most frequently selected service type?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="question-3" value="0">Mean</label><label><input type="radio" name="question-3" value="1">Median</label><label><input type="radio" name="question-3" value="2">Mode</label><label><input type="radio" name="question-3" value="3">Standard deviation</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="4" hidden><div class="question" data-question data-answer="2" data-explanation="Equality of means establishes only equality of that summary."><p>Two groups have the same mean. What can we conclude?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="question-4" value="0">Their distributions are identical</label><label><input type="radio" name="question-4" value="1">Their variability is equal</label><label><input type="radio" name="question-4" value="2">Their arithmetic averages are equal</label><label><input type="radio" name="question-4" value="3">Their medians are equal</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div></div></div>
+~~~
+
+::: {.notes}
+Use as formative practice, not graded assessment. Ask students to explain why each alternative is incorrect. (4 min)
+:::
+
+## Applied Statistical Reasoning {#wait-times}
+
+~~~{=html}
+<div class="lecture-content"><div data-quiz="" class="final-activity"><p>A college counseling center records the following appointment wait times (days):</p><p style="font-weight:600;font-variant-numeric:tabular-nums">2, 3, 4, 4, 5, 6, 7, 21, 38</p><p>Calculate the mean, median and mode. Then decide: which reporting approach best describes a typical wait without overlooking access problems?</p><fieldset style="border:0;margin:0;padding:0"><legend style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Choose one reporting approach</legend><div class="quiz-options"><label><input name="wait-quiz" type="radio" value="a"/>Report only the mean of 10 days.</label><label><input name="wait-quiz" type="radio" value="b"/>Report the median of 5 days and describe the long waits.</label><label><input name="wait-quiz" type="radio" value="c"/>Remove the two longest waits before reporting the mean.</label><label><input name="wait-quiz" type="radio" value="d"/>Report only the mode of 4 days.</label></div></fieldset><div class="quiz-actions"><button class="primary" data-check="" type="button">Check answer</button><button data-quiz-reset="" type="button">Reset</button></div><p aria-live="polite" class="feedback" data-feedback="" role="status"></p></div></div>
+~~~
+
+::: {.notes}
+Counseling center waits: mean 10, median 5, mode 4. Ask students to calculate and interpret each before choosing an answer. Then explain why the longest waits matter; consider proportion above a service standard. (4 min)
+:::
+
+## Key Takeaways {#takeaways}
+
+~~~{=html}
+<div class="lecture-content"><ul class="compact-list"><li>The mean, median, and mode describe different aspects of the data.</li><li>A correct calculation may support a misleading interpretation.</li><li>Choose measures based on the distribution and analytical question.</li><li>Report center alongside variability, shape and context.</li><li>Statistical choices have real consequences in professional, clinical and research settings.</li></ul><p class="discussion">Next topic: Measures of Variability.</p></div>
+~~~
+
+::: {.notes}
+Return to the opening three classes. Central tendency tells us where observations are centered; variability tells us how different they are. (2 min)
+:::
+

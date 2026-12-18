@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const q=readFileSync(new URL('../courses/elementary-statistics/lectures/variability.qmd',import.meta.url),'utf8');
+const js=readFileSync(new URL('../assets/lectures/variability.js',import.meta.url),'utf8');
+const context={window:{},document:{readyState:'loading',addEventListener(){}}};vm.runInNewContext(js,context);const {mean,sd,model}=context.window.VariabilityTeaching;
+test('lecture has 42 slides, all with notes',()=>{assert.equal((q.match(/^## /gm)||[]).length,42);assert.equal((q.match(/^::: \{\.notes\}/gm)||[]).length,42);});
+test('illustrative case calculations',()=>{assert.equal(mean([15,45,10,40,40]),30);assert.equal(sd([15,45,10,40,40]).toFixed(2),'16.20');assert.equal(sd([1,2,3,14,30]).toFixed(2),'12.35');assert.equal(sd([0,1,2,7,20]).toFixed(2),'8.28');assert.equal(sd([5,6,7,8,9,10]).toFixed(2),'1.87');assert.equal(sd([-10,-5,0,10,20,30]).toFixed(2),'15.41');});
+test('residual variation changes while regression slope and mean stay fixed',()=>{for(let a=0;a<=8;a++){const m=model(a);assert.ok(Math.abs(m.b-4)<1e-12);assert.equal(m.ym,50);assert.ok(Math.abs(m.sst-(448+10*a*a))<1e-10);assert.ok(Math.abs(m.sse-10*a*a)<1e-10);assert.ok(Math.abs(m.r2-448/m.sst)<1e-12);}});

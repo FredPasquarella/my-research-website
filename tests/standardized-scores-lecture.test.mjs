@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const ctx={window:{},document:{readyState:'loading',addEventListener(){}}};
+vm.runInNewContext(read('assets/lectures/standardized-scores.js'),ctx);
+const {standardize:z,inverse,mean,sd,groupData,refs}=ctx.window.StandardizedScores;
+test('complete lecture and notes',()=>{const q=read('courses/elementary-statistics/lectures/standardized-scores.qmd');assert.equal((q.match(/^## /gm)||[]).length,35);assert.equal((q.match(/^::: \{\.notes\}/gm)||[]).length,35);});
+test('z-score direction, inverse, invalid zero SD and reference changes',()=>{assert.equal(z(85,70,10),1.5);assert.equal(z(55,70,10),-1.5);assert.equal(z(70,70,10),0);assert.equal(inverse(-1.5,70,10),55);assert.ok(Number.isNaN(z(2,2,0)));assert.ok(Number.isNaN(z(2,2,-1)));for(const m of [40,70,100])for(const s of [5,10,25])for(const x of [30,85,110])assert.ok(Math.abs(inverse(z(x,m,s),m,s)-x)<1e-10);assert.equal(z(12,refs.historical.m,refs.historical.s),1);assert.equal(z(12,refs.organization.m,refs.organization.s),-1);assert.equal(z(12,refs.peer.m,refs.peer.s),0);});
+test('sample standardization preserves ordering and produces zero mean and unit SD',()=>{const xs=[2,3,3,4,5,7,18],zs=xs.map(v=>z(v,mean(xs),sd(xs)));assert.ok(Math.abs(mean(zs))<1e-12);assert.ok(Math.abs(sd(zs)-1)<1e-12);assert.ok(zs.every((v,i)=>i===0||v>=zs[i-1]));});
+test('common reference preserves scaled between-group difference; separate references remove group means',()=>{const [a,b]=groupData('raw'),[c,d]=groupData('common'),[e,f]=groupData('separate');assert.equal(mean(b.values)-mean(a.values),20);assert.equal(mean(d.values)-mean(c.values),2);for(const g of [e,f]){assert.ok(Math.abs(mean(g.values))<1e-12);assert.ok(Math.abs(sd(g.values)-1)<1e-12);}assert.equal(z(14,20,3),-2);assert.equal(z(9,8,2),.5);});

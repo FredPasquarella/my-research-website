@@ -17,6 +17,14 @@ This course introduces fundamental statistical concepts and methods used in psyc
 The learning pathway emphasizes conceptual understanding and practical application. It can be followed independently or used to supplement college-level statistics instruction.
 :::
 
+## Lecture presentations
+
+Comprehensive lectures with worked examples, applied case studies, interactive demonstrations and knowledge checks. These accompany the focused interactive lessons in the learning pathway below.
+
+[Measures of Central Tendency](lectures/central-tendency.qmd) — approximately 90 minutes of instruction. Includes professional, clinical and research applications of measures of center. Use the presentation menu to navigate or select scroll view for reading on smaller screens.
+
+[Measures of Variability](lectures/variability.qmd) — spread, consistency, group differences, and an introduction to model fitting.
+
 ## Learning pathway
 
 The 18-week learning pathway is organized into seven units, beginning with research questions and descriptive statistics and progressing toward statistical inference, analysis, and communication. All 17 interactive resources are available for independent practice. The week labels suggest a semester-length sequence; learners can work through the material at their own pace.

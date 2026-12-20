@@ -1,0 +1,428 @@
+---
+pagetitle: "Measures of Variability"
+format:
+  revealjs:
+    include-after-body:
+      - include-components.html
+      - include-variability.html
+---
+
+## Measures of Variability {#title .variability-slide .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content"><div class="title-body"><p class="dark-copy course-title">Elementary Statistics for Psychology</p><h1>Measures of<br>Variability</h1><div class="dark-rule"></div><p class="dark-copy">Fred J. Pasquarella, M.A.</p><p class="dark-copy title-topic">Descriptive Statistics</p></div></div>
+~~~
+
+::: {.notes}
+Connect this lecture to central tendency. Today we describe differences among observations and begin to see why variability is central to statistical models. (1 min)
+:::
+
+## Learning Goals {#learning-goals .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><p class="lead">By the end of this lecture, you should be able to:</p><ul class="compact-list"><li>Calculate and interpret range, interquartile range, variance, and standard deviation.</li><li>Distinguish population variance from sample variance and explain degrees of freedom.</li><li>Use graphs and measures of spread to compare distributions.</li><li>Evaluate variability in everyday, professional, clinical, and research settings.</li><li>Explain how variability relates to uncertainty, group comparisons, and model fit.</li></ul></div>
+~~~
+
+::: {.notes}
+Emphasize calculation, interpretation, choice, communication and connections. (1 min)
+:::
+
+## Comparing Groups with Identical Means {#problem .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><p>Three classes have a mean examination score of 80.</p><svg viewBox="0 0 1080 320" role="img" aria-label="Class A: 65, 70, 75, 80, 85, 90, 95; Class B: 80, 80, 80, 80, 80, 80, 80; Class C: 60, 60, 60, 80, 100, 100, 100"><text x="8" y="45" font-size="21" fill="#475569">Class A</text><line x1="150" x2="1020" y1="65" y2="65" stroke="#cbd5e1"/><line x1="672" x2="672" y1="7" y2="65" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><circle cx="411" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="498" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="585" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="672" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="759" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="846" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="933" cy="56" r="5.5" fill="#176b70" stroke="white"/><text x="8" y="130" font-size="21" fill="#475569">Class B</text><line x1="150" x2="1020" y1="150" y2="150" stroke="#cbd5e1"/><line x1="672" x2="672" y1="92" y2="150" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><circle cx="672" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="672" cy="133" r="5.5" fill="#176b70" stroke="white"/><circle cx="672" cy="125" r="5.5" fill="#176b70" stroke="white"/><circle cx="672" cy="117" r="5.5" fill="#176b70" stroke="white"/><circle cx="672" cy="109" r="5.5" fill="#176b70" stroke="white"/><circle cx="672" cy="101" r="5.5" fill="#176b70" stroke="white"/><circle cx="672" cy="93" r="5.5" fill="#176b70" stroke="white"/><text x="8" y="215" font-size="21" fill="#475569">Class C</text><line x1="150" x2="1020" y1="235" y2="235" stroke="#cbd5e1"/><line x1="672" x2="672" y1="177" y2="235" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><circle cx="324" cy="226" r="5.5" fill="#176b70" stroke="white"/><circle cx="324" cy="218" r="5.5" fill="#176b70" stroke="white"/><circle cx="324" cy="210" r="5.5" fill="#176b70" stroke="white"/><circle cx="672" cy="226" r="5.5" fill="#176b70" stroke="white"/><circle cx="1020" cy="226" r="5.5" fill="#176b70" stroke="white"/><circle cx="1020" cy="218" r="5.5" fill="#176b70" stroke="white"/><circle cx="1020" cy="210" r="5.5" fill="#176b70" stroke="white"/><text x="150" y="295" text-anchor="middle" font-size="18" fill="#475569">50</text><text x="324" y="295" text-anchor="middle" font-size="18" fill="#475569">60</text><text x="498" y="295" text-anchor="middle" font-size="18" fill="#475569">70</text><text x="672" y="295" text-anchor="middle" font-size="18" fill="#475569">80</text><text x="846" y="295" text-anchor="middle" font-size="18" fill="#475569">90</text><text x="1020" y="295" text-anchor="middle" font-size="18" fill="#475569">100</text><text x="585" y="317" text-anchor="middle" font-size="17" fill="#475569">Examination score</text></svg><p class="discussion">What would you need to know before concluding that the classes performed similarly?</p></div>
+~~~
+
+::: {.notes}
+Return to the previous lecture. Class B has no spread; Class C has pronounced dispersion and clustering. Averages cannot establish comparable educational outcomes. Ask students to predict a measure that would distinguish them. (3 min)
+:::
+
+## What Is Variability? {#definition .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><p class="lead">Variability describes how much observations differ from one another or from a reference value.</p><ul class="compact-list"><li>Low variability: observations cluster more closely.</li><li>High variability: observations are more widely dispersed.</li><li>Zero variability: every observation is identical.</li></ul><p class="discussion">Center and variability answer different questions about the same distribution.</p></div>
+~~~
+
+::: {.notes}
+Use the three classes. Emphasize that variability depends on the measurement scale and is not a moral or quality judgment. (2 min)
+:::
+
+## Variability and Distribution Shape {#shape .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><p>Spread is one characteristic of a distribution. Shape, tails, and clusters also matter.</p><svg viewBox="0 0 1080 320" role="img" aria-label="Group A: 0, 2, 4, 6, 8, 10; Group B: 0, 0, 0, 10, 10, 10; Group C: 0, 4, 5, 5, 6, 10"><text x="8" y="45" font-size="21" fill="#475569">Group A</text><line x1="150" x2="1020" y1="65" y2="65" stroke="#cbd5e1"/><line x1="585" x2="585" y1="7" y2="65" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><circle cx="150" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="324" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="498" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="672" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="846" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="1020" cy="56" r="5.5" fill="#176b70" stroke="white"/><text x="8" y="130" font-size="21" fill="#475569">Group B</text><line x1="150" x2="1020" y1="150" y2="150" stroke="#cbd5e1"/><line x1="585" x2="585" y1="92" y2="150" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><circle cx="150" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="150" cy="133" r="5.5" fill="#176b70" stroke="white"/><circle cx="150" cy="125" r="5.5" fill="#176b70" stroke="white"/><circle cx="1020" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="1020" cy="133" r="5.5" fill="#176b70" stroke="white"/><circle cx="1020" cy="125" r="5.5" fill="#176b70" stroke="white"/><text x="8" y="215" font-size="21" fill="#475569">Group C</text><line x1="150" x2="1020" y1="235" y2="235" stroke="#cbd5e1"/><line x1="585" x2="585" y1="177" y2="235" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><circle cx="150" cy="226" r="5.5" fill="#176b70" stroke="white"/><circle cx="498" cy="226" r="5.5" fill="#176b70" stroke="white"/><circle cx="585" cy="226" r="5.5" fill="#176b70" stroke="white"/><circle cx="585" cy="218" r="5.5" fill="#176b70" stroke="white"/><circle cx="672" cy="226" r="5.5" fill="#176b70" stroke="white"/><circle cx="1020" cy="226" r="5.5" fill="#176b70" stroke="white"/><text x="150" y="295" text-anchor="middle" font-size="18" fill="#475569">0</text><text x="324" y="295" text-anchor="middle" font-size="18" fill="#475569">2</text><text x="498" y="295" text-anchor="middle" font-size="18" fill="#475569">4</text><text x="672" y="295" text-anchor="middle" font-size="18" fill="#475569">6</text><text x="846" y="295" text-anchor="middle" font-size="18" fill="#475569">8</text><text x="1020" y="295" text-anchor="middle" font-size="18" fill="#475569">10</text><text x="585" y="317" text-anchor="middle" font-size="17" fill="#475569">Score</text></svg><p class="discussion">All three ranges equal 10 and all means equal 5. The distributions differ.</p></div>
+~~~
+
+::: {.notes}
+Compare how observations are arranged; the same endpoints and center do not establish the same variance. Even center and variance together do not fully characterize a distribution. (2 min)
+:::
+
+## The Range {#range .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><div class="two-col"><div class="formula-panel"><p>Difference between the largest and smallest observation.</p><p class="formula">Range = max − min</p></div><div><p>Scores: 2, 4, 6, 8, 10</p><div class="fragment"><p class="formula">10 − 2 = 8</p></div><p class="subtle">The range retains the original units.</p></div></div><p class="discussion">What information about the other observations does this calculation use?</p></div>
+~~~
+
+::: {.notes}
+Have students calculate first. Distinguish numeric range (8) from endpoints (2 to 10). The range only uses extrema. (2 min)
+:::
+
+## Limitations of the Range {#range-limits .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><p>What happens if one observation changes?</p><svg viewBox="0 0 1080 235" role="img" aria-label="Original: 2, 4, 6, 8, 10; Revised: 2, 4, 6, 8, 30"><text x="8" y="45" font-size="21" fill="#475569">Original</text><line x1="150" x2="1020" y1="65" y2="65" stroke="#cbd5e1"/><line x1="324" x2="324" y1="7" y2="65" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><circle cx="208" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="266" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="324" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="382" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="440" cy="56" r="5.5" fill="#176b70" stroke="white"/><text x="8" y="130" font-size="21" fill="#475569">Revised</text><line x1="150" x2="1020" y1="150" y2="150" stroke="#cbd5e1"/><line x1="440" x2="440" y1="92" y2="150" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><circle cx="208" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="266" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="324" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="382" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="1020" cy="141" r="5.5" fill="#176b70" stroke="white"/><text x="150" y="210" text-anchor="middle" font-size="18" fill="#475569">0</text><text x="324" y="210" text-anchor="middle" font-size="18" fill="#475569">6</text><text x="498" y="210" text-anchor="middle" font-size="18" fill="#475569">12</text><text x="672" y="210" text-anchor="middle" font-size="18" fill="#475569">18</text><text x="846" y="210" text-anchor="middle" font-size="18" fill="#475569">24</text><text x="1020" y="210" text-anchor="middle" font-size="18" fill="#475569">30</text><text x="585" y="232" text-anchor="middle" font-size="17" fill="#475569">Score</text></svg><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Measure</th><th scope="col">Original</th><th scope="col">Revised</th></tr></thead><tbody><tr><th scope="row">Range</th><td>8</td><td>28</td></tr><tr><th scope="row">Median</th><td>6</td><td>6</td></tr></tbody></table></div></div>
+~~~
+
+::: {.notes}
+Only the maximum changed. A range can reveal extremes but is sensitive to them and depends on sample size. Do not call an observation an error merely because it is unusual. (2 min)
+:::
+
+## Percentiles and Quartiles {#quartiles .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><p class="lead">Quartiles divide ordered observations into four portions.</p><p>Ordered scores: 2, 3, 4, 5, 6, 7, 8, 9, 10</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Quartile</th><th scope="col">Interpretation</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Q1</th><td>25th percentile</td><td>3.5</td></tr><tr><th scope="row">Q2</th><td>Median (50th percentile)</td><td>6</td></tr><tr><th scope="row">Q3</th><td>75th percentile</td><td>8.5</td></tr></tbody></table></div><p class="subtle">Convention used here: take the median of each half, excluding the overall median for odd n.</p></div>
+~~~
+
+::: {.notes}
+Demonstrate ordering and halves [2,3,4,5] and [7,8,9,10]. Explain that software packages use differing percentile conventions; the course will state its convention. (2 min)
+:::
+
+## The Interquartile Range {#iqr .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><div class="two-col"><div class="formula-panel"><p>Width of the interval between Q1 and Q3.</p><p class="formula">IQR = Q3 − Q1</p></div><div><p>Q1 = 3.5; Q3 = 8.5</p><div class="fragment"><p class="formula">IQR = 5</p></div><p>The interval from 3.5 to 8.5 describes the middle portion of the ordered distribution.</p></div></div><p class="discussion">Why is IQR often useful with skewed data?</p></div>
+~~~
+
+::: {.notes}
+Explain resistance to extreme magnitudes. With discrete observations and ties, the interval does not necessarily contain exactly half of the observations. (2 min)
+:::
+
+## Boxplots and the Five-Number Summary {#boxplot .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><p>Example: 2, 4, 4, 5, 6, 7, 8, 8, 18.</p><svg viewBox="0 0 1080 235" role="img" aria-label="Modified boxplot: lower whisker 2, Q1 4, median 6, Q3 8, upper whisker 8; 18 is a potential outlier."><line x1="80" y1="175" x2="1000" y2="175" stroke="#94a3b8"/><text x="80" y="201" text-anchor="middle" font-size="18" fill="#475569">0</text><text x="172" y="201" text-anchor="middle" font-size="18" fill="#475569">2</text><text x="264" y="201" text-anchor="middle" font-size="18" fill="#475569">4</text><text x="356" y="201" text-anchor="middle" font-size="18" fill="#475569">6</text><text x="448" y="201" text-anchor="middle" font-size="18" fill="#475569">8</text><text x="540" y="201" text-anchor="middle" font-size="18" fill="#475569">10</text><text x="632" y="201" text-anchor="middle" font-size="18" fill="#475569">12</text><text x="724" y="201" text-anchor="middle" font-size="18" fill="#475569">14</text><text x="816" y="201" text-anchor="middle" font-size="18" fill="#475569">16</text><text x="908" y="201" text-anchor="middle" font-size="18" fill="#475569">18</text><text x="1000" y="201" text-anchor="middle" font-size="18" fill="#475569">20</text><line x1="172" x2="448" y1="105" y2="105" stroke="#183247" stroke-width="3"/><line x1="172" x2="172" y1="85" y2="125" stroke="#183247" stroke-width="3"/><line x1="448" x2="448" y1="85" y2="125" stroke="#183247" stroke-width="3"/><rect x="264" y="72" width="184" height="66" fill="#edf4f4" stroke="#176b70" stroke-width="3"/><line x1="356" x2="356" y1="72" y2="138" stroke="#176b70" stroke-width="4"/><circle cx="908" cy="105" r="8" fill="#966016"/><text x="264" y="58" font-size="18" text-anchor="middle" fill="#475569">Q1</text><text x="356" y="58" font-size="18" text-anchor="middle" fill="#475569">Median</text><text x="448" y="58" font-size="18" text-anchor="middle" fill="#475569">Q3</text><text x="908" y="58" font-size="18" text-anchor="middle" fill="#966016">Potential outlier</text></svg><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Minimum</th><th scope="col">Q1</th><th scope="col">Median</th><th scope="col">Q3</th><th scope="col">Maximum</th></tr></thead><tbody><tr><th scope="row">2</th><td>4</td><td>6</td><td>8</td><td>18</td></tr></tbody></table></div><p class="subtle">Modified boxplot: whiskers extend to the most extreme observations within the fences (here 2 and 8).</p></div>
+~~~
+
+::: {.notes}
+The upper whisker in this example is 8; 18 exceeds Q3+1.5×IQR =14. Explain that the five-number summary includes the maximum, but modified boxplot whiskers do not necessarily equal min/max. (2 min)
+:::
+
+## Identifying Potential Outliers {#outliers .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><div class="two-col"><div class="formula-panel"><p>Lower fence</p><p class="formula">Q1 − 1.5 × IQR</p><p>Upper fence</p><p class="formula">Q3 + 1.5 × IQR</p></div><div><p>Q1 = 4, Q3 = 8, IQR = 4</p><div class="fragment"><p>Lower fence = −2<br>Upper fence = 14</p></div><div class="fragment"><p>18 is flagged for investigation.</p></div></div></div><p class="discussion">A statistical flag is not a reason by itself to delete an observation.</p></div>
+~~~
+
+::: {.notes}
+Distinguish rule-based flags from data-entry errors, valid extreme observations, or distinct populations. Discuss consequences of exclusion and document decisions. (2 min)
+:::
+
+## Deviations from the Mean {#deviations .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><div class="two-col"><div><p>Scores: 2, 4, 6, 8, 10</p><p>Mean = 6</p><p class="formula">xᵢ − x̄</p><p>A deviation gives the direction and distance of an observation from the mean.</p></div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Score</th><th scope="col">Deviation</th></tr></thead><tbody><tr><th scope="row">2</th><td>−4</td></tr><tr><th scope="row">4</th><td>−2</td></tr><tr><th scope="row">6</th><td>0</td></tr><tr><th scope="row">8</th><td>2</td></tr><tr><th scope="row">10</th><td>4</td></tr><tr><th scope="row">Sum</th><td>0</td></tr></tbody></table></div></div><p class="discussion">Why can't the average signed deviation measure spread?</p></div>
+~~~
+
+::: {.notes}
+The deviations sum to zero by construction. Ask students to calculate the deviations and connect to the balance point from central tendency. (2 min)
+:::
+
+## Why Square the Deviations? {#squared .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><div class="two-col"><div><p>Positive and negative deviations cancel.</p><p>Squaring makes each contribution nonnegative and gives larger deviations more weight.</p><div class="fragment"><p><strong>Sum of squared deviations = 40</strong></p></div><p class="subtle">Absolute deviations are another valid approach; squared deviations have useful mathematical properties.</p></div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Observation</th><th scope="col">Deviation from 6</th><th scope="col">Squared deviation</th></tr></thead><tbody><tr><th scope="row">2</th><td>−4</td><td>16</td></tr><tr><th scope="row">4</th><td>−2</td><td>4</td></tr><tr><th scope="row">6</th><td>0</td><td>0</td></tr><tr><th scope="row">8</th><td>2</td><td>4</td></tr><tr><th scope="row">10</th><td>4</td><td>16</td></tr><tr><th scope="row">Total</th><td>0</td><td>40</td></tr></tbody></table></div></div></div>
+~~~
+
+::: {.notes}
+Mention that squared-error criteria are analytically convenient and underlie least squares. Units become squared. Avoid saying squaring is the only possible solution. (2 min)
+:::
+
+## Population Variance {#population-variance .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><div class="two-col"><div class="formula-panel"><p>If these five values are the entire population:</p><p class="formula">σ² = <span class="frac"><span>Σ(Xᵢ − μ)²</span><span>N</span></span></p></div><div><p>Sum of squared deviations = 40</p><p>Population size N = 5</p><div class="fragment"><p class="formula">σ² = 40 / 5 = 8</p></div><p class="subtle">Variance is expressed in squared units.</p></div></div></div>
+~~~
+
+::: {.notes}
+Explain notation, population mean and denominator. This describes the finite population, not an estimate from a sample. (2 min)
+:::
+
+## Sample Variance {#sample-variance .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><div class="two-col"><div class="formula-panel"><p>If the five values are a sample used to estimate population variance:</p><p class="formula">s² = <span class="frac"><span>Σ(xᵢ − x̄)²</span><span>n − 1</span></span></p></div><div><p>Sum of squared deviations = 40</p><p>Sample size n = 5</p><div class="fragment"><p class="formula">s² = 40 / 4 = 10</p></div><p class="subtle">The denominator differs from population variance.</p></div></div></div>
+~~~
+
+::: {.notes}
+Explain that using the sample mean consumes one degree of freedom. Under independent identically distributed sampling with finite variance, n−1 gives an unbiased estimator of population variance; the square root itself is not generally unbiased. (2 min)
+:::
+
+## Degrees of Freedom {#df .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><p class="lead">When the sample mean is known, the deviations must sum to zero.</p><p>Suppose four deviations are −4, −2, 0, and +2.</p><div class="formula-panel"><p>What must the fifth deviation be?</p><div class="fragment"><p class="formula">+4</p></div></div><p>Only four deviations can vary independently once their total is constrained.</p><p class="subtle">Bessel’s correction: divide the sum of squared deviations by n − 1 to estimate population variance.</p></div>
+~~~
+
+::: {.notes}
+Show the constraint; explain that the correction addresses downward bias from fitting the sample mean. The constraint motivates but does not alone prove unbiasedness. A formal derivation is beyond this lecture. (3 min)
+:::
+
+## Standard Deviation {#standard-deviation .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><div class="two-col"><div class="formula-panel"><p>Population standard deviation</p><p class="formula">σ = √σ²</p><p>Sample standard deviation</p><p class="formula">s = √s²</p></div><div><p>For the sample:</p><p class="formula">s = √10 ≈ 3.16</p><p>The standard deviation describes spread around the mean in the original measurement units.</p></div></div><p class="discussion">It is not the average absolute distance from the mean.</p></div>
+~~~
+
+::: {.notes}
+Interpret 3.16 as a measure of spread in score units, not a guarantee that most points are within one SD. Normal-model percentages come later. (2 min)
+:::
+
+## Interactive Exploration of Variability {#spread-explorer .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><p>Group A remains fixed. Change Group B’s distance between adjacent observations.</p><div class="sim-layout var-activity" data-var="spread"><div class="control-panel"><label for="spread-range">Distance (points): <output data-val>2</output></label><input id="spread-range" type="range" min="0" max="25" step="1" value="2"><div class="range-ends"><span>0</span><span>25</span></div><button type="button" data-reset>Reset</button></div><div><svg role="img" aria-label="Interactive statistical plot" viewBox="0 0 730 250"></svg><div class="var-results" data-results aria-live="polite"></div></div></div><p class="discussion">Which measures change? Which remain fixed?</p></div>
+~~~
+
+::: {.notes}
+Group A [46,48,50,52,54]; B = 50 plus [−2,−1,0,1,2] times the slider. At zero all values equal 50; at 25, range 100. Ask students to predict how variance scales when distances double. (4 min)
+:::
+
+## Selecting a Measure of Variability {#choosing .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Question or data feature</th><th scope="col">Useful approach</th></tr></thead><tbody><tr><th scope="row">How far apart are the extremes?</th><td>Range and endpoints</td></tr><tr><th scope="row">How wide is the middle portion?</th><td>IQR, often with median</td></tr><tr><th scope="row">How dispersed are scores around the mean?</th><td>SD, often with mean</td></tr><tr><th scope="row">Estimating a population variance</th><td>Sample variance (n − 1)</td></tr><tr><th scope="row">Skewness, tails, or clusters matter</th><td>Graph plus suitable summaries</td></tr></tbody></table></div><p class="discussion">The question and distribution determine what to report.</p></div>
+~~~
+
+::: {.notes}
+Use these as guidelines, not absolute rules. Explain that variance is valuable for modeling and SD is often easier to communicate. (2 min)
+:::
+
+## Variability in Everyday Life {#everyday .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><p class="lead">People routinely make decisions based on consistency and risk, even when they do not calculate a standard deviation.</p><ul class="compact-list"><li>Commute time and arriving on schedule.</li><li>Weekly household expenses and budgeting.</li><li>Exam scores across assessments.</li><li>Sleep duration and day-to-day functioning.</li></ul><p class="discussion">When is an average insufficient for planning?</p></div>
+~~~
+
+::: {.notes}
+Ask students for an example where consistent performance matters more than a high average, and another where flexibility matters. (2 min)
+:::
+
+## Comparing Consistency and Predictability {#commute .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><svg viewBox="0 0 1080 235" role="img" aria-label="Route A: 28, 32, 29, 31, 30; Route B: 15, 45, 10, 40, 40"><text x="8" y="45" font-size="21" fill="#475569">Route A</text><line x1="150" x2="1020" y1="65" y2="65" stroke="#cbd5e1"/><line x1="672" x2="672" y1="7" y2="65" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><circle cx="637.2" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="706.8000000000001" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="654.5999999999999" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="689.4" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="672" cy="56" r="5.5" fill="#176b70" stroke="white"/><text x="8" y="130" font-size="21" fill="#475569">Route B</text><line x1="150" x2="1020" y1="150" y2="150" stroke="#cbd5e1"/><line x1="672" x2="672" y1="92" y2="150" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><circle cx="411" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="933" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="324" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="846" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="846" cy="133" r="5.5" fill="#176b70" stroke="white"/><text x="150" y="210" text-anchor="middle" font-size="18" fill="#475569">0</text><text x="324" y="210" text-anchor="middle" font-size="18" fill="#475569">10</text><text x="498" y="210" text-anchor="middle" font-size="18" fill="#475569">20</text><text x="672" y="210" text-anchor="middle" font-size="18" fill="#475569">30</text><text x="846" y="210" text-anchor="middle" font-size="18" fill="#475569">40</text><text x="1020" y="210" text-anchor="middle" font-size="18" fill="#475569">50</text><text x="585" y="232" text-anchor="middle" font-size="17" fill="#475569">Minutes</text></svg><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Measure</th><th scope="col">Route A</th><th scope="col">Route B</th></tr></thead><tbody><tr><th scope="row">Mean</th><td>30</td><td>30</td></tr><tr><th scope="row">Range</th><td>4</td><td>35</td></tr><tr><th scope="row">Sample SD</th><td>1.58</td><td>16.20</td></tr></tbody></table></div><p class="discussion">Which route would you choose if arriving on time were particularly important?</p></div>
+~~~
+
+::: {.notes}
+Both hypothetical routes average 30 minutes. A has lower observed variability. With only five days, do not assume a precise future probability or causal route effect. (3 min)
+:::
+
+## Professional Practice {#professional .variability-slide .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content"><div class="divider-body"><p class="dark-copy">Evaluating access to behavioral health services</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to evaluating service delivery. (divider)
+:::
+
+## Evaluating Appointment Wait Times {#access .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><p class="lead">Two service locations report a mean appointment wait of 10 days.</p><p>Leadership wants to determine whether clients experience comparable access.</p><ul class="compact-list"><li>Is the average the relevant performance indicator?</li><li>How often do clients wait longer than a service standard?</li><li>Are differences related to urgency, preference, staffing, or scheduling?</li></ul><p class="discussion">What additional information would you request?</p></div>
+~~~
+
+::: {.notes}
+Use a fictional organization. Clarify the definition of wait time and who is included; completed appointments may omit clients still waiting. (2 min)
+:::
+
+## Comparing Service Locations {#locations .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><svg viewBox="0 0 1080 235" role="img" aria-label="Location A: 8, 9, 10, 11, 12; Location B: 1, 2, 3, 14, 30"><text x="8" y="45" font-size="21" fill="#475569">Location A</text><line x1="150" x2="1020" y1="65" y2="65" stroke="#cbd5e1"/><line x1="440" x2="440" y1="7" y2="65" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><circle cx="382" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="411" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="440" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="469" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="498" cy="56" r="5.5" fill="#176b70" stroke="white"/><text x="8" y="130" font-size="21" fill="#475569">Location B</text><line x1="150" x2="1020" y1="150" y2="150" stroke="#cbd5e1"/><line x1="440" x2="440" y1="92" y2="150" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><circle cx="179" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="208" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="237" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="556" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="1020" cy="141" r="5.5" fill="#176b70" stroke="white"/><text x="150" y="210" text-anchor="middle" font-size="18" fill="#475569">0</text><text x="324" y="210" text-anchor="middle" font-size="18" fill="#475569">6</text><text x="498" y="210" text-anchor="middle" font-size="18" fill="#475569">12</text><text x="672" y="210" text-anchor="middle" font-size="18" fill="#475569">18</text><text x="846" y="210" text-anchor="middle" font-size="18" fill="#475569">24</text><text x="1020" y="210" text-anchor="middle" font-size="18" fill="#475569">30</text><text x="585" y="232" text-anchor="middle" font-size="17" fill="#475569">Wait time (days)</text></svg><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Measure</th><th scope="col">Location A</th><th scope="col">Location B</th></tr></thead><tbody><tr><th scope="row">Mean</th><td>10</td><td>10</td></tr><tr><th scope="row">Median</th><td>10</td><td>3</td></tr><tr><th scope="row">Sample SD</th><td>1.58</td><td>12.35</td></tr><tr><th scope="row">Waits over 14 days</th><td>0 / 5</td><td>1 / 5</td></tr></tbody></table></div></div>
+~~~
+
+::: {.notes}
+Compare spread, median, and the tail. These are intentionally small hypothetical samples, not a basis for causal claims. The threshold is illustrative. (3 min)
+:::
+
+## Limitations of Average Wait Times {#access-misuse .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><p>A report concludes that the locations provide equivalent access because their average wait is identical.</p><ul class="compact-list"><li>The report obscures the difference in client experiences.</li><li>An average can conceal long delays for a subset of clients.</li><li>Variability may reflect appropriate triage, preferences, or operational problems.</li></ul><p class="discussion">What would happen if leadership allocated resources based only on the mean?</p></div>
+~~~
+
+::: {.notes}
+Discuss consequences: missed bottlenecks, poor allocation, and equity concerns. Do not assume that all variability is undesirable. Compare case mix and definitions. (2 min)
+:::
+
+## Reporting Findings to Leadership {#access-report .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><div class="formula-panel"><p>Both locations averaged 10 days. Location B had more variable waits (SD 12.35 versus 1.58 days), including one 30-day wait in this small example.</p></div><ul class="compact-list"><li>Report distributions and sample sizes.</li><li>Include relevant service thresholds and long waits.</li><li>Investigate potential explanations before recommending changes.</li></ul></div>
+~~~
+
+::: {.notes}
+Ask students to rewrite the report for a nontechnical audience. Encourage communicating practical significance and limitations rather than ranking locations from five records. (3 min)
+:::
+
+## Clinical Practice {#clinical .variability-slide .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content"><div class="divider-body"><p class="dark-copy">Understanding individual differences in treatment response</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition from service access to client outcomes. (divider)
+:::
+
+## Variability in Clinical Outcomes {#clinical-problem .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><p class="lead">A clinician compares two groups using pre-to-post symptom change scores.</p><ul class="compact-list"><li>Positive change: numerical improvement.</li><li>Zero: no numerical change.</li><li>Negative change: numerical worsening.</li></ul><p>Both groups average 7.5 points of improvement.</p><p class="discussion">Does this imply that the groups experienced comparable outcomes?</p></div>
+~~~
+
+::: {.notes}
+Use fictional scores and define direction explicitly. Explain that clinical significance requires scale context, reliable change and other evidence. (2 min)
+:::
+
+## Comparing Treatment Response Distributions {#clinical-distributions .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><svg viewBox="0 0 1080 235" role="img" aria-label="Group A: 5, 6, 7, 8, 9, 10; Group B: -10, -5, 0, 10, 20, 30"><text x="8" y="45" font-size="21" fill="#475569">Group A</text><line x1="150" x2="1020" y1="65" y2="65" stroke="#cbd5e1"/><line x1="530.625" x2="530.625" y1="7" y2="65" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><circle cx="476.25" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="498" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="519.75" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="541.5" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="563.25" cy="56" r="5.5" fill="#176b70" stroke="white"/><circle cx="585" cy="56" r="5.5" fill="#176b70" stroke="white"/><text x="8" y="130" font-size="21" fill="#475569">Group B</text><line x1="150" x2="1020" y1="150" y2="150" stroke="#cbd5e1"/><line x1="530.625" x2="530.625" y1="92" y2="150" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><circle cx="150" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="258.75" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="367.5" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="585" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="802.5" cy="141" r="5.5" fill="#176b70" stroke="white"/><circle cx="1020" cy="141" r="5.5" fill="#176b70" stroke="white"/><text x="150" y="210" text-anchor="middle" font-size="18" fill="#475569">-10</text><text x="324" y="210" text-anchor="middle" font-size="18" fill="#475569">-2</text><text x="498" y="210" text-anchor="middle" font-size="18" fill="#475569">6</text><text x="672" y="210" text-anchor="middle" font-size="18" fill="#475569">14</text><text x="846" y="210" text-anchor="middle" font-size="18" fill="#475569">22</text><text x="1020" y="210" text-anchor="middle" font-size="18" fill="#475569">30</text><text x="585" y="232" text-anchor="middle" font-size="17" fill="#475569">Improvement score</text></svg><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Measure</th><th scope="col">Group A</th><th scope="col">Group B</th></tr></thead><tbody><tr><th scope="row">Mean</th><td>7.5</td><td>7.5</td></tr><tr><th scope="row">Sample SD</th><td>1.87</td><td>15.41</td></tr><tr><th scope="row">Worsened numerically</th><td>0 / 6</td><td>2 / 6</td></tr></tbody></table></div></div>
+~~~
+
+::: {.notes}
+Ask students to identify how the conclusion changes after seeing individual scores. Discuss what SD summarizes and what counts of worsening add. (3 min)
+:::
+
+## Limitations of Group-Level Summaries {#clinical-misuse .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><p>A report states that the treatments are equally effective because average improvement is the same.</p><ul class="compact-list"><li>Equal means do not establish equivalent effectiveness.</li><li>Group B includes both substantial improvement and worsening.</li><li>A larger SD may reflect meaningful differences in response, measurement error, or other influences.</li></ul><p class="discussion">What could be missed if individual outcomes are not examined?</p></div>
+~~~
+
+::: {.notes}
+Discuss follow-up assessment without prescribing care. The data are not enough to attribute outcomes to treatment; study design and measurement matter. (2 min)
+:::
+
+## Individual and Group-Level Interpretation {#clinical-judgment .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Group-level questions</th><th scope="col">Individual-level questions</th></tr></thead><tbody><tr><th scope="row">How do outcomes vary?</th><td>Who improved or worsened?</td></tr><tr><th scope="row">Are results consistent?</th><td>Is change clinically meaningful?</td></tr><tr><th scope="row">What explanations are plausible?</th><td>Is further assessment warranted?</td></tr></tbody></table></div><p class="discussion">Consistency is not the same as effectiveness; variable outcomes are not automatically evidence of poor treatment.</p></div>
+~~~
+
+::: {.notes}
+Invite students to propose a reporting strategy including center, spread and counts. Avoid equating numerical change with clinical significance. (3 min)
+:::
+
+## Research Practice {#research .variability-slide .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content"><div class="divider-body"><p class="dark-copy">Variability within and between groups</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to inference and modeling. (divider)
+:::
+
+## Comparing Experimental Treatment Groups {#research-problem .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><p class="lead">Two studies report a 20-point difference between group means.</p><p>In one study, observations cluster near each group’s mean; in the other, observations are widely dispersed.</p><p class="discussion">Would the same mean difference have the same interpretation in both studies?</p></div>
+~~~
+
+::: {.notes}
+Separate magnitude in original units from magnitude relative to within-group spread. Hold sample size and other design factors conceptually fixed. (2 min)
+:::
+
+## Variability and Group Overlap {#overlap .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><p>The two illustrative normal models have means of 40 and 60. Adjust their common standard deviation.</p><div class="sim-layout var-activity" data-var="overlap"><div class="control-panel"><label for="overlap-range">Common SD: <output data-val>7</output></label><input id="overlap-range" type="range" min="5" max="25" step="1" value="7"><div class="range-ends"><span>5</span><span>25</span></div><button type="button" data-reset>Reset</button></div><div><svg role="img" aria-label="Interactive statistical plot" viewBox="0 0 730 250"></svg><div class="var-results" data-results aria-live="polite"></div></div></div><p class="discussion">The difference in means stays fixed at 20. What happens to overlap?</p></div>
+~~~
+
+::: {.notes}
+Explain the shared density scale, normal models (not empirical histograms), and standardized separation 20/σ. Larger SD produces more overlap here. This is not a hypothesis test and does not establish statistical significance. (3 min)
+:::
+
+## Interpreting Differences Between Groups {#research-misuse .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><ul class="compact-list"><li>A large raw difference can be small relative to within-group spread.</li><li>A small raw difference can be important when variability is low or the outcome matters.</li><li>Variability influences estimation precision; sample size and design matter as well.</li></ul><p class="discussion">Avoid treating a difference in means, a standardized effect, or a p-value as a complete account of the evidence.</p></div>
+~~~
+
+::: {.notes}
+Explain the distinction between practical importance, standardized separation and statistical significance. Later lessons address sampling uncertainty and formal tests. (2 min)
+:::
+
+## Research Activity: Comparing Studies {#research-activity .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Illustrative study</th><th scope="col">Mean difference</th><th scope="col">Common SD</th><th scope="col">Standardized difference</th></tr></thead><tbody><tr><th scope="row">Study A</th><td>20</td><td>5</td><td>4.00</td></tr><tr><th scope="row">Study B</th><td>20</td><td>20</td><td>1.00</td></tr></tbody></table></div><p>Both studies report the same raw difference.</p><ul class="compact-list"><li>Which study has more within-group variability?</li><li>Which has greater standardized separation?</li><li>What would you need to assess precision or causal interpretation?</li></ul></div>
+~~~
+
+::: {.notes}
+Discuss sample sizes, sampling procedures, allocation, measurement reliability, distributions and uncertainty. The values here use known illustrative common SD, not an estimated pooled sample SD. (3 min)
+:::
+
+## Variability and Statistical Analysis {#connections .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Method</th><th scope="col">Role of variability</th></tr></thead><tbody><tr><th scope="row">Z-scores and normal models</th><td>Distance relative to standard deviation</td></tr><tr><th scope="row">Sampling distributions and standard error</th><td>Variability of a statistic across samples</td></tr><tr><th scope="row">Confidence intervals and power</th><td>Uncertainty and sensitivity to effects</td></tr><tr><th scope="row">t-tests and ANOVA</th><td>Group differences relative to estimated variation</td></tr><tr><th scope="row">Regression</th><td>Explained and residual variation</td></tr></tbody></table></div><p class="subtle">SD describes spread among observations; SE describes sampling variability of a statistic.</p></div>
+~~~
+
+::: {.notes}
+Preview each method rather than teach it. For a sample mean under independent sampling, SE = σ/√n (estimated with s/√n). ANOVA partitions sums of squares. (3 min)
+:::
+
+## From Describing Variability to Fitting Models {#model-fitting .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><p>A mean-only model predicts the same outcome for everyone. A regression model predicts outcomes using a predictor.</p><div class="sim-layout var-activity" data-var="regression"><div class="control-panel"><label for="regression-range">Residual variability: <output data-val>3</output></label><input id="regression-range" type="range" min="0" max="8" step="1" value="3"><div class="range-ends"><span>0</span><span>8</span></div><p class="subtle">Prediction model</p><div class="var-choice"><button type="button" data-model="mean" aria-pressed="false">Mean only</button><button type="button" data-model="line" aria-pressed="true">Fitted line</button></div><button type="button" data-reset>Reset</button></div><div><svg role="img" aria-label="Interactive statistical plot" viewBox="0 0 730 250"></svg><div class="var-results" data-results aria-live="polite"></div></div></div><p class="discussion">Which predictions leave less unexplained variation?</p></div>
+~~~
+
+::: {.notes}
+The illustrative x values are 1–7, y = 50 + 4(x−4) + a·[1,−1,−1,2,−1,−1,1]. Residuals sum to zero and are orthogonal to x, so OLS slope remains 4. SST=448+10a², SSE=10a², R²=448/SST. The mean model SSE equals SST. Explain that residuals are observed minus fitted values; least squares minimizes their squared sum. Good fit does not imply causation or good out-of-sample prediction. (4 min)
+:::
+
+## Extending the Idea of Variability {#extensions .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><ul class="compact-list"><li>ANOVA: separates variation between groups from variation within groups.</li><li>Regression: assesses variation explained by fitted predictions and variation remaining in residuals.</li><li>Psychometrics: distinguishes meaningful individual differences from measurement error.</li><li>Multilevel models: can describe differences within individuals, between individuals, and across settings.</li></ul><p class="discussion">Statistical analysis is often about identifying sources of variability, not simply calculating averages.</p></div>
+~~~
+
+::: {.notes}
+Keep these previews conceptual. Discuss how a model can reduce unexplained variation without explaining everything. Introduce the idea of residual variation, not assumptions or formal inference yet. (1 min)
+:::
+
+## Check Your Understanding {#knowledge-check .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><div data-question-set><div class="quiz-actions"><button type="button" data-qprev>Previous question</button><span data-qcount>1 / 5</span><button type="button" data-qnext>Next question</button></div><div data-qpage="0" ><div class="question" data-question data-answer="2" data-explanation="Subtract the minimum (2) from the maximum (10)."><p>What is the range of 2, 4, 6, 8, 10?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="var-check-0" value="0">4</label><label><input type="radio" name="var-check-0" value="1">6</label><label><input type="radio" name="var-check-0" value="2">8</label><label><input type="radio" name="var-check-0" value="3">10</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="1" hidden><div class="question" data-question data-answer="1" data-explanation="Divide 40 by n−1 = 4, giving 10."><p>For these data, the sum of squared deviations is 40. What is the sample variance?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="var-check-1" value="0">8</label><label><input type="radio" name="var-check-1" value="1">10</label><label><input type="radio" name="var-check-1" value="2">6.32</label><label><input type="radio" name="var-check-1" value="3">3.16</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="2" hidden><div class="question" data-question data-answer="2" data-explanation="The mean also increases by 5, so deviations from the mean do not change."><p>What happens to the standard deviation if every score increases by 5?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="var-check-2" value="0">Increases by 5</label><label><input type="radio" name="var-check-2" value="1">Decreases by 5</label><label><input type="radio" name="var-check-2" value="2">Stays the same</label><label><input type="radio" name="var-check-2" value="3">Becomes zero</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="3" hidden><div class="question" data-question data-answer="1" data-explanation="A fence flags unusual values; context determines the appropriate response."><p>What does an observation beyond a boxplot fence establish?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="var-check-3" value="0">It is a data error</label><label><input type="radio" name="var-check-3" value="1">It is a potential outlier to investigate</label><label><input type="radio" name="var-check-3" value="2">It must be excluded</label><label><input type="radio" name="var-check-3" value="3">It proves a separate population</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="4" hidden><div class="question" data-question data-answer="2" data-explanation="Slope describes predicted change. Residual squared error describes unexplained variation; causation is a separate question."><p>If two fitted lines have the same slope, but one has larger residuals, what can we conclude?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="var-check-4" value="0">Both fit equally well</label><label><input type="radio" name="var-check-4" value="1">The steeper line fits better</label><label><input type="radio" name="var-check-4" value="2">Residual squared error is larger when residuals have greater squared magnitudes</label><label><input type="radio" name="var-check-4" value="3">The predictor causes the outcome</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div></div></div>
+~~~
+
+::: {.notes}
+Use formative questions. Ask for reasoning before revealing feedback. If time is limited, assign the remaining items for review. (4 min)
+:::
+
+## Applied Statistical Reasoning {#applied .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><p>Two counseling center locations have wait times (days):</p><p><strong>A:</strong> 4, 5, 6, 7, 8 &nbsp;&nbsp; <strong>B:</strong> 0, 1, 2, 7, 20</p><p>Calculate mean, range and sample SD; then choose a reporting approach.</p><div data-question-set><div class="quiz-actions"><button type="button" data-qprev>Previous question</button><span data-qcount>1 / 1</span><button type="button" data-qnext>Next question</button></div><div data-qpage="0" ><div class="question" data-question data-answer="1" data-explanation="Both means are 6; A range 4 and SD 1.58, B range 20 and SD 8.28. Report long waits and investigate context."><p>Which summary best communicates access?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="var-applied-0" value="0">Both locations average 6 days, so access is equivalent.</label><label><input type="radio" name="var-applied-0" value="1">A averages 6 days, B averages 6 days; B has much greater spread and a 20-day wait.</label><label><input type="radio" name="var-applied-0" value="2">Exclude the 20-day wait without investigation.</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div></div></div>
+~~~
+
+::: {.notes}
+Allow students to calculate. B squared deviations: 36+25+16+1+196=274; s=√(274/4)=8.28. Discuss reporting sample size, distributions and threshold performance. (4 min)
+:::
+
+## Key Takeaways {#takeaways .variability-slide}
+
+~~~{=html}
+<div class="lecture-content"><ul class="compact-list"><li>Measures of spread complement measures of center.</li><li>Range and IQR describe different parts of a distribution; variance and SD use all observations.</li><li>Choose and interpret summaries in context. Investigate unusual values.</li><li>Variability may reflect meaningful individual differences, measurement error, or other influences.</li><li>Model fitting is concerned with explaining variation and assessing residual variation.</li></ul><p class="discussion">Next topic: Standardized Scores (z-scores).</p></div>
+~~~
+
+::: {.notes}
+Return to the three classes. Ask how center, spread, shape and context combine to communicate outcomes. Connect to standardization in the next lecture. (2 min)
+:::

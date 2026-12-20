@@ -95,5 +95,26 @@ try{
  await page.locator('#knowledge-check [data-qnext]').click();assert.equal(await page.locator('#knowledge-check [data-qcount]').textContent(),'2 / 5');
  await goLecture('applied');const aq=page.locator('#applied [data-question]').first();await aq.locator('input[value="1"]').check();await aq.locator('[data-submit]').click();assert.match(await aq.locator('.feedback').innerText(),/8\.28/);
  assert.deepEqual(errors,[]);
- console.log('All instructional browser checks passed, including both native lectures.');
+ console.log('Variability browser checks passed.');
+ errors=[];
+ const zResponse=await page.goto(base.replace('/lessons/','/lectures/')+'standardized-scores.html');assert.ok(zResponse.ok(),'standardized scores lecture loads');
+ await page.waitForFunction(()=>window.Reveal?.isReady()&&window.StandardizedScores);
+ assert.equal(await page.evaluate(()=>Reveal.getTotalSlides()),35);
+ await goLecture('explorer');const ze=page.locator('[data-z-explorer]');
+ const zSet=async(id,v)=>page.locator('#'+id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},v);
+ assert.equal(await ze.locator('[data-z-value]').textContent(),'+1.50');
+ await zSet('z-raw',55);assert.equal(await ze.locator('[data-z-value]').textContent(),'-1.50');
+ await zSet('z-mean',55);assert.equal(await ze.locator('[data-z-value]').textContent(),'0.00');
+ await zSet('z-raw',75);await zSet('z-sd',5);assert.equal(await ze.locator('[data-z-value]').textContent(),'+4.00');
+ await ze.locator('[data-z-reset]').click();assert.equal(await ze.locator('[data-z-value]').textContent(),'+1.50');
+ await goLecture('reference');await page.locator('[data-ref="organization"]').click();assert.equal(await page.locator('[data-ref-score]').textContent(),'z = -1.00');
+ await page.locator('[data-ref="peer"]').click();assert.equal(await page.locator('[data-ref-score]').textContent(),'z = 0.00');
+ await goLecture('group-reference');await page.locator('[data-group-mode="common"]').click();assert.match(await page.locator('[data-group-summary]').textContent(),/difference = 2\./);
+ await page.locator('[data-group-mode="separate"]').click();assert.match(await page.locator('[data-group-summary]').textContent(),/difference = 0\./);
+ await goLecture('knowledge-check');const zq=page.locator('#knowledge-check [data-question]').first();await zq.locator('input[value="0"]').check();await zq.locator('[data-submit]').click();assert.match(await zq.locator('.feedback').innerText(),/^Not quite/);
+ await zq.locator('input[value="2"]').check();await zq.locator('[data-submit]').click();assert.match(await zq.locator('.feedback').innerText(),/^Correct/);
+ await page.locator('#knowledge-check [data-qnext]').click();assert.equal(await page.locator('#knowledge-check [data-qcount]').textContent(),'2 / 5');
+ await goLecture('applied');const za=page.locator('#applied [data-question]');await za.locator('input[value="2"]').check();await za.locator('[data-submit]').click();assert.match(await za.locator('.feedback').innerText(),/^Correct/);
+ assert.deepEqual(errors,[]);
+ console.log('All instructional browser checks passed, including all three native lectures.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}

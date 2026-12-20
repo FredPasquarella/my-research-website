@@ -1,0 +1,358 @@
+---
+pagetitle: "Standardized Scores"
+format:
+  revealjs:
+    include-after-body:
+      - include-components.html
+      - include-standardized-scores.html
+---
+
+## Standardized Scores {#title .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content zlecture"><div class="title-body"><p class="dark-copy course-title">Elementary Statistics for Psychology</p><h1>Standardized<br>Scores</h1><div class="dark-rule"></div><p class="dark-copy">Fred J. Pasquarella, M.A.</p><p class="dark-copy title-topic">Descriptive Statistics</p></div></div>
+~~~
+
+::: {.notes}
+Connect center and variability to the position of an individual observation. (1 min)
+:::
+
+## Learning Goals {#learning-goals}
+
+~~~{=html}
+<div class="lecture-content zlecture"><p class="lead">By the end of this lecture, you should be able to:</p><ul class="compact-list"><li>Calculate and interpret positive, negative, and zero z-scores.</li><li>Convert between raw scores and standardized scores.</li><li>Compare relative standing across appropriate reference distributions.</li><li>Explain what standardization does and does not change.</li><li>Recognize inappropriate reference groups and misleading interpretations.</li><li>Connect standardization to probability, inference, and statistical models.</li></ul></div>
+~~~
+
+::: {.notes}
+Emphasize interpretation, appropriate reference groups and communication. (1 min)
+:::
+
+## Comparing Scores from Different Distributions {#problem}
+
+~~~{=html}
+<div class="lecture-content zlecture"><p>Two students take different examinations. Who performed better relative to their own class?</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Measure</th><th scope="col">Student A</th><th scope="col">Student B</th></tr></thead><tbody><tr><th scope="row">Raw examination score</th><td>84</td><td>90</td></tr><tr><th scope="row">Class mean</th><td>72</td><td>80</td></tr><tr><th scope="row">Class standard deviation</th><td>6</td><td>10</td></tr></tbody></table></div><div class="fragment"><div class="formula-panel"><p>Student A is 12 points above the mean, or 2 SDs. Student B is 10 points above the mean, or 1 SD.</p></div></div><p class="discussion">Does higher raw performance necessarily imply higher relative standing?</p></div>
+~~~
+
+::: {.notes}
+Ask for a prediction before revealing the comparison. Neither relative standing nor raw score proves greater mastery across non-equivalent examinations. (3 min)
+:::
+
+## What Is a Standardized Score? {#definition}
+
+~~~{=html}
+<div class="lecture-content zlecture"><p class="lead">A z-score expresses an observation’s position relative to a reference mean, in units of the reference standard deviation.</p><ul class="compact-list"><li>A positive z-score lies above the reference mean.</li><li>A negative z-score lies below the reference mean.</li><li>A z-score of zero lies at the reference mean.</li></ul><p class="discussion">The reference distribution is part of the meaning of every z-score.</p></div>
+~~~
+
+::: {.notes}
+Use a reference distribution that is meaningful for the question. Standardization is a linear transformation, not a normality assumption. (2 min)
+:::
+
+## Distance from the Mean {#distance}
+
+~~~{=html}
+<div class="lecture-content zlecture"><p>Assessment score: 85. Reference mean: 70.</p><div class="formula-panel"><p class="formula">85 − 70 = 15</p><p>The observation is 15 score points above the mean.</p></div><p class="discussion">Is a 15-point difference large? What else do you need to know?</p></div>
+~~~
+
+::: {.notes}
+Ask students to imagine reference SDs of 5 and 20. The same raw difference can represent very different relative distances. (2 min)
+:::
+
+## Distance in Standard Deviation Units {#units}
+
+~~~{=html}
+<div class="lecture-content zlecture"><p>Suppose a reference distribution has a standard deviation of 10 points.</p><svg viewBox="0 0 1080 205" role="img" aria-label="Standardized number line from minus three to plus three. Highlighted score 1.5 standard deviations from zero."><line x1="80" x2="1000" y1="125" y2="125" stroke="#94a3b8" stroke-width="2"/><line x1="80" x2="80" y1="118" y2="132" stroke="#475569"/><text x="80" y="160" font-size="22" text-anchor="middle" fill="#475569">-3</text><line x1="233.333" x2="233.333" y1="118" y2="132" stroke="#475569"/><text x="233.333" y="160" font-size="22" text-anchor="middle" fill="#475569">-2</text><line x1="386.666" x2="386.666" y1="118" y2="132" stroke="#475569"/><text x="386.666" y="160" font-size="22" text-anchor="middle" fill="#475569">-1</text><line x1="539.999" x2="539.999" y1="118" y2="132" stroke="#475569"/><text x="539.999" y="160" font-size="22" text-anchor="middle" fill="#475569">0</text><line x1="693.332" x2="693.332" y1="118" y2="132" stroke="#475569"/><text x="693.332" y="160" font-size="22" text-anchor="middle" fill="#475569">+1</text><line x1="846.665" x2="846.665" y1="118" y2="132" stroke="#475569"/><text x="846.665" y="160" font-size="22" text-anchor="middle" fill="#475569">+2</text><line x1="999.998" x2="999.998" y1="118" y2="132" stroke="#475569"/><text x="999.998" y="160" font-size="22" text-anchor="middle" fill="#475569">+3</text><line x1="539.999" x2="539.999" y1="28" y2="125" stroke="#966016" stroke-dasharray="5 4"/><text x="539.999" y="19" font-size="20" text-anchor="middle" fill="#966016">Mean</text><line x1="539.999" x2="769.9985" y1="75" y2="75" stroke="#176b70" stroke-width="4"/><circle cx="769.9985" cy="75" r="9" fill="#176b70"/><text x="769.9985" y="57" font-size="24" text-anchor="middle" fill="#176b70">z = +1.5</text><text x="540" y="195" font-size="19" text-anchor="middle" fill="#475569">Standard deviations from the mean</text></svg><div class="formula-panel"><p>15 points ÷ 10 points per standard deviation = 1.5 standard deviations above the mean.</p></div></div>
+~~~
+
+::: {.notes}
+The units cancel. A z-score is dimensionless; it conveys standardized distance, not a percentile. The number line does not assume a normal distribution. (2 min)
+:::
+
+## The z-Score Formula {#formula}
+
+~~~{=html}
+<div class="lecture-content zlecture"><div class="two-col"><div><div class="formula-panel"><p class="subtle">Using population or fixed reference parameters</p><p class="formula">z = <span class="frac"><span>X − μ</span><span>σ</span></span></p><p>X = observation<br>μ = reference mean<br>σ = reference SD</p></div></div><div><div class="formula-panel"><p class="subtle">Standardizing within a sample</p><p class="formula">zᵢ = <span class="frac"><span>xᵢ − x̄</span><span>s</span></span></p><p>xᵢ = observation<br>x̄ = sample mean<br>s = sample SD</p></div></div></div><p class="subtle">Use the mean and standard deviation of the intended reference distribution; SD must be greater than zero.</p></div>
+~~~
+
+::: {.notes}
+Discuss reference statistics versus population parameters. The sample version uses the sample SD. Both are valid when their reference matches the intended comparison. (3 min)
+:::
+
+## Calculating a Positive z-Score {#positive}
+
+~~~{=html}
+<div class="lecture-content zlecture"><div class="two-col"><div><p>An assessment score is 85. The reference mean is 70 and SD is 10.</p><p class="formula">z = <span class="frac"><span>85 − 70</span><span>10</span></span></p></div><div><div class="fragment"><p class="formula">z = +1.5</p><p>The score is 1.5 standard deviations above the reference mean.</p></div></div></div><svg viewBox="0 0 1080 205" role="img" aria-label="Standardized number line from minus three to plus three. Highlighted score 1.5 standard deviations from zero."><line x1="80" x2="1000" y1="125" y2="125" stroke="#94a3b8" stroke-width="2"/><line x1="80" x2="80" y1="118" y2="132" stroke="#475569"/><text x="80" y="160" font-size="22" text-anchor="middle" fill="#475569">-3</text><line x1="233.333" x2="233.333" y1="118" y2="132" stroke="#475569"/><text x="233.333" y="160" font-size="22" text-anchor="middle" fill="#475569">-2</text><line x1="386.666" x2="386.666" y1="118" y2="132" stroke="#475569"/><text x="386.666" y="160" font-size="22" text-anchor="middle" fill="#475569">-1</text><line x1="539.999" x2="539.999" y1="118" y2="132" stroke="#475569"/><text x="539.999" y="160" font-size="22" text-anchor="middle" fill="#475569">0</text><line x1="693.332" x2="693.332" y1="118" y2="132" stroke="#475569"/><text x="693.332" y="160" font-size="22" text-anchor="middle" fill="#475569">+1</text><line x1="846.665" x2="846.665" y1="118" y2="132" stroke="#475569"/><text x="846.665" y="160" font-size="22" text-anchor="middle" fill="#475569">+2</text><line x1="999.998" x2="999.998" y1="118" y2="132" stroke="#475569"/><text x="999.998" y="160" font-size="22" text-anchor="middle" fill="#475569">+3</text><line x1="539.999" x2="539.999" y1="28" y2="125" stroke="#966016" stroke-dasharray="5 4"/><text x="539.999" y="19" font-size="20" text-anchor="middle" fill="#966016">Mean</text><line x1="539.999" x2="769.9985" y1="75" y2="75" stroke="#176b70" stroke-width="4"/><circle cx="769.9985" cy="75" r="9" fill="#176b70"/><text x="769.9985" y="57" font-size="24" text-anchor="middle" fill="#176b70">z = +1.5</text><text x="540" y="195" font-size="19" text-anchor="middle" fill="#475569">Standard deviations from the mean</text></svg></div>
+~~~
+
+::: {.notes}
+Reveal calculation and interpretation. The plus sign indicates direction, not whether the outcome is desirable. (2 min)
+:::
+
+## Negative and Zero z-Scores {#negative}
+
+~~~{=html}
+<div class="lecture-content zlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Raw score</th><th scope="col">Reference mean</th><th scope="col">SD</th><th scope="col">z</th></tr></thead><tbody><tr><th scope="row">55</th><td>70</td><td>10</td><td>−1.50</td></tr><tr><th scope="row">70</th><td>70</td><td>10</td><td>0.00</td></tr><tr><th scope="row">85</th><td>70</td><td>10</td><td>+1.50</td></tr></tbody></table></div><svg viewBox="0 0 1080 205" role="img" aria-label="Standardized number line from minus three to plus three. Highlighted score -1.5 standard deviations from zero."><line x1="80" x2="1000" y1="125" y2="125" stroke="#94a3b8" stroke-width="2"/><line x1="80" x2="80" y1="118" y2="132" stroke="#475569"/><text x="80" y="160" font-size="22" text-anchor="middle" fill="#475569">-3</text><line x1="233.333" x2="233.333" y1="118" y2="132" stroke="#475569"/><text x="233.333" y="160" font-size="22" text-anchor="middle" fill="#475569">-2</text><line x1="386.666" x2="386.666" y1="118" y2="132" stroke="#475569"/><text x="386.666" y="160" font-size="22" text-anchor="middle" fill="#475569">-1</text><line x1="539.999" x2="539.999" y1="118" y2="132" stroke="#475569"/><text x="539.999" y="160" font-size="22" text-anchor="middle" fill="#475569">0</text><line x1="693.332" x2="693.332" y1="118" y2="132" stroke="#475569"/><text x="693.332" y="160" font-size="22" text-anchor="middle" fill="#475569">+1</text><line x1="846.665" x2="846.665" y1="118" y2="132" stroke="#475569"/><text x="846.665" y="160" font-size="22" text-anchor="middle" fill="#475569">+2</text><line x1="999.998" x2="999.998" y1="118" y2="132" stroke="#475569"/><text x="999.998" y="160" font-size="22" text-anchor="middle" fill="#475569">+3</text><line x1="539.999" x2="539.999" y1="28" y2="125" stroke="#966016" stroke-dasharray="5 4"/><text x="539.999" y="19" font-size="20" text-anchor="middle" fill="#966016">Mean</text><line x1="539.999" x2="309.9995" y1="75" y2="75" stroke="#176b70" stroke-width="4"/><circle cx="309.9995" cy="75" r="9" fill="#176b70"/><text x="309.9995" y="57" font-size="24" text-anchor="middle" fill="#176b70">z = -1.5</text><text x="540" y="195" font-size="19" text-anchor="middle" fill="#475569">Standard deviations from the mean</text></svg><p class="discussion">How would you explain the meaning of −1.5 without using the word “bad”?</p></div>
+~~~
+
+::: {.notes}
+The negative sign indicates direction. Zero is not missing data and does not mean zero raw score. (2 min)
+:::
+
+## Converting z-Scores to Raw Scores {#inverse}
+
+~~~{=html}
+<div class="lecture-content zlecture"><div class="two-col"><div><div class="formula-panel"><p class="formula">X = μ + zσ</p><p>Rearrange the original formula.</p></div></div><div><p>Reference mean = 70<br>Reference SD = 10<br>z = −1.5</p><div class="fragment"><p class="formula">X = 70 − 15 = 55</p></div></div></div><p class="discussion">What raw score corresponds to z = +2?</p></div>
+~~~
+
+::: {.notes}
+The answer is 90. Reverse conversion requires the same reference parameters used to standardize. (2 min)
+:::
+
+## Properties of a Standardized Distribution {#properties}
+
+~~~{=html}
+<div class="lecture-content zlecture"><p class="lead">When all observations are standardized using their own mean and corresponding SD:</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Statistic or property</th><th scope="col">After standardization</th></tr></thead><tbody><tr><th scope="row">Mean</th><td>0</td></tr><tr><th scope="row">Standard deviation</th><td>1</td></tr><tr><th scope="row">Variance</th><td>1</td></tr><tr><th scope="row">Rank and distribution shape</th><td>Unchanged</td></tr></tbody></table></div><p class="subtle">These results use the same SD convention before and after standardization (sample or population).</p></div>
+~~~
+
+::: {.notes}
+If standardizing a different sample against external norms, its mean need not be zero and its SD need not equal one. Positive linear transformations preserve ordering and distribution shape. (2 min)
+:::
+
+## Check Your Intuition {#intuition}
+
+~~~{=html}
+<div class="lecture-content zlecture"><p>An observation is 85 and the reference mean is 70.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Scenario</th><th scope="col">Reference SD</th><th scope="col">Predicted standardized distance</th></tr></thead><tbody><tr><th scope="row">A</th><td>5</td><td>?</td></tr><tr><th scope="row">B</th><td>10</td><td>?</td></tr><tr><th scope="row">C</th><td>20</td><td>?</td></tr></tbody></table></div><div class="fragment"><div class="formula-panel"><p>A: +3.00 &nbsp;&nbsp; B: +1.50 &nbsp;&nbsp; C: +0.75</p></div></div><p class="discussion">Why does increasing the reference SD bring the z-score closer to zero?</p></div>
+~~~
+
+::: {.notes}
+Ask for predictions before reveal. A larger unit of spread makes a fixed difference fewer SD units away. (2 min)
+:::
+
+## Interactive Standardization Explorer {#explorer}
+
+~~~{=html}
+<div class="lecture-content zlecture"><p>Change the observation, reference mean, or reference standard deviation independently.</p><div class="z-sim" data-z-explorer><div class="z-controls"><label for="z-raw">Raw score: <output for="z-raw" data-output="z-raw">85</output></label><input id="z-raw" data-z-input="z-raw" type="range" min="30" max="110" step="1" value="85"><div class="range-ends"><span>30</span><span>110</span></div><label for="z-mean">Reference mean: <output for="z-mean" data-output="z-mean">70</output></label><input id="z-mean" data-z-input="z-mean" type="range" min="40" max="100" step="1" value="70"><div class="range-ends"><span>40</span><span>100</span></div><label for="z-sd">Reference SD: <output for="z-sd" data-output="z-sd">10</output></label><input id="z-sd" data-z-input="z-sd" type="range" min="5" max="25" step="1" value="10"><div class="range-ends"><span>5</span><span>25</span></div><button data-z-reset type="button">Reset</button></div><div><svg viewBox="0 0 730 250" role="img" aria-label="Raw score and reference standard deviation number line"></svg><div class="z-readout" aria-live="polite"><span data-z-equation></span><strong data-z-value></strong><p data-z-interpretation></p></div></div></div></div>
+~~~
+
+::: {.notes}
+First vary the raw score, then the mean, then the SD. Ask students to create a negative z-score, zero, and a z-score of +2. The SD slider excludes zero because division by zero is undefined. (4 min)
+:::
+
+## Comparing Observations Across Distributions {#comparison}
+
+~~~{=html}
+<div class="lecture-content zlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Measure</th><th scope="col">Student A</th><th scope="col">Student B</th></tr></thead><tbody><tr><th scope="row">Raw score</th><td>84</td><td>90</td></tr><tr><th scope="row">Reference mean</th><td>72</td><td>80</td></tr><tr><th scope="row">Reference SD</th><td>6</td><td>10</td></tr><tr><th scope="row">Standardized score</th><td>+2.00</td><td>+1.00</td></tr></tbody></table></div><svg viewBox="0 0 1080 205" role="img" aria-label="Standardized number line from minus three to plus three. Highlighted score 2 standard deviations from zero."><line x1="80" x2="1000" y1="125" y2="125" stroke="#94a3b8" stroke-width="2"/><line x1="80" x2="80" y1="118" y2="132" stroke="#475569"/><text x="80" y="160" font-size="22" text-anchor="middle" fill="#475569">-3</text><line x1="233.333" x2="233.333" y1="118" y2="132" stroke="#475569"/><text x="233.333" y="160" font-size="22" text-anchor="middle" fill="#475569">-2</text><line x1="386.666" x2="386.666" y1="118" y2="132" stroke="#475569"/><text x="386.666" y="160" font-size="22" text-anchor="middle" fill="#475569">-1</text><line x1="539.999" x2="539.999" y1="118" y2="132" stroke="#475569"/><text x="539.999" y="160" font-size="22" text-anchor="middle" fill="#475569">0</text><line x1="693.332" x2="693.332" y1="118" y2="132" stroke="#475569"/><text x="693.332" y="160" font-size="22" text-anchor="middle" fill="#475569">+1</text><line x1="846.665" x2="846.665" y1="118" y2="132" stroke="#475569"/><text x="846.665" y="160" font-size="22" text-anchor="middle" fill="#475569">+2</text><line x1="999.998" x2="999.998" y1="118" y2="132" stroke="#475569"/><text x="999.998" y="160" font-size="22" text-anchor="middle" fill="#475569">+3</text><line x1="539.999" x2="539.999" y1="28" y2="125" stroke="#966016" stroke-dasharray="5 4"/><text x="539.999" y="19" font-size="20" text-anchor="middle" fill="#966016">Mean</text><line x1="539.999" x2="846.665" y1="75" y2="75" stroke="#176b70" stroke-width="4"/><circle cx="846.665" cy="75" r="9" fill="#176b70"/><text x="846.665" y="57" font-size="24" text-anchor="middle" fill="#176b70">z = +2</text><text x="540" y="195" font-size="19" text-anchor="middle" fill="#475569">Standard deviations from the mean</text></svg><p class="discussion">The higher relative score is not automatically evidence of greater absolute knowledge.</p></div>
+~~~
+
+::: {.notes}
+Revisit the opening question. Relative standing is interpretable when the reference is meaningful, but cross-test equivalence and rank percentiles require more evidence. (2 min)
+:::
+
+## Standardization and Distribution Shape {#shape}
+
+~~~{=html}
+<div class="lecture-content zlecture"><p>A positive linear transformation moves and rescales the observations; it does not remove skewness or outliers.</p><svg viewBox="0 0 1080 150" role="img" aria-label="Raw scores: 2, 3, 3, 4, 5, 7, 18"><text x="7" y="45" font-size="19" fill="#475569">Raw scores</text><line x1="150" x2="1020" y1="65" y2="65" stroke="#cbd5e1"/><line x1="411" x2="411" y1="10" y2="65" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><circle cx="237" cy="56" r="6" fill="#176b70" stroke="white"/><circle cx="280.5" cy="56" r="6" fill="#176b70" stroke="white"/><circle cx="280.5" cy="46" r="6" fill="#176b70" stroke="white"/><circle cx="324" cy="56" r="6" fill="#176b70" stroke="white"/><circle cx="367.5" cy="56" r="6" fill="#176b70" stroke="white"/><circle cx="454.5" cy="56" r="6" fill="#176b70" stroke="white"/><circle cx="933" cy="56" r="6" fill="#176b70" stroke="white"/><text x="150" y="125" text-anchor="middle" font-size="18" fill="#475569">0</text><text x="324" y="125" text-anchor="middle" font-size="18" fill="#475569">4</text><text x="498" y="125" text-anchor="middle" font-size="18" fill="#475569">8</text><text x="672" y="125" text-anchor="middle" font-size="18" fill="#475569">12</text><text x="846" y="125" text-anchor="middle" font-size="18" fill="#475569">16</text><text x="1020" y="125" text-anchor="middle" font-size="18" fill="#475569">20</text><text x="585" y="147" font-size="18" text-anchor="middle" fill="#475569">Raw score</text></svg><svg viewBox="0 0 1080 150" role="img" aria-label="z-scores: -0.72, -0.54, -0.54, -0.36, -0.18, 0.18, 2.17"><text x="7" y="45" font-size="19" fill="#475569">z-scores</text><line x1="150" x2="1020" y1="65" y2="65" stroke="#cbd5e1"/><line x1="411" x2="411" y1="10" y2="65" stroke="#966016" stroke-width="2" stroke-dasharray="5 4"/><circle cx="237" cy="56" r="6" fill="#176b70" stroke="white"/><circle cx="280.5" cy="56" r="6" fill="#176b70" stroke="white"/><circle cx="280.5" cy="46" r="6" fill="#176b70" stroke="white"/><circle cx="324" cy="56" r="6" fill="#176b70" stroke="white"/><circle cx="367.5" cy="56" r="6" fill="#176b70" stroke="white"/><circle cx="454.5" cy="56" r="6" fill="#176b70" stroke="white"/><circle cx="933" cy="56" r="6" fill="#176b70" stroke="white"/><text x="150" y="125" text-anchor="middle" font-size="18" fill="#475569">-1.08</text><text x="324" y="125" text-anchor="middle" font-size="18" fill="#475569">-0.36</text><text x="498" y="125" text-anchor="middle" font-size="18" fill="#475569">0.36</text><text x="672.0000000000001" y="125" text-anchor="middle" font-size="18" fill="#475569">1.08</text><text x="846" y="125" text-anchor="middle" font-size="18" fill="#475569">1.81</text><text x="1020" y="125" text-anchor="middle" font-size="18" fill="#475569">2.53</text><text x="585" y="147" font-size="18" text-anchor="middle" fill="#475569">Sample SD units</text></svg><p class="subtle">Raw mean = 6; sample SD ≈ 5.54. Standardized mean = 0; sample SD = 1.</p></div>
+~~~
+
+::: {.notes}
+The raw and standardized graphs use corresponding axis limits so the point geometry is unchanged. Ask whether standardizing a skewed variable makes it normal. It does not. (3 min)
+:::
+
+## Limitations of Standardized Scores {#limits}
+
+~~~{=html}
+<div class="lecture-content zlecture"><ul class="compact-list"><li>A z-score is not automatically a percentile; a reference distribution or probability model is needed.</li><li>A positive or negative score is not inherently good or bad.</li><li>If the reference SD is zero, standard z-scores are undefined.</li><li>Standardization does not establish equivalence between tests, constructs, or populations.</li></ul><p class="discussion">Always identify what was measured and the reference used.</p></div>
+~~~
+
+::: {.notes}
+Discuss that standardized scores may be calculated without a normality assumption. Percentiles can be found empirically or via an appropriate probability model. (2 min)
+:::
+
+## Comparing Performance Across Scales {#everyday}
+
+~~~{=html}
+<div class="lecture-content zlecture"><p>A student earns 84 on a 100-point exam and 42 on a 50-point exam.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Measure</th><th scope="col">Exam A</th><th scope="col">Exam B</th></tr></thead><tbody><tr><th scope="row">Raw score</th><td>84 / 100</td><td>42 / 50</td></tr><tr><th scope="row">Percentage</th><td>84%</td><td>84%</td></tr><tr><th scope="row">Reference mean</th><td>72</td><td>40</td></tr><tr><th scope="row">Reference SD</th><td>6</td><td>4</td></tr><tr><th scope="row">z-score</th><td>+2.00</td><td>+0.50</td></tr></tbody></table></div><p class="discussion">Equal percentages can represent different relative standing.</p></div>
+~~~
+
+::: {.notes}
+Discuss test difficulty, reference group, and why this comparison does not demonstrate equivalent mastery. (2 min)
+:::
+
+## Interpreting Relative Standing {#direction}
+
+~~~{=html}
+<div class="lecture-content zlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Measure</th><th scope="col">Raw / mean / SD</th><th scope="col">z</th><th scope="col">Direction</th></tr></thead><tbody><tr><th scope="row">Running time (sec)</th><td>12 / 14 / 1</td><td>−2.00</td><td>Faster than mean</td></tr><tr><th scope="row">Sleep duration (hr)</th><td>9 / 7 / 1</td><td>+2.00</td><td>Longer than mean</td></tr><tr><th scope="row">Symptom severity</th><td>65 / 50 / 10</td><td>+1.50</td><td>More severe</td></tr></tbody></table></div><p class="discussion">The sign describes location. The meaning depends on the variable and the question.</p></div>
+~~~
+
+::: {.notes}
+Ask whether either direction is desirable for each example. More sleep is not inherently better, and comparative values alone cannot determine individual wellbeing. (3 min)
+:::
+
+## Professional Practice {#professional .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content zlecture"><div class="divider-body"><p class="dark-copy">Comparing program performance</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to the applied context; the divider has no separate instructional time.
+:::
+
+## Comparing Performance Across Programs {#programs}
+
+~~~{=html}
+<div class="lecture-content zlecture"><p class="lead">A behavioral health organization compares appointment waits across two programs.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Measure</th><th scope="col">Program A</th><th scope="col">Program B</th></tr></thead><tbody><tr><th scope="row">Current wait (days)</th><td>12</td><td>18</td></tr><tr><th scope="row">Historical mean (days)</th><td>10</td><td>20</td></tr><tr><th scope="row">Historical SD (days)</th><td>2</td><td>4</td></tr><tr><th scope="row">z-score</th><td>+1.00</td><td>−0.50</td></tr></tbody></table></div><p class="discussion">Which program has the shorter current wait? Which is performing better relative to its own historical mean?</p></div>
+~~~
+
+::: {.notes}
+A has the shorter absolute wait; B is below its own baseline mean. Lower waits may be desirable but compare case mix, definitions, and service standards. (2 min)
+:::
+
+## Selecting a Reference Distribution {#reference}
+
+~~~{=html}
+<div class="lecture-content zlecture"><p>A program’s current wait is 12 days. The reference can change the interpretation.</p><div data-z-reference class="z-reference"><div class="quiz-actions"><button type="button" data-ref="historical" aria-pressed="true">Historical program</button><button type="button" data-ref="organization" aria-pressed="false">Organization-wide</button><button type="button" data-ref="peer" aria-pressed="false">Comparable programs</button></div><div class="z-ref-summary" aria-live="polite"><div data-ref-parameters></div><strong data-ref-score></strong><p data-ref-interpretation></p></div><svg viewBox="0 0 730 190" role="img" aria-label="Selected reference distribution number line"></svg></div><p class="subtle">Illustrative references only. Use data with consistent definitions, time periods, and relevant populations.</p></div>
+~~~
+
+::: {.notes}
+Historical mean 10, SD 2: +1. Organization mean 15, SD 3: −1. Comparable programs mean 12, SD 4: 0. The raw value stays fixed. Choose the reference based on the decision, not the most favorable score. (3 min)
+:::
+
+## Limitations of Relative Performance {#professional-misuse}
+
+~~~{=html}
+<div class="lecture-content zlecture"><p>Both programs report improved standardized performance relative to their own historical baselines.</p><ul class="compact-list"><li>A favorable relative score does not demonstrate compliance with an absolute service standard.</li><li>Different populations, periods, and variability can make standardized comparisons misleading.</li><li>Reports should include actual wait times, reference definitions, sample sizes, and relevant targets.</li></ul><p class="discussion">If the service target is 10 days, neither current wait of 12 or 18 days meets it.</p></div>
+~~~
+
+::: {.notes}
+Explain why standardized metrics complement rather than replace original-unit indicators. Avoid concluding that differences are causal or that a benchmark is necessarily fair. (2 min)
+:::
+
+## Clinical Practice {#clinical .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content zlecture"><div class="divider-body"><p class="dark-copy">Interpreting standardized assessment results</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to the applied context; the divider has no separate instructional time.
+:::
+
+## Standardized Psychological Assessments {#assessment}
+
+~~~{=html}
+<div class="lecture-content zlecture"><p class="lead">Norm-referenced assessments compare a person’s score with a specified reference population.</p><ul class="compact-list"><li>Reference populations may differ by age, language, or other relevant characteristics.</li><li>Standard scores express position relative to the chosen norms.</li><li>Interpretation requires the assessment’s scoring direction, validity, reliability, and intended use.</li></ul><p class="subtle">The following numbers are hypothetical teaching examples, not published test norms.</p></div>
+~~~
+
+::: {.notes}
+Distinguish standardized administration from statistical standardization. Norm-referenced interpretation depends on appropriateness of the test and norms. (2 min)
+:::
+
+## Interpreting Scores Relative to Norms {#norms}
+
+~~~{=html}
+<div class="lecture-content zlecture"><div class="two-col"><div><div class="formula-panel"><p>Hypothetical symptom severity score: 65</p><p>Norm mean = 50; SD = 10</p><p class="formula">z = <span class="frac"><span>65 − 50</span><span>10</span></span> = 1.5</p></div></div><div><div class="formula-panel"><p>A conventional linear T-score scale</p><p class="formula">T = 50 + 10z</p><div class="fragment"><p class="formula">T = 65</p></div></div></div></div><p class="discussion">The symptom score is 1.5 SDs above the reference mean. Higher symptom severity may indicate greater concern, not better functioning.</p></div>
+~~~
+
+::: {.notes}
+Linear T-scores use mean 50 and SD 10 in the reference. Some real instruments use nonlinear norm conversions; follow their manuals. Do not infer diagnosis or treatment need from this example alone. (3 min)
+:::
+
+## Limitations of Standardized Clinical Measures {#clinical-limits}
+
+~~~{=html}
+<div class="lecture-content zlecture"><ul class="compact-list"><li>Norms must be appropriate for the individual and purpose.</li><li>A standardized score does not establish a diagnosis or clinical significance.</li><li>Measurement error can affect interpretation.</li><li>Change over time should use comparable scoring and reference procedures.</li></ul><p class="discussion">A relative standing score is one part of a broader assessment, not a complete clinical conclusion.</p></div>
+~~~
+
+::: {.notes}
+Differentiate relative standing, raw change, reliable change, and clinical significance. Do not interpret the hypothetical score as a clinical cutoff. (3 min)
+:::
+
+## Research Practice {#research .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content zlecture"><div class="divider-body"><p class="dark-copy">Comparing variables and reference groups</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to the applied context; the divider has no separate instructional time.
+:::
+
+## Standardizing Research Variables {#variables}
+
+~~~{=html}
+<div class="lecture-content zlecture"><p>Researchers collect stress scores and hours of sleep using different units.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Variable</th><th scope="col">Observation</th><th scope="col">Reference mean</th><th scope="col">Reference SD</th><th scope="col">z</th></tr></thead><tbody><tr><th scope="row">Stress score</th><td>30</td><td>20</td><td>5</td><td>+2.00</td></tr><tr><th scope="row">Sleep (hours)</th><td>6</td><td>8</td><td>1</td><td>−2.00</td></tr></tbody></table></div><p class="discussion">The standardized distances have the same magnitude but opposite directions. Are stress and sleep now measuring the same construct?</p></div>
+~~~
+
+::: {.notes}
+No. Standardization changes units, not construct validity. Discuss interpretation of direction and why combined indices need conceptual and measurement justification. (2 min)
+:::
+
+## Comparing Standardized Distributions {#group-reference}
+
+~~~{=html}
+<div class="lecture-content zlecture"><p>Two treatment groups have raw means of 40 and 60. Compare a common reference with separate group references.</p><div data-z-groups><div class="quiz-actions"><button type="button" data-group-mode="raw" aria-pressed="true">Raw scores</button><button type="button" data-group-mode="common" aria-pressed="false">Common reference</button><button type="button" data-group-mode="separate" aria-pressed="false">Within each group</button></div><svg viewBox="0 0 730 235" role="img" aria-label="Two treatment group distributions"></svg><div data-group-summary aria-live="polite" class="z-group-summary"></div></div><p class="discussion">What happens to the between-group difference when each group is centered on its own mean?</p></div>
+~~~
+
+::: {.notes}
+Raw A [36,38,40,42,44], B [56,58,60,62,64]. Common fixed reference μ=50, σ=10 gives means −1 and +1. Separate sample means and SDs produce mean zero in both groups and identical relative patterns. These are distinct transformations answering distinct questions. (4 min)
+:::
+
+## Choosing an Appropriate Reference Group {#research-misuse}
+
+~~~{=html}
+<div class="lecture-content zlecture"><p>A researcher standardizes each treatment group separately, then compares their average z-scores.</p><div class="formula-panel"><p>Each group’s standardized mean is zero by construction. The original 20-point difference has been removed from the transformed group means.</p></div><ul class="compact-list"><li>Use a common meaningful reference to preserve between-group differences.</li><li>Within-group standardization can be appropriate when the question concerns relative position within each group.</li></ul><p class="discussion">Choose the transformation based on the analytical question, not convenience.</p></div>
+~~~
+
+::: {.notes}
+Emphasize that separate standardization does not prove equality of raw group outcomes. A common reference preserves the raw mean difference scaled by the common SD. (2 min)
+:::
+
+## Standardization, Probability, and Inference {#inference}
+
+~~~{=html}
+<div class="lecture-content zlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Context</th><th scope="col">Reference used</th></tr></thead><tbody><tr><th scope="row">Individual observation</th><td>Distribution of observations</td></tr><tr><th scope="row">Normal probability</th><td>Specified normal model; z maps to tail area</td></tr><tr><th scope="row">Sample mean</th><td>Sampling distribution; use standard error</td></tr><tr><th scope="row">Hypothesis testing</th><td>Null model and appropriate reference statistic</td></tr></tbody></table></div><p class="subtle">For a sample mean under independent sampling with known population SD, the standardized statistic is (x̄ − μ₀)/(σ/√n). The sampling distribution, not raw-score spread, determines the inference.</p><p class="discussion">Standardized distance is the common idea; the reference and denominator depend on the problem.</p></div>
+~~~
+
+::: {.notes}
+Preview the normal model and inference. A z-score alone is not a probability. Avoid teaching normal approximation conditions in detail until probability and sampling distributions. (3 min)
+:::
+
+## Standardization in Statistical Models {#models}
+
+~~~{=html}
+<div class="lecture-content zlecture"><ul class="compact-list"><li>Correlation describes linear association without depending on original units.</li><li>Standardizing both predictor and outcome in simple linear regression with an intercept gives a slope equal to the correlation.</li><li>Standardized coefficients in multiple regression express conditional associations in SD units; they do not automatically establish predictor importance.</li><li>Standardized residuals assess prediction errors relative to estimated residual variability.</li></ul><p class="discussion">Standardization changes the scale of a model, not its evidence of causality or the underlying quality of fit.</p></div>
+~~~
+
+::: {.notes}
+Link to the variability lecture's mean-only and fitted-line activity. In ordinary least squares with an intercept, rescaling predictors or the outcome does not change R² when the equivalent model is fit to the same observations. Residual diagnostics may also account for leverage. These are conceptual previews, not computational objectives. (2 min)
+:::
+
+## Check Your Understanding {#knowledge-check}
+
+~~~{=html}
+<div class="lecture-content zlecture"><div data-question-set><div class="quiz-actions"><button type="button" data-qprev>Previous question</button><span data-qcount>1 / 5</span><button type="button" data-qnext>Next question</button></div><div data-qpage="0" ><div class="question" data-question data-answer="2" data-explanation="(85 − 70) / 10 = +1.5."><p>A score of 85 is compared with mean 70 and SD 10. What is z?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="z-check-0" value="0">−1.5</label><label><input type="radio" name="z-check-0" value="1">0.67</label><label><input type="radio" name="z-check-0" value="2">+1.5</label><label><input type="radio" name="z-check-0" value="3">+15</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="1" hidden><div class="question" data-question data-answer="0" data-explanation="50 + (−2 × 5) = 40."><p>A score has z = −2, reference mean 50 and SD 5. What is the raw score?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="z-check-1" value="0">40</label><label><input type="radio" name="z-check-1" value="1">48</label><label><input type="radio" name="z-check-1" value="2">52</label><label><input type="radio" name="z-check-1" value="3">60</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="2" hidden><div class="question" data-question data-answer="2" data-explanation="Subtracting a mean and dividing by a positive SD changes location and scale, not shape."><p>What happens to a skewed distribution after z-standardization?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="z-check-2" value="0">It becomes normal</label><label><input type="radio" name="z-check-2" value="1">It becomes symmetric</label><label><input type="radio" name="z-check-2" value="2">Its shape remains skewed</label><label><input type="radio" name="z-check-2" value="3">All scores become zero</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="3" hidden><div class="question" data-question data-answer="3" data-explanation="The sign indicates direction. Diagnosis and percentile require additional evidence."><p>A symptom severity score has z = +2. What can you conclude?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="z-check-3" value="0">It is desirable</label><label><input type="radio" name="z-check-3" value="1">It proves a diagnosis</label><label><input type="radio" name="z-check-3" value="2">It is exactly the 98th percentile</label><label><input type="radio" name="z-check-3" value="3">It is two reference SDs above the mean</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="4" hidden><div class="question" data-question data-answer="0" data-explanation="Each group is centered on its own mean. A common reference is needed to retain between-group mean differences."><p>If both treatment groups are standardized separately using their own means and SDs, what happens to their means?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="z-check-4" value="0">Both become zero</label><label><input type="radio" name="z-check-4" value="1">Both become one</label><label><input type="radio" name="z-check-4" value="2">The raw mean difference is preserved</label><label><input type="radio" name="z-check-4" value="3">The larger group mean becomes negative</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div></div></div>
+~~~
+
+::: {.notes}
+Use as formative practice and ask students to explain each answer. If needed, assign the remaining items for independent review. (3 min)
+:::
+
+## Applied Statistical Reasoning {#applied}
+
+~~~{=html}
+<div class="lecture-content zlecture"><p>Two programs report the following wait times:</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Measure</th><th scope="col">Program A</th><th scope="col">Program B</th></tr></thead><tbody><tr><th scope="row">Current wait</th><td>14 days</td><td>9 days</td></tr><tr><th scope="row">Historical mean</th><td>20 days</td><td>8 days</td></tr><tr><th scope="row">Historical SD</th><td>3 days</td><td>2 days</td></tr></tbody></table></div><div data-question-set><div hidden><button type="button" data-qprev>Previous</button><span data-qcount>1 / 1</span><button type="button" data-qnext>Next</button></div><div data-qpage="0" ><div class="question" data-question data-answer="2" data-explanation="A: (14−20)/3 = −2; B: (9−8)/2 = +0.5. Compare actual waits with the target and interpret relative scores separately."><p>The service target is at most 10 days. Which report is most informative?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="z-applied-0" value="0">A has z = −2, so it meets the target.</label><label><input type="radio" name="z-applied-0" value="1">B has z = +0.5, so it fails the target.</label><label><input type="radio" name="z-applied-0" value="2">A is below its historical mean but misses the target; B is above its mean but meets the target.</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div></div></div>
+~~~
+
+::: {.notes}
+Allow calculation before checking. Ask students to communicate both types of comparison to leadership. These individual current waits do not establish program-level compliance rates. (3 min)
+:::
+
+## Key Takeaways {#takeaways}
+
+~~~{=html}
+<div class="lecture-content zlecture"><ul class="compact-list"><li>A z-score expresses distance from a reference mean in SD units.</li><li>Reference choice and scoring direction determine interpretation.</li><li>Standardization preserves shape and does not imply normality.</li><li>Raw scores, relative standing, and absolute targets answer different questions.</li><li>Standardization connects descriptive statistics to probability, inference, and models.</li></ul><p class="discussion">Next topic: Probability and Normal Distributions.</p></div>
+~~~
+
+::: {.notes}
+Return to the original examination comparison; emphasize reference, distribution, and context. (1 min)
+:::

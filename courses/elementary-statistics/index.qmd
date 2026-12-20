@@ -25,6 +25,8 @@ Comprehensive lectures with worked examples, applied case studies, interactive d
 
 [Measures of Variability](lectures/variability.qmd) — spread, consistency, group differences, and an introduction to model fitting.
 
+[Standardized Scores](lectures/standardized-scores.qmd) — relative standing, reference distributions, and connections to probability and statistical models.
+
 ## Learning pathway
 
 The 18-week learning pathway is organized into seven units, beginning with research questions and descriptive statistics and progressing toward statistical inference, analysis, and communication. All 17 interactive resources are available for independent practice. The week labels suggest a semester-length sequence; learners can work through the material at their own pace.

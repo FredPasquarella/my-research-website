@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const ctx={window:{},document:{readyState:'loading',addEventListener(){}}};vm.runInNewContext(read('assets/lectures/probability.js'),ctx);
+const {phi,prob,logParams,logTail,sampleNormal,summarizeTrials}=ctx.window.ProbabilityTeaching;
+const close=(a,b,tol=1e-6)=>assert.ok(Math.abs(a-b)<tol,a+' != '+b);
+test('41 slides and notes; 90 minutes',()=>{const q=read('courses/elementary-statistics/lectures/probability.qmd');assert.equal((q.match(/^## /gm)||[]).length,41);assert.equal((q.match(/^::: \{\.notes\}/gm)||[]).length,41);assert.equal([...q.matchAll(/\((\d+) min\)/g)].reduce((s,m)=>s+Number(m[1]),0),90);});
+test('normal tails, interval, symmetry, complements',()=>{close(phi(0),.5);close(phi(-2),.02275013);close(prob(50,10,'above',60),.15865525);close(prob(50,10,'between',40,60),.68268949);close(prob(50,10,'between',60,60),0);for(let z=-8;z<=8;z++)close(phi(z)+phi(-z),1);assert.throws(()=>prob(50,0,'above',60));assert.throws(()=>prob(50,10,'between',70,60));});
+test('matched-moment lognormal model',()=>{const l=logParams(10,3);close(Math.exp(l.mu+l.sigma*l.sigma/2),10);close(Math.sqrt(Math.expm1(l.sigma*l.sigma)*Math.exp(2*l.mu+l.sigma*l.sigma)),3);assert.ok(logTail(16,10,3)>prob(10,3,'above',16));});
+test('histogram retains all observations and selected counts',()=>{const t=summarizeTrials([0,10,59,60,60.1,89,90,100]);assert.equal(t.n,8);assert.equal(t.outside,3);assert.equal(t.matches,4);assert.equal(t.bins.reduce((a,b)=>a+b,0)+t.outside,t.n);assert.equal(t.selected.reduce((a,b)=>a+b,0),2);close(sampleNormal(()=>0),50);});

@@ -116,5 +116,21 @@ try{
  await page.locator('#knowledge-check [data-qnext]').click();assert.equal(await page.locator('#knowledge-check [data-qcount]').textContent(),'2 / 5');
  await goLecture('applied');const za=page.locator('#applied [data-question]');await za.locator('input[value="2"]').check();await za.locator('[data-submit]').click();assert.match(await za.locator('.feedback').innerText(),/^Correct/);
  assert.deepEqual(errors,[]);
- console.log('All instructional browser checks passed, including all three native lectures.');
+ console.log('Standardized scores browser checks passed.');
+ errors=[];
+ const pResponse=await page.goto(base.replace('/lessons/','/lectures/')+'probability.html');assert.ok(pResponse.ok(),'probability lecture loads');
+ await page.waitForFunction(()=>window.Reveal?.isReady()&&window.ProbabilityTeaching);
+ assert.equal(await page.evaluate(()=>Reveal.getTotalSlides()),41);
+ await goLecture('coin-sim');const coin=page.locator('[data-coin]');await coin.locator('[data-draw="100"]').click();assert.match(await coin.locator('[data-coin-result]').innerText(),/Flips\s*100/);await coin.locator('[data-reset]').click();assert.match(await coin.locator('[data-coin-result]').innerText(),/Flips\s*0/);
+ await goLecture('parameters');const dens=page.locator('[data-density]');await dens.locator('#density-sd').evaluate(e=>{e.value=20;e.dispatchEvent(new Event('input',{bubbles:true}));});assert.match(await dens.locator('svg').getAttribute('aria-label'),/SD 20/);
+ await goLecture('normal-explorer');const normal=page.locator('[data-normal]');assert.match(await normal.locator('[data-normal-result]').innerText(),/15\.87%/);
+ const pSet=async(id,v)=>page.locator('#'+id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},v);
+ await normal.locator('select').selectOption('below');await pSet('normal-a',30);assert.match(await normal.locator('[data-normal-result]').innerText(),/2\.28%/);
+ await normal.locator('select').selectOption('between');await pSet('normal-a',40);await pSet('normal-b',60);assert.match(await normal.locator('[data-normal-result]').innerText(),/68\.27%/);await pSet('normal-a',70);assert.equal(await normal.locator('#normal-b').inputValue(),'70');assert.match(await normal.locator('[data-normal-result]').innerText(),/0\.00%/);await normal.locator('[data-reset]').click();assert.match(await normal.locator('[data-normal-result]').innerText(),/15\.87%/);
+ await goLecture('service-model');assert.match(await page.locator('[data-service-result]').innerText(),/2\.28%/);
+ await goLecture('simulation');const sim=page.locator('[data-normal-sim]');await sim.locator('[data-draw="1000"]').click();assert.match(await sim.locator('[data-sim-result]').innerText(),/Draws\s*1000/);await sim.locator('[data-reset]').click();assert.match(await sim.locator('[data-sim-result]').innerText(),/Draws\s*0/);
+ await goLecture('knowledge-check');const pq=page.locator('#knowledge-check [data-question]').first();await pq.locator('input[value="0"]').check();await pq.locator('[data-submit]').click();assert.match(await pq.locator('.feedback').innerText(),/^Not quite/);await pq.locator('input[value="1"]').check();await pq.locator('[data-submit]').click();assert.match(await pq.locator('.feedback').innerText(),/^Correct/);
+ await goLecture('applied');const pa=page.locator('#applied [data-question]');await pa.locator('input[value="1"]').check();await pa.locator('[data-submit]').click();assert.match(await pa.locator('.feedback').innerText(),/^Correct/);
+ assert.deepEqual(errors,[]);
+ console.log('All instructional browser checks passed, including all four native lectures.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}

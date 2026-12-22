@@ -20,3 +20,6 @@ Start with learning goals and a motivating problem. Explain concepts, calculatio
 ## Components and accessibility
 
 Use data attributes to bind controls. Scope controls to their component root and provide labels, keyboard access, reset, visible focus, text/numerical alternatives to plots, and explanatory feedback. The quiz and panel-switch patterns can be reused; the central tendency explorer and cohort chart are topic-specific and can be generalized when a second lecture needs them. No analytics or submission of student responses. Validate numeric results, no broken assets, layout including revealed states, mobile scroll mode, focus and contrast, and speaker notes. Manual assistive technology review remains required.
+
+### Recurring cases and transfer
+Revisit fictional cases only when a new method answers a materially different analytical question. Balance continuity with novel contexts, particularly in formative and applied assessments, so students practice transferring reasoning rather than memorizing a familiar example.

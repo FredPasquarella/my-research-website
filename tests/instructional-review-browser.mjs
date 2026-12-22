@@ -208,5 +208,17 @@ try{
  await goLecture('knowledge-check');const q=page.locator('#knowledge-check [data-question]').first();await q.locator('input[value="1"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Not quite/);await q.locator('input[value="0"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Correct/);
  assert.deepEqual(errors,[]);
  }
- console.log('All instructional browser checks passed, including all ten native lectures.');
+ {
+ errors=[];
+ const isResponse=await page.goto(base.replace('/lessons/','/lectures/')+'independent-t.html');assert.ok(isResponse.ok(),'independent t lecture loads');
+ await page.waitForFunction(()=>window.Reveal?.isReady()&&window.IndependentTeaching);
+ assert.equal(await page.evaluate(()=>Reveal.getTotalSlides()),43);
+ const isSet=async(id,v)=>page.locator('#'+id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},v);
+ await goLecture('between');const o=page.locator('[data-ist-overlap]');assert.match(await o.locator('[data-overlap-result]').innerText(),/Standardized difference\s*0\.63/);await isSet('ist-delta',16);assert.match(await o.locator('[data-overlap-result]').innerText(),/2\.00/);await o.locator('[data-reset]').click();
+ await goLecture('explorer');const x=page.locator('[data-ist-explorer]');assert.match(await x.locator('[data-ist-compare]').innerText(),/0\.1326/);assert.match(await x.locator('[data-ist-compare]').innerText(),/0\.0082/);await isSet('ist-a-n',15);assert.match(await x.locator('[data-ist-compare]').innerText(),/3\.266/);await x.locator('[data-reset]').click();await x.locator('#ist-alpha').selectOption('0.01');assert.match(await x.locator('[data-ist-compare]').innerText(),/99% CI/);assert.match(await x.locator('[data-ist-compare]').innerText(),/0\.1326/);await x.locator('[data-reset]').click();
+ await goLecture('partition');assert.match(await page.locator('[data-ist-partition]').innerText(),/Total SS\s*519/);
+ await goLecture('knowledge-check');const q=page.locator('#knowledge-check [data-question]').first();await q.locator('input[value="0"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Not quite/);await q.locator('input[value="1"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Correct/);
+ assert.deepEqual(errors,[]);
+ }
+ console.log('All instructional browser checks passed, including all eleven native lectures.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}

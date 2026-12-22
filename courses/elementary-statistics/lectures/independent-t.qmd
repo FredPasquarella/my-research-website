@@ -1,0 +1,438 @@
+---
+pagetitle: "Independent-Samples t-Tests"
+format:
+  revealjs:
+    include-after-body:
+      - include-components.html
+      - include-independent-t.html
+---
+
+## Independent-Samples t-Tests {#title .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="title-body"><p class="dark-copy course-title">Elementary Statistics for Psychology</p><h1>Independent-Samples<br>t-Tests</h1><div class="dark-rule"></div><p class="dark-copy">Fred J. Pasquarella, M.A.</p><p class="dark-copy title-topic">Comparing Means</p></div></div>
+~~~
+
+::: {.notes}
+Extend fixed-reference inference to differences between independent populations. (1 min)
+:::
+
+## Learning Goals {#learning-goals}
+
+~~~{=html}
+<div class="lecture-content istlecture"><p class="lead">By the end of this lecture, you should be able to:</p><ul class="compact-list"><li>Recognize when independent-group comparisons are appropriate.</li><li>Calculate and interpret Welch's t-statistic, degrees of freedom, p-value and confidence interval.</li><li>Distinguish within-group variability from between-group differences.</li><li>Explain how unequal variances and sample sizes affect inference.</li><li>Report effect magnitude, uncertainty and design limitations.</li><li>Express a group comparison as a regression model.</li></ul></div>
+~~~
+
+::: {.notes}
+Welch is the primary procedure. Pooled Student's t is a useful special case with stronger assumptions. (1 min)
+:::
+
+## Comparing Two Independent Groups {#problem}
+
+~~~{=html}
+<div class="lecture-content istlecture"><p>In our earlier study-skills example, a group mean of 53 was compared with a fixed reference of 50. Now 50 is the mean of a separate comparison sample.</p><p class="discussion">Does a three-point difference carry the same evidence when both means are estimated?</p><div class="fragment"><div class="formula-panel"><p>Both means have sampling uncertainty; the standard error must account for both.</p></div></div></div>
+~~~
+
+::: {.notes}
+Revisit the one-sample example. These are hypothetical independent groups, not the same students twice. No causal claim is implied. (3 min)
+:::
+
+## Independent Versus Dependent Observations {#independence}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="two-col"><div><div class="formula-panel"><p>Independent groups</p><ul class="compact-list"><li>Different students in each group</li><li>No matching or shared sampling unit</li><li>Independence within and across groups</li></ul></div></div><div><div class="formula-panel"><p>Dependent observations</p><ul class="compact-list"><li>Same student measured twice</li><li>Matched pairs</li><li>Shared cluster or repeated unit</li></ul></div></div></div><p class="discussion">Which sampling units actually provide independent information?</p></div>
+~~~
+
+::: {.notes}
+Different people do not guarantee independence: clustering may induce association. Paired designs require paired analysis. (2 min)
+:::
+
+## Comparing Two Population Means {#population}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="formula-panel"><p class="formula">Δ = μᴮ − μᴬ</p></div><p>The estimand is a difference between two population means, in the outcome's original units.</p><p class="discussion">Which population is A? Which is B? What does a positive difference mean?</p></div>
+~~~
+
+::: {.notes}
+Set B−A throughout. A positive difference is not necessarily favorable; define the outcome direction. Distinguish population contrast from sample estimate. (2 min)
+:::
+
+## Formulating Statistical Hypotheses {#hypotheses}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="formula-panel"><p class="formula">H₀: μᴮ − μᴬ = 0</p><p class="formula">H₁: μᴮ − μᴬ ≠ 0</p></div><p class="subtle">Two-sided test, chosen before examining results.</p><p class="discussion">A nonzero benchmark difference can also be specified.</p></div>
+~~~
+
+::: {.notes}
+Use null Δ₀=0 throughout the demonstrations. Directional hypotheses require prespecified one-sided reference probabilities. Do not infer causality from a difference in means. (2 min)
+:::
+
+## Between-Group Differences {#between}
+
+~~~{=html}
+<div class="lecture-content istlecture"><p>Two groups can differ in average scores even when many individual scores overlap.</p><div data-ist-overlap><svg viewBox="0 0 900 235" role="img" aria-label="Illustrative normal population curves"></svg><div data-overlap-result class="ist-results" aria-live="polite"></div><div class="ist-inline"><label for="ist-delta">Difference B − A: <output data-out="ist-delta">5</output></label><input id="ist-delta" type="range" min="0" max="20" step="1" value="5"><label for="ist-spread">Common SD: <output data-out="ist-spread">8</output></label><input id="ist-spread" type="range" min="5" max="15" step="1" value="8"><button type="button" data-reset>Reset</button></div></div></div>
+~~~
+
+::: {.notes}
+Vary the mean difference while holding SD fixed, then vary SD. These are illustrative equal-SD normal populations, not actual data. The standardized population difference is delta/SD. (3 min)
+:::
+
+## Within-Group Variability {#within}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="two-col"><div><div class="formula-panel"><p>Between groups</p><p class="formula">x̄ᴮ − x̄ᴬ</p><p>Difference in locations</p></div></div><div><div class="formula-panel"><p>Within groups</p><p class="formula">sᴬ, sᴮ</p><p>Spread around each group's mean</p></div></div></div><p class="discussion">A mean difference and individual overlap answer different questions.</p></div>
+~~~
+
+::: {.notes}
+Reinforce variability and effect size. The sampling precision of a mean also depends on sample size, not just within-group SD. (2 min)
+:::
+
+## Sampling Distribution of the Difference {#sampling}
+
+~~~{=html}
+<div class="lecture-content istlecture"><p>Independently sample from each population and subtract their sample means.</p><div class="formula-panel"><p class="formula">E(X̄ᴮ − X̄ᴬ) = μᴮ − μᴬ</p><p class="formula">Var(X̄ᴮ − X̄ᴬ) = σᴮ²/nᴮ + σᴬ²/nᴬ</p></div><p class="subtle">Independence makes the covariance term zero.</p><p class="discussion">Why do variances add when we subtract independent means?</p></div>
+~~~
+
+::: {.notes}
+The general variance of B−A includes −2 Cov(A,B). This is a bridge to paired designs. Normal sampling yields an exact normal difference when population variances are known. (2 min)
+:::
+
+## Standard Error of the Difference {#se}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="formula-panel"><p class="formula">SÊ = √(sᴬ²/nᴬ + sᴮ²/nᴮ)</p></div><p>Each group's estimated variance of the mean contributes to the squared standard error.</p><p class="discussion">A large group cannot remove uncertainty from a small, highly variable comparison group.</p></div>
+~~~
+
+::: {.notes}
+Do not add SDs or SEs directly. The independent-sample variance contributions add; the square root returns to original units. (2 min)
+:::
+
+## Introducing Welch's t-Test {#welch}
+
+~~~{=html}
+<div class="lecture-content istlecture"><p class="lead">Welch's test compares independent means without requiring equal population variances.</p><div class="formula-panel"><p class="formula">t = <span class="frac"><span>(x̄ᴮ − x̄ᴬ) − Δ₀</span><span>√(sᴬ²/nᴬ + sᴮ²/nᴮ)</span></span></p></div><p class="subtle">Approximate t reference distribution with estimated degrees of freedom.</p></div>
+~~~
+
+::: {.notes}
+Welch-Satterthwaite is an approximation, including under independent normal populations with unequal variances. Use as the primary procedure, not as a test chosen based on a preliminary variance test. (2 min)
+:::
+
+## Examining the Observed Data {#data}
+
+~~~{=html}
+<div class="lecture-content istlecture"><p>Fictional study-skills assessment, independent comparison and workshop groups.</p><div data-ist-data><svg viewBox="0 0 900 240" role="img" aria-label="Observed comparison and workshop scores"></svg></div><p class="subtle">A: 42, 45, 46, 48, 49, 51, 52, 54, 55, 58. B: 43, 49, 49, 53, 51, 55, 53, 57, 60, 60.</p></div>
+~~~
+
+::: {.notes}
+Same marginal data as the interactive lesson. Here group A and B are separate independent participants; row order has no pairing meaning. Inspect the scores before testing. (2 min)
+:::
+
+## Calculating Group Means and SDs {#summaries}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Statistic</th><th scope="col">Comparison A</th><th scope="col">Workshop B</th></tr></thead><tbody><tr><th scope="row">n</th><td>10</td><td>10</td></tr><tr><th scope="row">Mean</th><td>50.00</td><td>53.00</td></tr><tr><th scope="row">Sample SD</th><td>4.944</td><td>5.312</td></tr></tbody></table></div><p class="formula">Estimated difference = 53 − 50 = 3</p><p class="discussion">Both means are estimates, unlike the previous fixed-reference test.</p></div>
+~~~
+
+::: {.notes}
+The example uses unrounded sample variances 24.4444... and 28.2222.... Carry full precision through calculation. (2 min)
+:::
+
+## Calculating the Standard Error {#calculate-se}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="formula-panel"><p class="formula">SÊ = √(24.4444/10 + 28.2222/10)</p><p class="formula">SÊ ≈ √5.26667 = 2.295</p></div><p class="discussion">Compare with the one-sample estimated SE of approximately 1.680.</p></div>
+~~~
+
+::: {.notes}
+The additional comparison sample uncertainty increases SE relative to treating its mean as fixed. The exact data produce SE 2.2949219304. (2 min)
+:::
+
+## Calculating the t-Statistic {#calculate-t}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="formula-panel"><p class="formula">t = <span class="frac"><span>3 − 0</span><span>2.29492</span></span> ≈ 1.307</p></div><p class="discussion">The estimated difference is approximately 1.31 estimated standard errors above zero.</p></div>
+~~~
+
+::: {.notes}
+The numerator is the observed contrast minus the hypothesized difference. The sign is determined by the contrast direction. (2 min)
+:::
+
+## Understanding Welch's Degrees of Freedom {#welch-df}
+
+~~~{=html}
+<div class="lecture-content istlecture"><p>Let u = sᴬ²/nᴬ and v = sᴮ²/nᴮ.</p><div class="formula-panel"><p class="formula">df ≈ <span class="frac"><span>(u + v)²</span><span>u²/(nᴬ − 1) + v²/(nᴮ − 1)</span></span></p></div><p>For our data: df ≈ 17.908.</p><p class="subtle">Fractional degrees of freedom are valid; retain them in software.</p></div>
+~~~
+
+::: {.notes}
+The approximation accounts for uncertainty in both variance estimates. When one contribution dominates, effective df approach those of that group. Do not round df for software calculations. (3 min)
+:::
+
+## Determining the P-value {#p-value}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div data-ist-null><svg viewBox="0 0 900 225" role="img" aria-label="Welch t distribution with observed statistic and two shaded tails"></svg></div><p class="formula">Two-sided p ≈ .2077</p><p class="discussion">At α = .05, fail to reject the null difference of zero.</p></div>
+~~~
+
+::: {.notes}
+The shaded tails use the approximate Welch reference distribution with df=17.90786. The p-value is not the probability of equal means. (2 min)
+:::
+
+## Constructing the Confidence Interval {#interval}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="formula-panel"><p class="formula">Difference ± t* × SÊ</p><p class="formula">3 ± t* × 2.29492</p></div><div class="fragment"><p>95% CI for B − A: [−1.82, 7.82].</p></div><p class="discussion">Which differences remain compatible with the data and model?</p></div>
+~~~
+
+::: {.notes}
+Exact model-based numerical endpoints approximately −1.82323,7.82323. The interval includes zero and positive meaningful effects. Non-rejection does not prove equivalence. (2 min)
+:::
+
+## Reporting the Result and Effect Size {#reporting}
+
+~~~{=html}
+<div class="lecture-content istlecture"><p>Comparison: n=10, M=50.00, SD=4.94. Workshop: n=10, M=53.00, SD=5.31.</p><div class="formula-panel"><p>Estimated difference = 3.00 points, Welch t(17.91) = 1.31, p = .208, 95% CI [−1.82, 7.82].</p></div><p>Estimated pooled-SD standardized difference d = 0.585.</p><p class="discussion">Report design, assumptions and practical importance alongside the numerical results.</p></div>
+~~~
+
+::: {.notes}
+Distinguish raw difference from a standardized estimate. Pooled SD is a descriptive convention here, not an equal-variance assumption for Welch inference. Hedges' correction follows in research section. (3 min)
+:::
+
+## Assumptions of Independent-Samples t-Tests {#assumptions}
+
+~~~{=html}
+<div class="lecture-content istlecture"><ul class="compact-list"><li>Independent sampling units within and across groups.</li><li>Quantitative outcome and comparable measurement.</li><li>Relevant sampling or experimental design.</li><li>Normal populations for classical small-sample models; investigate skew and influential observations.</li><li>Positive estimated standard error.</li></ul><p class="discussion">Welch does not require equal population variances.</p></div>
+~~~
+
+::: {.notes}
+Welch's reference is approximate. Larger samples can improve robustness to nonnormality but cannot repair dependence, measurement problems, or selection bias. Pooled t additionally assumes equal population variances. (3 min)
+:::
+
+## Welch Versus Pooled-Variance Student's t-Test {#pooled}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Quantity</th><th scope="col">Welch</th><th scope="col">Pooled Student</th></tr></thead><tbody><tr><th scope="row">Variance estimate</th><td>Separate sᴬ², sᴮ²</td><td>sₚ² = [(nᴬ−1)sᴬ²+(nᴮ−1)sᴮ²]/(nᴬ+nᴮ−2)</td></tr><tr><th scope="row">SE</th><td>√(sᴬ²/nᴬ+sᴮ²/nᴮ)</td><td>sₚ√(1/nᴬ+1/nᴮ)</td></tr><tr><th scope="row">df</th><td>Welch approximation</td><td>nᴬ+nᴮ−2</td></tr><tr><th scope="row">Equal population variances?</th><td>Not required</td><td>Required for exact classical inference</td></tr></tbody></table></div><p class="subtle">Both estimate the same unadjusted mean difference.</p></div>
+~~~
+
+::: {.notes}
+When sample sizes are equal, the numerical SEs agree even if sample variances differ; df can differ. Equal sample SDs do not prove equal population variances. Avoid selecting based on preferred p-value. (3 min)
+:::
+
+## Unequal Sample Sizes {#unequal-n}
+
+~~~{=html}
+<div class="lecture-content istlecture"><p>Suppose both groups have sample SD 10, and the total sample size is 80.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">nᴬ / nᴮ</th><th scope="col">SE of difference</th></tr></thead><tbody><tr><th scope="row">40 / 40</th><td>2.236</td></tr><tr><th scope="row">60 / 20</th><td>2.582</td></tr><tr><th scope="row">70 / 10</th><td>3.381</td></tr></tbody></table></div><p class="discussion">With equal variability and equal per-observation costs, balance improves precision for a fixed total n.</p></div>
+~~~
+
+::: {.notes}
+Unequal allocation may be justified by costs, recruitment, or unequal variances. For a fixed total and known differing SDs, optimal allocation for precision is proportional to SD under equal costs. (2 min)
+:::
+
+## Unequal Group Variances {#unequal-variance}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Statistic</th><th scope="col">Group A</th><th scope="col">Group B</th></tr></thead><tbody><tr><th scope="row">Mean</th><td>50</td><td>55</td></tr><tr><th scope="row">SD</th><td>4</td><td>12</td></tr><tr><th scope="row">n</th><td>60</td><td>15</td></tr></tbody></table></div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Result</th><th scope="col">Welch</th><th scope="col">Pooled Student</th></tr></thead><tbody><tr><th scope="row">SE</th><td>3.141</td><td>1.838</td></tr><tr><th scope="row">t</th><td>1.592</td><td>2.720</td></tr><tr><th scope="row">Two-sided p</th><td>.133</td><td>.008</td></tr></tbody></table></div><p class="discussion">The smaller group has the larger spread. Pooling may understate uncertainty.</p></div>
+~~~
+
+::: {.notes}
+These summaries are deliberately unequal; the pooled test uses a common variance model. Reverse the sample sizes to show pooling can also overstate uncertainty. Different results are not grounds for picking a method after seeing p. (2 min)
+:::
+
+## Interactive Independent-Samples t-Test Explorer {#explorer}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div data-ist-explorer><div class="ist-groups"><fieldset><legend>Group A</legend><label for="ist-a-mean">Mean: <output data-out="ist-a-mean">50</output></label><input id="ist-a-mean" type="range" min="40" max="60" step="1" value="50"><label for="ist-a-sd">SD: <output data-out="ist-a-sd">4</output></label><input id="ist-a-sd" type="range" min="3" max="15" step="1" value="4"><label for="ist-a-n">n: <output data-out="ist-a-n">60</output></label><input id="ist-a-n" type="range" min="5" max="100" step="5" value="60"></fieldset><fieldset><legend>Group B</legend><label for="ist-b-mean">Mean: <output data-out="ist-b-mean">55</output></label><input id="ist-b-mean" type="range" min="40" max="60" step="1" value="55"><label for="ist-b-sd">SD: <output data-out="ist-b-sd">12</output></label><input id="ist-b-sd" type="range" min="3" max="15" step="1" value="12"><label for="ist-b-n">n: <output data-out="ist-b-n">15</output></label><input id="ist-b-n" type="range" min="5" max="100" step="5" value="15"></fieldset></div><svg viewBox="0 0 900 170" role="img" aria-label="Illustrative group distributions"></svg><div data-ist-compare aria-live="polite"></div><div class="ist-inline"><label for="ist-alpha">Alpha</label><select id="ist-alpha"><option value="0.01" >.01</option><option value="0.05" selected>.05</option><option value="0.1" >.10</option></select><button type="button" data-reset>Reset</button></div><p class="subtle">Normal curves illustrate group summaries, not observed data. Intervals are for B − A.</p></div></div>
+~~~
+
+::: {.notes}
+Start with the unequal-variance example. Compare Welch and pooled SEs, df, p and CI. Equalize n; then swap sample-size allocation. Change alpha to compare decisions and CI levels without changing p. Summary sliders do not validate assumptions. (3 min)
+:::
+
+## Where Things Go Wrong: Choosing and Interpreting the Test {#misuse}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Misstep</th><th scope="col">Better practice</th></tr></thead><tbody><tr><th scope="row">Choose the smaller p-value</th><td>Select a design-appropriate procedure in advance.</td></tr><tr><th scope="row">Treat groups as independent despite pairing</th><td>Preserve the matching structure.</td></tr><tr><th scope="row">Infer equality from non-rejection</th><td>Report uncertainty; equivalence needs its own design.</td></tr><tr><th scope="row">Infer individual outcomes from means</th><td>Inspect within-group variability and relevant individual outcomes.</td></tr></tbody></table></div></div>
+~~~
+
+::: {.notes}
+Discuss why a variance significance test followed by choosing pooled or Welch is not a reliable automatic strategy. Prefer Welch for the mean comparison unless the equal-variance model is justified. (2 min)
+:::
+
+## Comparing Products or Services {#interfaces}
+
+~~~{=html}
+<div class="lecture-content istlecture"><p>Fictional software comparison: independent users assigned to two interfaces. Lower completion time is better.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Statistic</th><th scope="col">Interface A</th><th scope="col">Interface B</th></tr></thead><tbody><tr><th scope="row">n</th><td>20</td><td>20</td></tr><tr><th scope="row">Mean seconds</th><td>30</td><td>26</td></tr><tr><th scope="row">SD seconds</th><td>8</td><td>6</td></tr></tbody></table></div><p>Welch difference B−A = −4 s; 95% CI [−8.54, 0.54]; p = .082.</p><p class="discussion">What does the negative difference mean in this context?</p></div>
+~~~
+
+::: {.notes}
+The estimate suggests B is faster on average, but uncertainty includes zero. Verify random assignment and measurement; independent users, not repeated tasks per user, are the sampling units. (3 min)
+:::
+
+## Average Differences and Individual Overlap {#individual-overlap}
+
+~~~{=html}
+<div class="lecture-content istlecture"><p>Even if an interface is faster on average, some people may complete the task more quickly with the other interface.</p><ul class="compact-list"><li>A test of means addresses average performance.</li><li>Individual preferences and performance variation require additional evidence.</li><li>The mean difference can be useful even when individual scores overlap.</li></ul><p class="discussion">What outcomes besides average completion time would matter for a design decision?</p></div>
+~~~
+
+::: {.notes}
+Examples: errors, accessibility, satisfaction and completion rates. Avoid interpreting nonsignificance as proof of identical user experience. (2 min)
+:::
+
+## Professional Practice {#professional .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="divider-body"><p class="dark-copy">Employee development and training</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to the applied context.
+:::
+
+## Evaluating Competency Scores Across Training Groups {#employee}
+
+~~~{=html}
+<div class="lecture-content istlecture"><p>Fictional evaluation: two independent employee groups. A four-point mean difference is the planning target.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Statistic</th><th scope="col">Comparison</th><th scope="col">Training</th></tr></thead><tbody><tr><th scope="row">Employees</th><td>25</td><td>25</td></tr><tr><th scope="row">Mean</th><td>70</td><td>74</td></tr><tr><th scope="row">SD</th><td>10</td><td>10</td></tr></tbody></table></div><p class="discussion">How does this design differ from a one-sample comparison with a fixed benchmark?</p></div>
+~~~
+
+::: {.notes}
+Both means are estimated. Each group contributes variance to SE. The four-point target refers to a between-group mean difference in this example. (2 min)
+:::
+
+## Interpreting Differences and Uncertainty {#employee-result}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="formula-panel"><p>Difference = 4 points; estimated d = 0.40.</p><p>Welch t(48) = 1.41, p = .164; 95% CI [−1.69, 9.69].</p></div><p class="discussion">Does the result rule out a four-point meaningful difference?</p></div>
+~~~
+
+::: {.notes}
+No. The interval spans zero and the target. Discuss prospective power versus uncertainty after observing data; avoid observed post-hoc power as a new evidence measure. (3 min)
+:::
+
+## Where Things Go Wrong: Noncomparable Groups {#employee-misuse}
+
+~~~{=html}
+<div class="lecture-content istlecture"><ul class="compact-list"><li>Employees may self-select into training.</li><li>Prior experience, job role and supervisors may differ.</li><li>Employees within teams may not be independent.</li><li>A statistical test cannot eliminate confounding or design limitations.</li></ul><p class="discussion">What design would make the comparison more credible?</p></div>
+~~~
+
+::: {.notes}
+Discuss random assignment where feasible, baseline measures, clustering and prespecified analysis. A raw unadjusted group difference need not be a causal effect. (2 min)
+:::
+
+## Clinical Practice {#clinical .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="divider-body"><p class="dark-copy">Comparing treatment outcomes</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to the applied context.
+:::
+
+## Comparing Average Improvement Between Groups {#clinical}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Statistic</th><th scope="col">Comparison A</th><th scope="col">Treatment B</th></tr></thead><tbody><tr><th scope="row">Independent participants</th><td>100</td><td>100</td></tr><tr><th scope="row">Mean improvement</th><td>3</td><td>6</td></tr><tr><th scope="row">SD of change scores</th><td>10</td><td>10</td></tr></tbody></table></div><p class="formula">Estimated additional improvement = 3</p><p>Welch t(198) = 2.12, p = .035; 95% CI [0.21, 5.79].</p></div>
+~~~
+
+::: {.notes}
+Each participant contributes one change score. Independence is across participants and groups. Paired raw measurements are reduced to within-person differences here. Causation requires a credible comparison design. (2 min)
+:::
+
+## Statistical Evidence Versus Meaningful Differences {#clinical-threshold}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div data-ist-clinical><svg viewBox="0 0 900 175" role="img" aria-label="Confidence interval for additional improvement relative to zero and five"></svg></div><p>The interval excludes zero but includes the hypothetical five-point meaningful between-group difference.</p><p class="discussion">Does evidence of a positive difference establish an improvement greater than five points?</p></div>
+~~~
+
+::: {.notes}
+No. For a prespecified directional test against 5, the point estimate is below 5, so evidence does not support exceeding that threshold. The illustrative five-point contrast is not a validated clinical cutoff. (3 min)
+:::
+
+## Where Things Go Wrong: Treatment Effectiveness {#clinical-misuse}
+
+~~~{=html}
+<div class="lecture-content istlecture"><ul class="compact-list"><li>A mean difference does not identify which individuals benefited.</li><li>Randomization, adherence, missing outcomes and measurement affect causal interpretation.</li><li>Statistical significance does not establish meaningful benefit or favorable benefit–harm balance.</li></ul><p class="discussion">What additional evidence would strengthen the clinical interpretation?</p></div>
+~~~
+
+::: {.notes}
+Discuss uncertainty, individual response, adverse effects and external validity. All clinical examples are fictional teaching data. (2 min)
+:::
+
+## Research Practice {#research .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="divider-body"><p class="dark-copy">Design, effect magnitude, and reproducibility</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to the applied context.
+:::
+
+## Random Assignment Versus Observational Comparisons {#design}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Concept</th><th scope="col">Primary role</th></tr></thead><tbody><tr><th scope="row">Random sampling</th><td>Supports population generalization under suitable conditions</td></tr><tr><th scope="row">Random assignment</th><td>Supports causal contrasts under suitable experimental conditions</td></tr><tr><th scope="row">Statistical testing</th><td>Quantifies evidence under the specified model</td></tr></tbody></table></div><p class="discussion">A randomized experiment can still have limited generalizability.</p></div>
+~~~
+
+::: {.notes}
+Distinguish recruitment from allocation. Observational groups may differ on confounders; randomization does not guarantee perfect finite-sample balance. Explain design limitations before interpreting a test. (3 min)
+:::
+
+## Effect Sizes and Uncertainty in Comparative Research {#effect-size}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="formula-panel"><p class="formula">d = <span class="frac"><span>x̄ᴮ − x̄ᴬ</span><span>sₚ</span></span></p><p class="formula">g = J(dfₚ) × d</p></div><p>Worked example: pooled SD = 5.132; d = 0.585; Hedges' g ≈ 0.560.</p><p class="subtle">J corrects small-sample bias for a common-SD standardized mean difference under the classical model.</p><p class="discussion">With unequal variances, justify the standardizing denominator; report the raw difference and CI.</p></div>
+~~~
+
+::: {.notes}
+J(df)=Γ(df/2)/(√(df/2)Γ((df−1)/2)), df=nA+nB−2; the familiar approximation 1−3/(4df−1) is close. The correction has a common-SD model basis, not universal unbiasedness under heteroscedasticity. Standardized effect CIs require appropriate methods. (2 min)
+:::
+
+## Transparent Reporting and Sensitivity Analysis {#reproducible}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Report</th><th scope="col">Include</th></tr></thead><tbody><tr><th scope="row">Design</th><td>Sampling units, allocation, missing data</td></tr><tr><th scope="row">Descriptives</th><td>Group n, means, SDs and distributions</td></tr><tr><th scope="row">Inference</th><td>Contrast direction, Welch t(df), p, CI</td></tr><tr><th scope="row">Magnitude</th><td>Raw difference, justified standardized estimate</td></tr><tr><th scope="row">Limitations</th><td>Assumptions, robustness and causal scope</td></tr></tbody></table></div></div>
+~~~
+
+::: {.notes}
+Do not use alternative analyses to hunt for significance. Consider defensible sensitivity analyses and document deviations. For unequal variances the raw contrast is often especially interpretable. (2 min)
+:::
+
+## Comparing Groups Using a Regression Model {#model}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div class="formula-panel"><p class="formula">Yᵢ = β₀ + β₁Gᵢ + εᵢ</p><p class="formula">Ŷ = 50 + 3G</p></div><div data-ist-model><svg viewBox="0 0 900 190" role="img" aria-label="Binary predictor and fitted group means"></svg></div><p class="subtle">G = 0 for A; G = 1 for B. Intercept = mean A; slope = mean B − mean A.</p></div>
+~~~
+
+::: {.notes}
+OLS fits the two group means regardless of unequal variance. Under equal-variance independent normal errors, the ordinary coefficient t-test equals pooled Student's t. Welch uses separate variance estimates and an approximate df; do not equate it automatically with default regression inference. (3 min)
+:::
+
+## Partitioning Within-Group and Between-Group Variation {#partition}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div data-ist-partition></div><div class="formula-panel"><p class="formula">SS total = SS within + SS between</p></div><p class="discussion">How much variation is reduced by fitting separate group means instead of one overall mean?</p></div>
+~~~
+
+::: {.notes}
+For the example grand mean=51.5, within SS=474, between SS=45, total SS=519, R²=45/519≈.0867. In the common-variance two-group model the omnibus F equals pooled t². This is a bridge to ANOVA, not a Welch equivalence. (2 min)
+:::
+
+## Check Your Understanding and Apply {#knowledge-check}
+
+~~~{=html}
+<div class="lecture-content istlecture"><div data-question-set><div class="quiz-actions"><button type="button" data-qprev>Previous question</button><span data-qcount>1 / 5</span><button type="button" data-qnext>Next question</button></div><div data-qpage="0" ><div class="question" data-question data-answer="1" data-explanation="Two independent groups each estimate a population mean."><p>Which design calls for an independent-samples mean comparison?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="ist-0" value="0">The same students before and after</label><label><input type="radio" name="ist-0" value="1">Two distinct groups of independently sampled participants</label><label><input type="radio" name="ist-0" value="2">One sample against a fixed reference</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="1" hidden><div class="question" data-question data-answer="0" data-explanation="The difference is 20−24=−4; SE=sqrt(64/16+36/16)=2.5."><p>Group A: n=16, mean=24, SD=8. Group B: n=16, mean=20, SD=6. What is the B−A estimate and SE?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="ist-1" value="0">−4 and 2.50</label><label><input type="radio" name="ist-1" value="1">4 and 14</label><label><input type="radio" name="ist-1" value="2">−4 and 3.50</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="2" hidden><div class="question" data-question data-answer="2" data-explanation="The interval includes zero and substantively relevant differences. Non-rejection does not prove equality."><p>For those groups, Welch t≈−1.60, p≈.121, 95% CI [−9.12, 1.12]. What follows at .05?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="ist-2" value="0">The groups are proven equal</label><label><input type="radio" name="ist-2" value="1">The lower mean establishes a causal effect</label><label><input type="radio" name="ist-2" value="2">Fail to reject; report estimated difference and uncertainty</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="3" hidden><div class="question" data-question data-answer="0" data-explanation="Welch estimates separate variance contributions; choose by model and design."><p>When the smaller group is much more variable, what is a concern about the pooled test?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="ist-3" value="0">Pooling may understate uncertainty if equal variances are inappropriate</label><label><input type="radio" name="ist-3" value="1">Welch cannot accommodate unequal group sizes</label><label><input type="radio" name="ist-3" value="2">Choose whichever method gives the smaller p</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="4" hidden><div class="question" data-question data-answer="1" data-explanation="The intercept is mean A and the group coefficient is mean B minus mean A."><p>In Y=β₀+β₁G+ε, G=0 for A and 1 for B. What does β̂₁ estimate?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="ist-4" value="0">Overall mean</label><label><input type="radio" name="ist-4" value="1">B−A mean difference</label><label><input type="radio" name="ist-4" value="2">Within-group SD</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div></div></div>
+~~~
+
+::: {.notes}
+Fictional stress-assessment example: n16 each, A mean24 SD8, B mean20 SD6, contrast−4, SE2.5, df27.819, t−1.60, p≈.121, CI [−9.12,1.12]. Ask students to report context and causal limitations. Remaining questions can be independent practice. (3 min)
+:::
+
+## Key Takeaways {#takeaways}
+
+~~~{=html}
+<div class="lecture-content istlecture"><ul class="compact-list"><li>Two estimated means contribute uncertainty to their difference.</li><li>Welch accommodates unequal population variances and sample sizes.</li><li>Pooled Student's test requires a justified common-variance model.</li><li>Interpret the raw contrast, interval, magnitude and design together.</li><li>A binary predictor connects group comparisons to regression and ANOVA.</li></ul><p class="discussion">Next topic: Paired-Samples t-Tests.</p></div>
+~~~
+
+::: {.notes}
+Return to the opening example: same estimated difference, wider uncertainty when both means are estimated. Preview covariance and within-person differences. (1 min)
+:::

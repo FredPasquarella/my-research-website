@@ -1,7 +1,7 @@
 (()=>{'use strict';
 // Same complementary error function approximation as hypothesis-testing-math.mjs.
 function twoSidedP(z){if(!Number.isFinite(z))throw RangeError('z must be finite');if(z===0)return 1;const x=Math.abs(z)/Math.SQRT2,t=1/(1+.5*x);const erfc=t*Math.exp(-x*x-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));return Math.max(0,Math.min(1,erfc));}
-function test(mean,n,alpha,sigma=10,mode='two',mu=50){if(!Number.isFinite(mean)||!Number.isFinite(mu)||!Number.isInteger(n)||n<1||!Number.isFinite(sigma)||sigma<=0||![.01,.05,.1].includes(alpha)||!['two','right','left'].includes(mode))throw RangeError('Invalid test setting');const se=sigma/Math.sqrt(n),z=(mean-mu)/se,tw=twoSidedP(z),r=z>=0?tw/2:1-tw/2,p=mode==='two'?tw:mode==='right'?r:1-r;return{mean,n,alpha,se,z,p,reject:p<=alpha,mode};}
+function test(mean,n,alpha,sigma=10,mode='two',mu=50){if(!Number.isFinite(mean)||!Number.isFinite(mu)||!Number.isInteger(n)||n<1||!Number.isFinite(sigma)||sigma<=0||![.01,.05,.1].includes(alpha)||!['two','right','left'].includes(mode))throw RangeError('Invalid test setting');const se=sigma/Math.sqrt(n),z=(mean-mu)/se,tw=twoSidedP(z),r=z>=0?tw/2:1-tw/2,l=z<=0?tw/2:1-tw/2,p=mode==='two'?tw:mode==='right'?r:l;return{mean,n,alpha,se,z,p,reject:p<=alpha,mode};}
 function drawNull(n,rng=Math.random){let sum=0;for(let i=0;i<n;i++){const u=1-rng(),v=rng();sum+=50+10*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}return (sum/n-50)/(10/Math.sqrt(n));}
 const extreme=(z,observed)=>Math.abs(z)>=Math.abs(observed);
 function family(k,alpha=.05){if(!Number.isInteger(k)||k<1||!(alpha>=0&&alpha<=1))throw RangeError('Invalid multiplicity');return -Math.expm1(k*Math.log1p(-alpha));}

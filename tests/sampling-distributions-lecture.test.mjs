@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+import {expectedStandardError,takeSample,populationDensity,makeSeededRandom} from '../assets/interactive/sampling-math.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const ctx={window:{},document:{readyState:'loading',addEventListener(){}}};vm.runInNewContext(read('assets/lectures/sampling-distributions.js'),ctx);
+const {mean,se,take,describe,exact,skewMeanDensity,binsOf}=ctx.window.SamplingTeaching;
+const close=(a,b,tol=1e-9)=>assert.ok(Math.abs(a-b)<tol,a+' != '+b);
+test('43 slides, notes and 90 minutes',()=>{const q=read('courses/elementary-statistics/lectures/sampling-distributions.qmd');assert.equal((q.match(/^## /gm)||[]).length,43);assert.equal((q.match(/^::: \{\.notes\}/gm)||[]).length,43);assert.equal([...q.matchAll(/\((\d+) min\)/g)].reduce((s,m)=>s+Number(m[1]),0),90);});
+test('exact enumeration, mean and population variance',()=>{const a=exact();assert.deepEqual(Array.from(a),[2,3,4,3,4,5,4,5,6]);close(mean(a),4);close(a.reduce((s,x)=>s+(x-4)**2,0)/a.length,4/3);close(se(Math.sqrt(8/3),2),Math.sqrt(4/3));});
+test('shared lesson sample models and SE',()=>{for(const n of [1,2,5,10,30,50,100]){close(se(10,n),expectedStandardError(n));for(const shape of ['normal','skewed']){const a=take(n,shape,makeSeededRandom(987)),b=takeSample(n,shape,makeSeededRandom(987));close(a.mean,b.mean);assert.deepEqual(Array.from(a.values),b.values);}}for(let x=10;x<=100;x++)close(skewMeanDensity(x,1),populationDensity(x,'skewed'));assert.throws(()=>se(10,0));});
+test('seeded simulations converge to theoretical mean and SE',()=>{for(const shape of ['normal','skewed'])for(const n of [2,5,30,100]){const rng=makeSeededRandom(512);const a=Array.from({length:6000},()=>take(n,shape,rng).mean);const d=describe(a);close(d.mean,50,.25);close(d.sd,se(10,n),se(10,n)*.05);const b=binsOf(a);assert.equal(b.bins.reduce((s,x)=>s+x,0)+b.outside,a.length);}});
+test('skewed exact sampling densities integrate to one',()=>{for(const n of [1,5,30]){let total=0;for(let i=0;i<20000;i++)total+=skewMeanDensity(40+(i+.5)*.01,n)*.01;close(total,1,.00001);}});

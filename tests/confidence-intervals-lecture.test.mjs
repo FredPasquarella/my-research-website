@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+import {intervalFromMean,drawInterval as lessonDraw,CRITICAL as lessonCritical} from '../assets/interactive/confidence-interval-math.mjs';
+import {makeSeededRandom} from '../assets/interactive/sampling-math.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const ctx={window:{},document:{readyState:'loading',addEventListener(){}}};vm.runInNewContext(read('assets/lectures/confidence-intervals.js'),ctx);
+const {interval,drawInterval,plannedN,CRITICAL}=ctx.window.ConfidenceTeaching;
+const close=(a,b,tol=1e-9)=>assert.ok(Math.abs(a-b)<tol,a+' != '+b);
+test('41 slides, notes and 90 minutes',()=>{const q=read('courses/elementary-statistics/lectures/confidence-intervals.qmd');assert.equal((q.match(/^## /gm)||[]).length,41);assert.equal((q.match(/^::: \{\.notes\}/gm)||[]).length,41);assert.equal([...q.matchAll(/\((\d+) min\)/g)].reduce((s,m)=>s+Number(m[1]),0),90);});
+test('known SD interval matches interactive lesson',()=>{for(const n of [5,10,25,40,100,200])for(const c of [90,95,99]){close(CRITICAL[c],lessonCritical[c]);for(const m of [40,50,52,60]){const a=interval(m,n,c),b=intervalFromMean(m,n,c);for(const k of ['se','margin','width','lower','upper'])close(a[k],b[k]);assert.equal(a.covers,b.covers);}const a=drawInterval(n,c,makeSeededRandom(44)),b=lessonDraw(n,c,makeSeededRandom(44));close(a.mean,b.mean);close(a.lower,b.lower);assert.equal(a.covers,b.covers);}});
+test('width relationships, planning and independent contrast',()=>{const a=interval(52,25,95);close(a.se,2);close(a.width,2*interval(52,100,95).width);assert.ok(interval(52,25,99).width>a.width);close(a.width,interval(40,25,95).width);assert.equal(plannedN(12,95,2),139);assert.equal(interval(12,25,95,5).lower.toFixed(2),'10.04');const margin=CRITICAL[95]*Math.sqrt(2)*(2/CRITICAL[95]);close(3-margin,3-2*Math.sqrt(2));assert.ok(3-margin>0);assert.throws(()=>interval(50,0,95));assert.throws(()=>interval(50,25,95,0));});
+test('seeded long-run coverage at each confidence level',()=>{for(const c of [90,95,99]){const rng=makeSeededRandom(912),n=5000;let hits=0;for(let i=0;i<n;i++)hits+=Number(drawInterval(25,c,rng).covers);close(hits/n,c/100,.02);}});

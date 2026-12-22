@@ -1,0 +1,438 @@
+---
+pagetitle: "Sampling Distributions and the Central Limit Theorem"
+format:
+  revealjs:
+    include-after-body:
+      - include-components.html
+      - include-sampling-distributions.html
+---
+
+## Sampling Distributions and the Central Limit Theorem {#title .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div class="title-body"><p class="dark-copy course-title">Elementary Statistics for Psychology</p><h1>Sampling Distributions<br>and the Central Limit<br>Theorem</h1><div class="dark-rule"></div><p class="dark-copy">Fred J. Pasquarella, M.A.</p><p class="dark-copy title-topic">Foundations of Statistical Inference</p></div></div>
+~~~
+
+::: {.notes}
+Connect the earlier lectures on variation, standardization, probability, and independence to uncertainty in estimates. (1 min)
+:::
+
+## Learning Goals {#learning-goals}
+
+~~~{=html}
+<div class="lecture-content sllecture"><p class="lead">By the end of this lecture, you should be able to:</p><ul class="compact-list"><li>Distinguish population, sample, and sampling distributions.</li><li>Explain why estimates vary across repeated samples.</li><li>Calculate and interpret standard error.</li><li>Describe the central limit theorem and its conditions.</li><li>Distinguish estimation precision from representativeness.</li><li>Connect sampling variability to research design and statistical inference.</li></ul></div>
+~~~
+
+::: {.notes}
+Emphasize concepts before formulas. Sample means are the main example, but other statistics have sampling distributions too. (1 min)
+:::
+
+## Why Do Studies Produce Different Results? {#problem}
+
+~~~{=html}
+<div class="lecture-content sllecture"><p>Three researchers independently sample from the same population using the same procedures.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Study</th><th scope="col">Sample mean</th></tr></thead><tbody><tr><th scope="row">A</th><td>47</td></tr><tr><th scope="row">B</th><td>52</td></tr><tr><th scope="row">C</th><td>49</td></tr></tbody></table></div><p class="discussion">Are these differences necessarily evidence of a mistake?</p><div class="fragment"><div class="formula-panel"><p>Even unbiased random samples can produce different estimates.</p></div></div></div>
+~~~
+
+::: {.notes}
+Ask students for possible explanations before revealing. Random variation is possible even when the population and sampling procedure are unchanged. (3 min)
+:::
+
+## Populations and Samples {#population-sample}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div class="two-col"><div><div class="formula-panel"><p><strong>Population</strong></p><p>The target collection or probability model about which we want to learn.</p></div></div><div><div class="formula-panel"><p><strong>Sample</strong></p><p>The observations obtained through a particular sampling procedure.</p></div></div></div><p class="discussion">Define the target population before deciding whether a sample represents it.</p></div>
+~~~
+
+::: {.notes}
+Return to the course's sampling and bias lesson. A theoretical population may be a distribution rather than a finite list of people. (2 min)
+:::
+
+## Parameters and Statistics {#parameters}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Population parameter</th><th scope="col">Sample statistic</th></tr></thead><tbody><tr><th scope="row">Mean μ</th><td>Mean x̄</td></tr><tr><th scope="row">SD σ</th><td>SD s</td></tr><tr><th scope="row">Proportion p</th><td>Proportion p̂</td></tr></tbody></table></div><p class="discussion">A fixed population parameter can be estimated by a statistic that varies from sample to sample.</p></div>
+~~~
+
+::: {.notes}
+Distinguish the random statistic before sampling from the observed value after sampling. (2 min)
+:::
+
+## Statistics as Estimates of Parameters {#estimates}
+
+~~~{=html}
+<div class="lecture-content sllecture"><p>Suppose the target population has μ = 50. One sample produces x̄ = 47.</p><div class="formula-panel"><p class="formula">x̄ − μ = 47 − 50 = −3</p><p>The observed estimation error is −3 points.</p></div><p class="discussion">In actual research, μ is typically unknown, so the exact estimation error is unknown.</p></div>
+~~~
+
+::: {.notes}
+Use estimation error as a difference, not a procedural mistake. An unbiased estimator has expected error zero across repeated samples, not necessarily zero error in every sample. (2 min)
+:::
+
+## Repeated Random Sampling {#repeated}
+
+~~~{=html}
+<div class="lecture-content sllecture"><p>Each independent sample contains five observations.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Sample</th><th scope="col">Observed scores</th><th scope="col">Mean</th></tr></thead><tbody><tr><th scope="row">1</th><td>42, 47, 48, 53, 55</td><td>49</td></tr><tr><th scope="row">2</th><td>45, 51, 54, 54, 56</td><td>52</td></tr><tr><th scope="row">3</th><td>38, 43, 49, 54, 56</td><td>48</td></tr></tbody></table></div><p class="discussion">Each sample contributes one statistic to the distribution of sample means.</p></div>
+~~~
+
+::: {.notes}
+Calculate one mean together. The table is illustrative rather than a random output. Keep the sample sizes and population constant. (2 min)
+:::
+
+## Sampling Variability {#sampling-variation}
+
+~~~{=html}
+<div class="lecture-content sllecture"><svg viewBox="0 0 1080 131" role="img" aria-label="Sample means: 47, 52, 49, 51, 50, 46, 54, 50, 53, 48"><text x="8" y="43" font-size="20" fill="#475569">Sample means</text><line x1="165" x2="1005" y1="56" y2="56" stroke="#cbd5e1"/><circle cx="459" cy="47" r="6" fill="#176b70" stroke="white"/><circle cx="669" cy="47" r="6" fill="#176b70" stroke="white"/><circle cx="543" cy="47" r="6" fill="#176b70" stroke="white"/><circle cx="627" cy="47" r="6" fill="#176b70" stroke="white"/><circle cx="585" cy="47" r="6" fill="#176b70" stroke="white"/><circle cx="417" cy="47" r="6" fill="#176b70" stroke="white"/><circle cx="753" cy="47" r="6" fill="#176b70" stroke="white"/><circle cx="585" cy="37" r="6" fill="#176b70" stroke="white"/><circle cx="711" cy="47" r="6" fill="#176b70" stroke="white"/><circle cx="501" cy="47" r="6" fill="#176b70" stroke="white"/><text x="165" y="109" font-size="18" text-anchor="middle" fill="#475569">40</text><text x="375" y="109" font-size="18" text-anchor="middle" fill="#475569">45</text><text x="585" y="109" font-size="18" text-anchor="middle" fill="#475569">50</text><text x="795" y="109" font-size="18" text-anchor="middle" fill="#475569">55</text><text x="1005" y="109" font-size="18" text-anchor="middle" fill="#475569">60</text><text x="585" y="129" text-anchor="middle" font-size="17" fill="#475569">Sample mean</text></svg><p class="lead">Sampling variability is the variation in a statistic across repeated applications of the same sampling procedure.</p><p class="discussion">Variation among estimates is expected, even with a sound sampling design.</p></div>
+~~~
+
+::: {.notes}
+Distinguish variation among sample means from variation among individual scores. The spread of ten illustrative means is not the exact standard error. (2 min)
+:::
+
+## Sampling Variability Versus Sampling Bias {#bias}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div data-sampling-bias><div class="sl-inline"><label for="bias-n">Sample size: <output data-out="bias-n">25</output></label><input id="bias-n" type="range" min="1" max="100" step="1" value="25"><button type="button" data-reset>Reset</button></div><svg viewBox="0 0 900 230" role="img" aria-label="Sampling distributions of representative and restricted samples"></svg><div data-bias-result class="sl-results" aria-live="polite"></div></div><p class="subtle">Illustration: representative model mean 50, restricted model mean 60; both have SD 10.</p></div>
+~~~
+
+::: {.notes}
+Increasing n narrows both sampling distributions. The second sampling frame remains systematically shifted from the target. This is a stylized bias model, not a claim that any specific convenience sample has this bias. (2 min)
+:::
+
+## Interactive Repeated Sampling {#repeat-demo}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div data-repeat><div class="sl-inline"><label for="repeat-n">Observations per sample (n)</label><select id="repeat-n"><option value="1" >1</option><option value="2" >2</option><option value="5" selected>5</option><option value="10" >10</option><option value="30" >30</option><option value="50" >50</option><option value="100" >100</option></select></div><div class="quiz-actions"><button data-draw="1" type="button">Draw 1</button><button data-draw="10" type="button">Draw 10</button><button data-reset type="button">Reset</button></div><div class="sl-repeat-values" data-latest></div><svg viewBox="0 0 900 160" role="img" aria-label="Collected sample means"></svg><div class="sl-results" data-repeat-result aria-live="polite"></div></div><p class="subtle">Independent draws from a normal population with mean 50 and SD 10. Changing n resets the activity.</p></div>
+~~~
+
+::: {.notes}
+Draw one sample, calculate its mean, then add 10 means. Ask students what one dot represents. This deliberately precedes the formal definition and main CLT simulation. (3 min)
+:::
+
+## What Is a Sampling Distribution? {#definition}
+
+~~~{=html}
+<div class="lecture-content sllecture"><p class="lead">A sampling distribution is the probability distribution of a statistic across all possible samples generated by a specified sampling procedure.</p><ul class="compact-list"><li>The population distribution describes individual values.</li><li>The sampling procedure determines which samples are possible and their probabilities.</li><li>Each possible sample contributes a value of the statistic.</li></ul><p class="discussion">A simulation approximates the sampling distribution; it is not the definition itself.</p></div>
+~~~
+
+::: {.notes}
+Clarify that repeated sampling is conceptual; in real studies one typically observes one sample. Specify n and design. (2 min)
+:::
+
+## Population, Sample, and Sampling Distributions {#three-distributions}
+
+~~~{=html}
+<div class="lecture-content sllecture"><svg viewBox="0 0 1080 222" role="img" aria-label="Population: mean 50, SD 10; Sample means (n = 5): mean 50, SD 4.47213595499958"><text x="6" y="30" font-size="19" fill="#475569">Population</text><line x1="170" x2="1002" y1="75" y2="75" stroke="#94a3b8"/><path d="M170 75 L170 74.97987224232585 L173.46666666666667 74.97701417735848 L176.93333333333334 74.97377942820602 L180.4 74.9701226747098 L183.86666666666667 74.9659937515508 L187.33333333333331 74.96133721076589 L190.8 74.95609185486717 L194.26666666666668 74.95019023982312 L197.73333333333332 74.94355814730793 L201.2 74.93611402579992 L204.66666666666669 74.92776840031031 L208.13333333333333 74.91842325075471 L211.6 74.90797135924053 L215.06666666666666 74.89629562683594 L218.53333333333336 74.88326836071204 L222 74.86875053290903 L225.46666666666664 74.85259101237064 L228.93333333333334 74.83462577231926 L232.4 74.8146770755058 L235.86666666666667 74.79255264036466 L239.33333333333334 74.76804479163164 L242.8 74.74092959954201 L246.26666666666665 74.71096601231363 L249.73333333333335 74.67789498723309 L253.2 74.64143862629965 L256.6666666666667 74.60129932303552 L260.1333333333333 74.55715892773955 L263.6 74.50867793913756 L267.0666666666667 74.45549473106091 L270.5333333333333 74.39722482345816 L274 74.33346020770546 L277.4666666666667 74.2637687368213 L280.9333333333333 74.18769359180087 L284.4 74.10475283585593 L287.8666666666667 74.01443906886686 L291.3333333333333 73.91621919481312 L294.8 73.80953431533779 L298.2666666666667 73.6937997629071 L301.73333333333335 73.56840528723718 L305.20000000000005 73.4327154087649 L308.6666666666667 73.28606995292698 L312.1333333333333 73.12778477886906 L315.6 72.95715271592404 L319.0666666666667 72.77344472076571 L322.5333333333333 72.57591126755021 L326 72.36378398259555 L329.4666666666667 72.13627753421015 L332.9333333333333 71.89259178715959 L336.4 71.63191422995197 L339.8666666666667 71.35342268162255 L343.33333333333337 71.05628828300817 L346.8 70.73967877562178 L350.26666666666665 70.4027620691704 L353.73333333333335 70.0447100965131 L357.20000000000005 69.66470295243683 L360.66666666666663 69.26193331004768 L364.1333333333333 68.83561110585033 L367.6 68.38496848173088 L371.06666666666666 67.90926496909317 L374.53333333333336 67.4077928973437 L378 66.87988300580324 L381.4666666666667 66.32491023497057 L384.9333333333334 65.74229966990589 L388.4 65.13153260537071 L391.8666666666667 64.49215269929094 L395.33333333333337 63.82377217813794 L398.8 63.12607805498312 L402.26666666666665 62.39883831831672 L405.73333333333335 61.64190804726653 L409.20000000000005 60.855235406648184 L412.66666666666663 60.03886747336224 L416.1333333333334 59.192955844064585 L419.6 58.317761972808356 L423.0666666666666 57.41366218652409 L426.5333333333334 56.48115232580285 L430 55.520851958499016 L433.46666666666664 54.533508114204494 L436.9333333333334 53.51999848868401 L440.40000000000003 52.48133406891603 L443.8666666666666 51.41866113146948 L447.33333333333337 50.33326256956873 L450.8 49.226558507355655 L454.26666666666665 48.10010616354343 L457.7333333333334 46.955598930862855 L461.2 45.7948646424017 L464.66666666666663 44.619863001113984 L468.1333333333334 43.432682154392594 L471.6 42.235534401617436 L475.0666666666666 41.03075102896816 L478.5333333333334 39.82077627247807 L482 38.608160417242 L485.46666666666664 37.39555204782044 L488.9333333333334 36.18568947213884 L492.40000000000003 34.981391348491535 L495.8666666666666 33.78554655255675 L499.33333333333337 32.60110332853701 L502.8 31.43105777557855 L506.2666666666667 30.27844172742116 L509.73333333333335 29.146310089710582 L513.2 28.03772770548791 L516.6666666666667 26.955755824991513 L520.1333333333333 25.903438260987052 L523.6 24.88378731532368 L527.0666666666667 23.899769566233537 L530.5333333333333 22.954291608995362 L534 22.050185844924272 L537.4666666666667 21.190196415187863 L540.9333333333334 20.37696537665147 L544.4000000000001 19.613019216801852 L547.8666666666668 18.90075580377281 L551.3333333333333 18.242431865594078 L554.8 17.640151090014 L558.2666666666667 17.095852932619174 L561.7333333333333 16.61130221651694 L565.2 16.188079601594687 L568.6666666666667 15.827572995365024 L572.1333333333333 15.530969970702913 L575.6 15.299251248439063 L579.0666666666667 15.133185294863608 L582.5333333333333 15.033324075788514 L586 15 L589.4666666666667 15.033324075788514 L592.9333333333334 15.133185294863608 L596.4000000000001 15.299251248439063 L599.8666666666668 15.530969970702913 L603.3333333333333 15.827572995365024 L606.8 16.188079601594687 L610.2666666666667 16.61130221651694 L613.7333333333333 17.095852932619174 L617.2 17.640151090014 L620.6666666666667 18.242431865594078 L624.1333333333333 18.90075580377281 L627.6 19.613019216801852 L631.0666666666667 20.37696537665147 L634.5333333333333 21.190196415187863 L638 22.050185844924272 L641.4666666666667 22.954291608995362 L644.9333333333334 23.899769566233537 L648.4000000000001 24.88378731532368 L651.8666666666668 25.903438260987052 L655.3333333333333 26.955755824991513 L658.8 28.03772770548791 L662.2666666666667 29.146310089710582 L665.7333333333333 30.27844172742116 L669.2 31.43105777557855 L672.6666666666667 32.601103328537036 L676.1333333333333 33.785546552556724 L679.6 34.981391348491535 L683.0666666666667 36.18568947213887 L686.5333333333333 37.395552047820416 L690 38.608160417242 L693.4666666666667 39.8207762724781 L696.9333333333333 41.03075102896814 L700.4 42.235534401617436 L703.8666666666667 43.43268215439262 L707.3333333333334 44.619863001113956 L710.8000000000001 45.7948646424017 L714.2666666666668 46.95559893086288 L717.7333333333333 48.10010616354341 L721.2 49.226558507355655 L724.6666666666667 50.33326256956876 L728.1333333333333 51.41866113146945 L731.6 52.48133406891603 L735.0666666666668 53.51999848868405 L738.5333333333333 54.53350811420445 L742 55.520851958499016 L745.4666666666668 56.481152325802896 L748.9333333333333 57.41366218652406 L752.4 58.317761972808356 L755.8666666666668 59.19295584406461 L759.3333333333333 60.0388674733622 L762.8000000000001 60.855235406648184 L766.2666666666668 61.64190804726657 L769.7333333333332 62.39883831831669 L773.2 63.12607805498312 L776.6666666666667 63.823772178137965 L780.1333333333332 64.49215269929093 L783.6 65.13153260537071 L787.0666666666668 65.74229966990592 L790.5333333333333 66.32491023497056 L794 66.87988300580324 L797.4666666666668 67.40779289734371 L800.9333333333333 67.90926496909316 L804.4 68.38496848173088 L807.8666666666668 68.83561110585035 L811.3333333333333 69.26193331004767 L814.8000000000001 69.66470295243683 L818.2666666666668 70.04471009651311 L821.7333333333332 70.40276206917038 L825.2 70.73967877562178 L828.6666666666667 71.05628828300819 L832.1333333333332 71.35342268162255 L835.6 71.63191422995197 L839.0666666666666 71.89259178715959 L842.5333333333334 72.13627753421015 L846 72.36378398259555 L849.4666666666667 72.5759112675502 L852.9333333333334 72.77344472076571 L856.4 72.95715271592404 L859.8666666666667 73.12778477886906 L863.3333333333334 73.28606995292698 L866.8000000000001 73.4327154087649 L870.2666666666667 73.56840528723718 L873.7333333333335 73.6937997629071 L877.2 73.80953431533779 L880.6666666666666 73.91621919481312 L884.1333333333334 74.01443906886686 L887.6 74.10475283585593 L891.0666666666666 74.18769359180085 L894.5333333333334 74.2637687368213 L898 74.33346020770546 L901.4666666666667 74.39722482345815 L904.9333333333334 74.45549473106091 L908.4 74.50867793913756 L911.8666666666667 74.55715892773955 L915.3333333333334 74.60129932303552 L918.8000000000001 74.64143862629965 L922.2666666666667 74.67789498723309 L925.7333333333335 74.71096601231363 L929.2 74.74092959954201 L932.6666666666666 74.76804479163164 L936.1333333333334 74.79255264036466 L939.6 74.8146770755058 L943.0666666666666 74.83462577231926 L946.5333333333334 74.85259101237064 L950 74.86875053290903 L953.4666666666667 74.88326836071204 L956.9333333333334 74.89629562683594 L960.4 74.90797135924053 L963.8666666666667 74.91842325075471 L967.3333333333334 74.92776840031031 L970.8000000000001 74.93611402579992 L974.2666666666667 74.94355814730793 L977.7333333333335 74.95019023982312 L981.2 74.95609185486717 L984.6666666666666 74.96133721076589 L988.1333333333334 74.9659937515508 L991.6 74.9701226747098 L995.0666666666666 74.97377942820602 L998.5333333333334 74.97701417735848 L1002 74.97987224232585 L1002 75 Z" fill="#176b70" fill-opacity=".14" stroke="#176b70" stroke-width="2"/><line x1="586" x2="586" y1="10" y2="75" stroke="#966016" stroke-dasharray="5 4"/><text x="6" y="120" font-size="19" fill="#475569">Sample means (n = 5)</text><line x1="170" x2="1002" y1="165" y2="165" stroke="#94a3b8"/><path d="M170 165 L170 165 L173.46666666666667 165 L176.93333333333334 165 L180.4 165 L183.86666666666667 165 L187.33333333333331 165 L190.8 165 L194.26666666666668 164.99999999999997 L197.73333333333332 164.99999999999994 L201.2 164.99999999999991 L204.66666666666669 164.99999999999986 L208.13333333333333 164.99999999999972 L211.6 164.9999999999995 L215.06666666666666 164.99999999999906 L218.53333333333336 164.99999999999832 L222 164.999999999997 L225.46666666666664 164.99999999999463 L228.93333333333334 164.99999999999045 L232.4 164.99999999998315 L235.86666666666667 164.99999999997036 L239.33333333333334 164.9999999999482 L242.8 164.99999999990996 L246.26666666666665 164.99999999984436 L249.73333333333335 164.99999999973247 L253.2 164.9999999995427 L256.6666666666667 164.99999999922264 L260.1333333333333 164.9999999986859 L263.6 164.99999999779084 L267.0666666666667 164.99999999630677 L270.5333333333333 164.99999999385994 L274 164.99999998984862 L277.4666666666667 164.9999999833096 L280.9333333333333 164.99999997271058 L284.4 164.9999999556279 L287.8666666666667 164.99999992825158 L291.3333333333333 164.9999998846275 L294.8 164.9999998155072 L298.2666666666667 164.99999970661102 L301.73333333333335 164.9999995360241 L305.20000000000005 164.99999927031686 L308.6666666666667 164.99999885880342 L312.1333333333333 164.99999822510014 L315.6 164.99999725479674 L319.0666666666667 164.9999957775705 L322.5333333333333 164.99999354141227 L326 164.99999017573722 L329.4666666666667 164.99998513894536 L332.9333333333333 164.99997764438896 L336.4 164.99996655657785 L339.8666666666667 164.99995024667268 L343.33333333333337 164.99992639271446 L346.8 164.99989170541852 L350.26666666666665 164.99984155450156 L353.73333333333335 164.99976946316008 L357.20000000000005 164.9996664292055 L360.66666666666663 164.9995200202051 L364.1333333333333 164.99931317650186 L367.6 164.99902263994028 L371.06666666666666 164.99861690732104 L374.53333333333336 164.9980535859516 L378 164.99727600421426 L381.4666666666667 164.99620890309996 L384.9333333333334 164.99475300570845 L388.4 164.99277823168995 L391.8666666666667 164.99011529384236 L395.33333333333337 164.98654538643217 L398.8 164.98178765171528 L402.26666666666665 164.97548409566608 L405.73333333333335 164.9671816198098 L409.20000000000005 164.95631084765463 L412.66666666666663 164.94216145645595 L416.1333333333334 164.9238537832346 L419.6 164.90030656360958 L423.0666666666666 164.87020078842576 L426.5333333333334 164.83193983111198 L430 164.78360621183904 L433.46666666666664 164.72291562479688 L436.9333333333334 164.64716916182942 L440.40000000000003 164.55320501574454 L443.8666666666666 164.43735133259906 L447.33333333333337 164.29538229257872 L450.8 164.12247991742436 L454.26666666666665 163.91320450744917 L457.7333333333334 163.66147697697818 L461.2 163.36057665316244 L464.66666666666663 163.0031582958946 L468.1333333333334 162.58129215042698 L471.6 162.0865307237994 L475.0666666666666 161.51000564833944 L478.5333333333334 160.84255743258586 L482 160.07490008256607 L485.46666666666664 159.19782149633502 L488.9333333333334 158.20241919818216 L492.40000000000003 157.08036940873018 L495.8666666666666 155.82422568445668 L499.33333333333337 154.42774146525034 L502.8 152.88620892032068 L506.2666666666667 151.196804576623 L509.73333333333335 149.3589304586213 L513.2 147.37453798058803 L516.6666666666667 145.24842073152564 L520.1333333333333 142.98846169142527 L523.6 140.60582041556404 L527.0666666666667 138.11504639855855 L530.5333333333333 135.5341062298707 L534 132.8843142888606 L537.4666666666667 130.19015957026477 L540.9333333333334 127.47902470596534 L544.4000000000001 124.78079723786163 L547.8666666666668 122.1273775404099 L551.3333333333333 119.55209229618202 L554.8 117.08902687443738 L558.2666666666667 114.77229411835415 L561.7333333333333 112.63526067829703 L565.2 110.70975491784242 L568.6666666666667 109.02528237677114 L572.1333333333333 107.60827565381825 L575.6 106.48140527830003 L579.0666666666667 105.66297664236465 L582.5333333333333 105.16643539937112 L586 105 L589.4666666666667 105.16643539937112 L592.9333333333334 105.66297664236465 L596.4000000000001 106.48140527830003 L599.8666666666668 107.60827565381825 L603.3333333333333 109.02528237677114 L606.8 110.70975491784242 L610.2666666666667 112.63526067829703 L613.7333333333333 114.77229411835415 L617.2 117.08902687443738 L620.6666666666667 119.55209229618202 L624.1333333333333 122.1273775404099 L627.6 124.78079723786163 L631.0666666666667 127.47902470596534 L634.5333333333333 130.19015957026477 L638 132.8843142888606 L641.4666666666667 135.5341062298707 L644.9333333333334 138.11504639855855 L648.4000000000001 140.60582041556404 L651.8666666666668 142.98846169142527 L655.3333333333333 145.24842073152564 L658.8 147.37453798058803 L662.2666666666667 149.3589304586213 L665.7333333333333 151.196804576623 L669.2 152.88620892032068 L672.6666666666667 154.42774146525036 L676.1333333333333 155.82422568445668 L679.6 157.08036940873018 L683.0666666666667 158.20241919818218 L686.5333333333333 159.197821496335 L690 160.07490008256607 L693.4666666666667 160.84255743258586 L696.9333333333333 161.51000564833944 L700.4 162.0865307237994 L703.8666666666667 162.581292150427 L707.3333333333334 163.0031582958946 L710.8000000000001 163.36057665316244 L714.2666666666668 163.66147697697818 L717.7333333333333 163.91320450744917 L721.2 164.12247991742436 L724.6666666666667 164.29538229257872 L728.1333333333333 164.43735133259906 L731.6 164.55320501574454 L735.0666666666668 164.64716916182945 L738.5333333333333 164.72291562479688 L742 164.78360621183904 L745.4666666666668 164.83193983111198 L748.9333333333333 164.87020078842576 L752.4 164.90030656360958 L755.8666666666668 164.9238537832346 L759.3333333333333 164.94216145645595 L762.8000000000001 164.95631084765463 L766.2666666666668 164.9671816198098 L769.7333333333332 164.97548409566608 L773.2 164.98178765171528 L776.6666666666667 164.98654538643217 L780.1333333333332 164.99011529384236 L783.6 164.99277823168995 L787.0666666666668 164.99475300570845 L790.5333333333333 164.99620890309996 L794 164.99727600421426 L797.4666666666668 164.9980535859516 L800.9333333333333 164.99861690732104 L804.4 164.99902263994028 L807.8666666666668 164.99931317650186 L811.3333333333333 164.9995200202051 L814.8000000000001 164.9996664292055 L818.2666666666668 164.99976946316008 L821.7333333333332 164.99984155450156 L825.2 164.99989170541852 L828.6666666666667 164.99992639271446 L832.1333333333332 164.99995024667268 L835.6 164.99996655657785 L839.0666666666666 164.99997764438896 L842.5333333333334 164.99998513894536 L846 164.99999017573722 L849.4666666666667 164.99999354141227 L852.9333333333334 164.9999957775705 L856.4 164.99999725479674 L859.8666666666667 164.99999822510014 L863.3333333333334 164.99999885880342 L866.8000000000001 164.99999927031686 L870.2666666666667 164.9999995360241 L873.7333333333335 164.99999970661102 L877.2 164.9999998155072 L880.6666666666666 164.9999998846275 L884.1333333333334 164.99999992825158 L887.6 164.9999999556279 L891.0666666666666 164.99999997271058 L894.5333333333334 164.9999999833096 L898 164.99999998984862 L901.4666666666667 164.99999999385994 L904.9333333333334 164.99999999630677 L908.4 164.99999999779084 L911.8666666666667 164.9999999986859 L915.3333333333334 164.99999999922264 L918.8000000000001 164.9999999995427 L922.2666666666667 164.99999999973247 L925.7333333333335 164.99999999984436 L929.2 164.99999999990996 L932.6666666666666 164.9999999999482 L936.1333333333334 164.99999999997036 L939.6 164.99999999998315 L943.0666666666666 164.99999999999045 L946.5333333333334 164.99999999999463 L950 164.999999999997 L953.4666666666667 164.99999999999832 L956.9333333333334 164.99999999999906 L960.4 164.9999999999995 L963.8666666666667 164.99999999999972 L967.3333333333334 164.99999999999986 L970.8000000000001 164.99999999999991 L974.2666666666667 164.99999999999994 L977.7333333333335 164.99999999999997 L981.2 165 L984.6666666666666 165 L988.1333333333334 165 L991.6 165 L995.0666666666666 165 L998.5333333333334 165 L1002 165 L1002 165 Z" fill="#53649a" fill-opacity=".14" stroke="#53649a" stroke-width="2"/><line x1="586" x2="586" y1="100" y2="165" stroke="#966016" stroke-dasharray="5 4"/><text x="170" y="205" font-size="18" text-anchor="middle" fill="#475569">10</text><text x="378" y="205" font-size="18" text-anchor="middle" fill="#475569">30</text><text x="586" y="205" font-size="18" text-anchor="middle" fill="#475569">50</text><text x="794" y="205" font-size="18" text-anchor="middle" fill="#475569">70</text><text x="1002" y="205" font-size="18" text-anchor="middle" fill="#475569">90</text></svg><p>One observed sample consists of individual scores; the sampling distribution instead consists of means from possible samples.</p><p class="subtle">Normal-model illustration, shared horizontal axis; curve heights separately scaled.</p></div>
+~~~
+
+::: {.notes}
+Point to the distinction in units and what each observation represents. An empirical sample distribution is not a probability distribution of sample means. (2 min)
+:::
+
+## Constructing an Exact Sampling Distribution {#exact}
+
+~~~{=html}
+<div class="lecture-content sllecture"><p>Population values: 2, 4, 6. Draw two observations independently with replacement, each equally likely.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">First / second</th><th scope="col">2</th><th scope="col">4</th><th scope="col">6</th></tr></thead><tbody><tr><th scope="row">2</th><td>2</td><td>3</td><td>4</td></tr><tr><th scope="row">4</th><td>3</td><td>4</td><td>5</td></tr><tr><th scope="row">6</th><td>4</td><td>5</td><td>6</td></tr></tbody></table></div><p class="discussion">Each cell contains the mean of an ordered sample. Why are the nine samples equally likely?</p></div>
+~~~
+
+::: {.notes}
+There are 3×3 equally likely ordered samples, probability 1/9 each. Have students enumerate the means. This is an exact finite distribution, not a simulated approximation. (3 min)
+:::
+
+## Center of the Sampling Distribution {#center}
+
+~~~{=html}
+<div class="lecture-content sllecture"><svg viewBox="0 0 1080 207" role="img" aria-label="Population: 2, 4, 6; Sample means: 2, 3, 4, 3, 4, 5, 4, 5, 6"><text x="8" y="43" font-size="20" fill="#475569">Population</text><line x1="165" x2="1005" y1="56" y2="56" stroke="#cbd5e1"/><circle cx="165" cy="47" r="6" fill="#176b70" stroke="white"/><circle cx="585" cy="47" r="6" fill="#176b70" stroke="white"/><circle cx="1005" cy="47" r="6" fill="#176b70" stroke="white"/><text x="8" y="119" font-size="20" fill="#475569">Sample means</text><line x1="165" x2="1005" y1="132" y2="132" stroke="#cbd5e1"/><circle cx="165" cy="123" r="6" fill="#53649a" stroke="white"/><circle cx="375" cy="123" r="6" fill="#53649a" stroke="white"/><circle cx="585" cy="123" r="6" fill="#53649a" stroke="white"/><circle cx="375" cy="113" r="6" fill="#53649a" stroke="white"/><circle cx="585" cy="113" r="6" fill="#53649a" stroke="white"/><circle cx="795" cy="123" r="6" fill="#53649a" stroke="white"/><circle cx="585" cy="103" r="6" fill="#53649a" stroke="white"/><circle cx="795" cy="113" r="6" fill="#53649a" stroke="white"/><circle cx="1005" cy="123" r="6" fill="#53649a" stroke="white"/><text x="165" y="185" font-size="18" text-anchor="middle" fill="#475569">2</text><text x="375" y="185" font-size="18" text-anchor="middle" fill="#475569">3</text><text x="585" y="185" font-size="18" text-anchor="middle" fill="#475569">4</text><text x="795" y="185" font-size="18" text-anchor="middle" fill="#475569">5</text><text x="1005" y="185" font-size="18" text-anchor="middle" fill="#475569">6</text><text x="585" y="205" text-anchor="middle" font-size="17" fill="#475569">Value</text></svg><p class="formula">E(x̄) = μ = 4</p><p class="subtle">The mean is an unbiased estimator of μ under independent sampling from the target population.</p></div>
+~~~
+
+::: {.notes}
+Calculate the weighted mean of all nine possibilities. Unbiasedness is an expectation, not a guarantee about any individual sample. (2 min)
+:::
+
+## Variability of Sample Means {#spread}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Quantity</th><th scope="col">Population</th><th scope="col">Sampling distribution (n = 2)</th></tr></thead><tbody><tr><th scope="row">Mean</th><td>4</td><td>4</td></tr><tr><th scope="row">Variance</th><td>8/3</td><td>4/3</td></tr><tr><th scope="row">SD</th><td>1.63</td><td>1.15</td></tr></tbody></table></div><p class="discussion">Averaging reduces the variance here, while leaving the expected mean unchanged.</p></div>
+~~~
+
+::: {.notes}
+These are population SDs of the exact distributions: divide by 3 and 9 respectively. Explain that extreme individual observations have less influence when averaged. (2 min)
+:::
+
+## Standard Deviation Versus Standard Error {#sd-se}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div class="two-col"><div><div class="formula-panel"><p><strong>Standard deviation</strong></p><p>Spread of individual observations.</p><p class="formula">σ or s</p></div></div><div><div class="formula-panel"><p><strong>Standard error of the mean</strong></p><p>SD of the sampling distribution of x̄.</p><p class="formula">SE(x̄) = <span class="frac"><span>σ</span><span>√n</span></span></p></div></div></div><p class="subtle">Independent, identically distributed observations with finite variance.</p></div>
+~~~
+
+::: {.notes}
+The population SD and SE are in the same measurement units but refer to different distributions. Other statistics have their own standard errors. (2 min)
+:::
+
+## Calculating Standard Error {#calculate-se}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div class="two-col"><div><div class="formula-panel"><p>Known population SD: σ = 10, n = 25</p><p class="formula">SE = <span class="frac"><span>10</span><span>√25</span></span> = 2</p></div></div><div><div class="formula-panel"><p>Unknown σ; observed s = 12, n = 36</p><p class="formula">Estimated SE = <span class="frac"><span>12</span><span>√36</span></span> = 2</p></div></div></div><p class="discussion">Why are both values 2 even though the individual SDs differ?</p></div>
+~~~
+
+::: {.notes}
+Distinguish theoretical from estimated SE. The latter is itself sample-dependent. Under independent identically distributed observations, the variance of the mean is σ²/n; no normality is needed for that identity. (2 min)
+:::
+
+## Sample Size and Estimation Precision {#precision}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">n</th><th scope="col">SE when σ = 10</th></tr></thead><tbody><tr><th scope="row">4</th><td>5.00</td></tr><tr><th scope="row">16</th><td>2.50</td></tr><tr><th scope="row">64</th><td>1.25</td></tr><tr><th scope="row">256</th><td>0.625</td></tr></tbody></table></div><p class="discussion">Quadrupling n halves the SE. Doubling n reduces SE by a factor of 1/√2, not by half.</p></div>
+~~~
+
+::: {.notes}
+Explain diminishing returns; larger independent samples reduce uncertainty in the mean but do not guarantee a closer realized estimate. (2 min)
+:::
+
+## Interactive Standard Error Explorer {#se-explorer}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div data-se class="sl-sim"><div class="sl-controls"><label for="se-n">Sample size: <output data-out="se-n">25</output></label><input id="se-n" type="range" min="1" max="100" step="1" value="25"><label for="se-sigma">Population SD: <output data-out="se-sigma">10</output></label><input id="se-sigma" type="range" min="5" max="20" step="1" value="10"><button type="button" data-reset>Reset</button></div><div><svg viewBox="0 0 900 250" role="img" aria-label="Population and sampling distribution of means"></svg><div data-se-result class="sl-results" aria-live="polite"></div></div></div><p class="subtle">Normal-model illustration. Same horizontal scale; heights independently normalized.</p></div>
+~~~
+
+::: {.notes}
+Change n while holding σ fixed, then change σ. Predict effects before revealing. At n=1, the two distributions coincide. Increasing simulation repetitions is not the same as increasing n. (3 min)
+:::
+
+## What Does the Central Limit Theorem Tell Us? {#clt}
+
+~~~{=html}
+<div class="lecture-content sllecture"><p class="lead">For independent identically distributed observations with finite, positive variance, the standardized sample mean approaches a standard normal distribution as n increases.</p><div class="formula-panel"><p class="formula">Zₙ = <span class="frac"><span>x̄ − μ</span><span>σ / √n</span></span></p></div><p class="discussion">The theorem concerns the distribution of a statistic across samples, not the shape of individual data.</p></div>
+~~~
+
+::: {.notes}
+Use the precise limiting statement while keeping the intuition accessible. Under the conditions, the unstandardized sample mean is approximately N(μ, σ²/n) for sufficiently large n. The theorem does not give a universal cutoff. (3 min)
+:::
+
+## Sampling from a Normal Population {#normal-population}
+
+~~~{=html}
+<div class="lecture-content sllecture"><svg viewBox="0 0 1080 312" role="img" aria-label="Population: mean 50, SD 10; Means: n = 5: mean 50, SD 4.47213595499958; Means: n = 30: mean 50, SD 1.8257418583505538"><text x="6" y="30" font-size="19" fill="#475569">Population</text><line x1="170" x2="1002" y1="75" y2="75" stroke="#94a3b8"/><path d="M170 75 L170 74.97987224232585 L173.46666666666667 74.97701417735848 L176.93333333333334 74.97377942820602 L180.4 74.9701226747098 L183.86666666666667 74.9659937515508 L187.33333333333331 74.96133721076589 L190.8 74.95609185486717 L194.26666666666668 74.95019023982312 L197.73333333333332 74.94355814730793 L201.2 74.93611402579992 L204.66666666666669 74.92776840031031 L208.13333333333333 74.91842325075471 L211.6 74.90797135924053 L215.06666666666666 74.89629562683594 L218.53333333333336 74.88326836071204 L222 74.86875053290903 L225.46666666666664 74.85259101237064 L228.93333333333334 74.83462577231926 L232.4 74.8146770755058 L235.86666666666667 74.79255264036466 L239.33333333333334 74.76804479163164 L242.8 74.74092959954201 L246.26666666666665 74.71096601231363 L249.73333333333335 74.67789498723309 L253.2 74.64143862629965 L256.6666666666667 74.60129932303552 L260.1333333333333 74.55715892773955 L263.6 74.50867793913756 L267.0666666666667 74.45549473106091 L270.5333333333333 74.39722482345816 L274 74.33346020770546 L277.4666666666667 74.2637687368213 L280.9333333333333 74.18769359180087 L284.4 74.10475283585593 L287.8666666666667 74.01443906886686 L291.3333333333333 73.91621919481312 L294.8 73.80953431533779 L298.2666666666667 73.6937997629071 L301.73333333333335 73.56840528723718 L305.20000000000005 73.4327154087649 L308.6666666666667 73.28606995292698 L312.1333333333333 73.12778477886906 L315.6 72.95715271592404 L319.0666666666667 72.77344472076571 L322.5333333333333 72.57591126755021 L326 72.36378398259555 L329.4666666666667 72.13627753421015 L332.9333333333333 71.89259178715959 L336.4 71.63191422995197 L339.8666666666667 71.35342268162255 L343.33333333333337 71.05628828300817 L346.8 70.73967877562178 L350.26666666666665 70.4027620691704 L353.73333333333335 70.0447100965131 L357.20000000000005 69.66470295243683 L360.66666666666663 69.26193331004768 L364.1333333333333 68.83561110585033 L367.6 68.38496848173088 L371.06666666666666 67.90926496909317 L374.53333333333336 67.4077928973437 L378 66.87988300580324 L381.4666666666667 66.32491023497057 L384.9333333333334 65.74229966990589 L388.4 65.13153260537071 L391.8666666666667 64.49215269929094 L395.33333333333337 63.82377217813794 L398.8 63.12607805498312 L402.26666666666665 62.39883831831672 L405.73333333333335 61.64190804726653 L409.20000000000005 60.855235406648184 L412.66666666666663 60.03886747336224 L416.1333333333334 59.192955844064585 L419.6 58.317761972808356 L423.0666666666666 57.41366218652409 L426.5333333333334 56.48115232580285 L430 55.520851958499016 L433.46666666666664 54.533508114204494 L436.9333333333334 53.51999848868401 L440.40000000000003 52.48133406891603 L443.8666666666666 51.41866113146948 L447.33333333333337 50.33326256956873 L450.8 49.226558507355655 L454.26666666666665 48.10010616354343 L457.7333333333334 46.955598930862855 L461.2 45.7948646424017 L464.66666666666663 44.619863001113984 L468.1333333333334 43.432682154392594 L471.6 42.235534401617436 L475.0666666666666 41.03075102896816 L478.5333333333334 39.82077627247807 L482 38.608160417242 L485.46666666666664 37.39555204782044 L488.9333333333334 36.18568947213884 L492.40000000000003 34.981391348491535 L495.8666666666666 33.78554655255675 L499.33333333333337 32.60110332853701 L502.8 31.43105777557855 L506.2666666666667 30.27844172742116 L509.73333333333335 29.146310089710582 L513.2 28.03772770548791 L516.6666666666667 26.955755824991513 L520.1333333333333 25.903438260987052 L523.6 24.88378731532368 L527.0666666666667 23.899769566233537 L530.5333333333333 22.954291608995362 L534 22.050185844924272 L537.4666666666667 21.190196415187863 L540.9333333333334 20.37696537665147 L544.4000000000001 19.613019216801852 L547.8666666666668 18.90075580377281 L551.3333333333333 18.242431865594078 L554.8 17.640151090014 L558.2666666666667 17.095852932619174 L561.7333333333333 16.61130221651694 L565.2 16.188079601594687 L568.6666666666667 15.827572995365024 L572.1333333333333 15.530969970702913 L575.6 15.299251248439063 L579.0666666666667 15.133185294863608 L582.5333333333333 15.033324075788514 L586 15 L589.4666666666667 15.033324075788514 L592.9333333333334 15.133185294863608 L596.4000000000001 15.299251248439063 L599.8666666666668 15.530969970702913 L603.3333333333333 15.827572995365024 L606.8 16.188079601594687 L610.2666666666667 16.61130221651694 L613.7333333333333 17.095852932619174 L617.2 17.640151090014 L620.6666666666667 18.242431865594078 L624.1333333333333 18.90075580377281 L627.6 19.613019216801852 L631.0666666666667 20.37696537665147 L634.5333333333333 21.190196415187863 L638 22.050185844924272 L641.4666666666667 22.954291608995362 L644.9333333333334 23.899769566233537 L648.4000000000001 24.88378731532368 L651.8666666666668 25.903438260987052 L655.3333333333333 26.955755824991513 L658.8 28.03772770548791 L662.2666666666667 29.146310089710582 L665.7333333333333 30.27844172742116 L669.2 31.43105777557855 L672.6666666666667 32.601103328537036 L676.1333333333333 33.785546552556724 L679.6 34.981391348491535 L683.0666666666667 36.18568947213887 L686.5333333333333 37.395552047820416 L690 38.608160417242 L693.4666666666667 39.8207762724781 L696.9333333333333 41.03075102896814 L700.4 42.235534401617436 L703.8666666666667 43.43268215439262 L707.3333333333334 44.619863001113956 L710.8000000000001 45.7948646424017 L714.2666666666668 46.95559893086288 L717.7333333333333 48.10010616354341 L721.2 49.226558507355655 L724.6666666666667 50.33326256956876 L728.1333333333333 51.41866113146945 L731.6 52.48133406891603 L735.0666666666668 53.51999848868405 L738.5333333333333 54.53350811420445 L742 55.520851958499016 L745.4666666666668 56.481152325802896 L748.9333333333333 57.41366218652406 L752.4 58.317761972808356 L755.8666666666668 59.19295584406461 L759.3333333333333 60.0388674733622 L762.8000000000001 60.855235406648184 L766.2666666666668 61.64190804726657 L769.7333333333332 62.39883831831669 L773.2 63.12607805498312 L776.6666666666667 63.823772178137965 L780.1333333333332 64.49215269929093 L783.6 65.13153260537071 L787.0666666666668 65.74229966990592 L790.5333333333333 66.32491023497056 L794 66.87988300580324 L797.4666666666668 67.40779289734371 L800.9333333333333 67.90926496909316 L804.4 68.38496848173088 L807.8666666666668 68.83561110585035 L811.3333333333333 69.26193331004767 L814.8000000000001 69.66470295243683 L818.2666666666668 70.04471009651311 L821.7333333333332 70.40276206917038 L825.2 70.73967877562178 L828.6666666666667 71.05628828300819 L832.1333333333332 71.35342268162255 L835.6 71.63191422995197 L839.0666666666666 71.89259178715959 L842.5333333333334 72.13627753421015 L846 72.36378398259555 L849.4666666666667 72.5759112675502 L852.9333333333334 72.77344472076571 L856.4 72.95715271592404 L859.8666666666667 73.12778477886906 L863.3333333333334 73.28606995292698 L866.8000000000001 73.4327154087649 L870.2666666666667 73.56840528723718 L873.7333333333335 73.6937997629071 L877.2 73.80953431533779 L880.6666666666666 73.91621919481312 L884.1333333333334 74.01443906886686 L887.6 74.10475283585593 L891.0666666666666 74.18769359180085 L894.5333333333334 74.2637687368213 L898 74.33346020770546 L901.4666666666667 74.39722482345815 L904.9333333333334 74.45549473106091 L908.4 74.50867793913756 L911.8666666666667 74.55715892773955 L915.3333333333334 74.60129932303552 L918.8000000000001 74.64143862629965 L922.2666666666667 74.67789498723309 L925.7333333333335 74.71096601231363 L929.2 74.74092959954201 L932.6666666666666 74.76804479163164 L936.1333333333334 74.79255264036466 L939.6 74.8146770755058 L943.0666666666666 74.83462577231926 L946.5333333333334 74.85259101237064 L950 74.86875053290903 L953.4666666666667 74.88326836071204 L956.9333333333334 74.89629562683594 L960.4 74.90797135924053 L963.8666666666667 74.91842325075471 L967.3333333333334 74.92776840031031 L970.8000000000001 74.93611402579992 L974.2666666666667 74.94355814730793 L977.7333333333335 74.95019023982312 L981.2 74.95609185486717 L984.6666666666666 74.96133721076589 L988.1333333333334 74.9659937515508 L991.6 74.9701226747098 L995.0666666666666 74.97377942820602 L998.5333333333334 74.97701417735848 L1002 74.97987224232585 L1002 75 Z" fill="#176b70" fill-opacity=".14" stroke="#176b70" stroke-width="2"/><line x1="586" x2="586" y1="10" y2="75" stroke="#966016" stroke-dasharray="5 4"/><text x="6" y="120" font-size="19" fill="#475569">Means: n = 5</text><line x1="170" x2="1002" y1="165" y2="165" stroke="#94a3b8"/><path d="M170 165 L170 165 L173.46666666666667 165 L176.93333333333334 165 L180.4 165 L183.86666666666667 165 L187.33333333333331 165 L190.8 165 L194.26666666666668 164.99999999999997 L197.73333333333332 164.99999999999994 L201.2 164.99999999999991 L204.66666666666669 164.99999999999986 L208.13333333333333 164.99999999999972 L211.6 164.9999999999995 L215.06666666666666 164.99999999999906 L218.53333333333336 164.99999999999832 L222 164.999999999997 L225.46666666666664 164.99999999999463 L228.93333333333334 164.99999999999045 L232.4 164.99999999998315 L235.86666666666667 164.99999999997036 L239.33333333333334 164.9999999999482 L242.8 164.99999999990996 L246.26666666666665 164.99999999984436 L249.73333333333335 164.99999999973247 L253.2 164.9999999995427 L256.6666666666667 164.99999999922264 L260.1333333333333 164.9999999986859 L263.6 164.99999999779084 L267.0666666666667 164.99999999630677 L270.5333333333333 164.99999999385994 L274 164.99999998984862 L277.4666666666667 164.9999999833096 L280.9333333333333 164.99999997271058 L284.4 164.9999999556279 L287.8666666666667 164.99999992825158 L291.3333333333333 164.9999998846275 L294.8 164.9999998155072 L298.2666666666667 164.99999970661102 L301.73333333333335 164.9999995360241 L305.20000000000005 164.99999927031686 L308.6666666666667 164.99999885880342 L312.1333333333333 164.99999822510014 L315.6 164.99999725479674 L319.0666666666667 164.9999957775705 L322.5333333333333 164.99999354141227 L326 164.99999017573722 L329.4666666666667 164.99998513894536 L332.9333333333333 164.99997764438896 L336.4 164.99996655657785 L339.8666666666667 164.99995024667268 L343.33333333333337 164.99992639271446 L346.8 164.99989170541852 L350.26666666666665 164.99984155450156 L353.73333333333335 164.99976946316008 L357.20000000000005 164.9996664292055 L360.66666666666663 164.9995200202051 L364.1333333333333 164.99931317650186 L367.6 164.99902263994028 L371.06666666666666 164.99861690732104 L374.53333333333336 164.9980535859516 L378 164.99727600421426 L381.4666666666667 164.99620890309996 L384.9333333333334 164.99475300570845 L388.4 164.99277823168995 L391.8666666666667 164.99011529384236 L395.33333333333337 164.98654538643217 L398.8 164.98178765171528 L402.26666666666665 164.97548409566608 L405.73333333333335 164.9671816198098 L409.20000000000005 164.95631084765463 L412.66666666666663 164.94216145645595 L416.1333333333334 164.9238537832346 L419.6 164.90030656360958 L423.0666666666666 164.87020078842576 L426.5333333333334 164.83193983111198 L430 164.78360621183904 L433.46666666666664 164.72291562479688 L436.9333333333334 164.64716916182942 L440.40000000000003 164.55320501574454 L443.8666666666666 164.43735133259906 L447.33333333333337 164.29538229257872 L450.8 164.12247991742436 L454.26666666666665 163.91320450744917 L457.7333333333334 163.66147697697818 L461.2 163.36057665316244 L464.66666666666663 163.0031582958946 L468.1333333333334 162.58129215042698 L471.6 162.0865307237994 L475.0666666666666 161.51000564833944 L478.5333333333334 160.84255743258586 L482 160.07490008256607 L485.46666666666664 159.19782149633502 L488.9333333333334 158.20241919818216 L492.40000000000003 157.08036940873018 L495.8666666666666 155.82422568445668 L499.33333333333337 154.42774146525034 L502.8 152.88620892032068 L506.2666666666667 151.196804576623 L509.73333333333335 149.3589304586213 L513.2 147.37453798058803 L516.6666666666667 145.24842073152564 L520.1333333333333 142.98846169142527 L523.6 140.60582041556404 L527.0666666666667 138.11504639855855 L530.5333333333333 135.5341062298707 L534 132.8843142888606 L537.4666666666667 130.19015957026477 L540.9333333333334 127.47902470596534 L544.4000000000001 124.78079723786163 L547.8666666666668 122.1273775404099 L551.3333333333333 119.55209229618202 L554.8 117.08902687443738 L558.2666666666667 114.77229411835415 L561.7333333333333 112.63526067829703 L565.2 110.70975491784242 L568.6666666666667 109.02528237677114 L572.1333333333333 107.60827565381825 L575.6 106.48140527830003 L579.0666666666667 105.66297664236465 L582.5333333333333 105.16643539937112 L586 105 L589.4666666666667 105.16643539937112 L592.9333333333334 105.66297664236465 L596.4000000000001 106.48140527830003 L599.8666666666668 107.60827565381825 L603.3333333333333 109.02528237677114 L606.8 110.70975491784242 L610.2666666666667 112.63526067829703 L613.7333333333333 114.77229411835415 L617.2 117.08902687443738 L620.6666666666667 119.55209229618202 L624.1333333333333 122.1273775404099 L627.6 124.78079723786163 L631.0666666666667 127.47902470596534 L634.5333333333333 130.19015957026477 L638 132.8843142888606 L641.4666666666667 135.5341062298707 L644.9333333333334 138.11504639855855 L648.4000000000001 140.60582041556404 L651.8666666666668 142.98846169142527 L655.3333333333333 145.24842073152564 L658.8 147.37453798058803 L662.2666666666667 149.3589304586213 L665.7333333333333 151.196804576623 L669.2 152.88620892032068 L672.6666666666667 154.42774146525036 L676.1333333333333 155.82422568445668 L679.6 157.08036940873018 L683.0666666666667 158.20241919818218 L686.5333333333333 159.197821496335 L690 160.07490008256607 L693.4666666666667 160.84255743258586 L696.9333333333333 161.51000564833944 L700.4 162.0865307237994 L703.8666666666667 162.581292150427 L707.3333333333334 163.0031582958946 L710.8000000000001 163.36057665316244 L714.2666666666668 163.66147697697818 L717.7333333333333 163.91320450744917 L721.2 164.12247991742436 L724.6666666666667 164.29538229257872 L728.1333333333333 164.43735133259906 L731.6 164.55320501574454 L735.0666666666668 164.64716916182945 L738.5333333333333 164.72291562479688 L742 164.78360621183904 L745.4666666666668 164.83193983111198 L748.9333333333333 164.87020078842576 L752.4 164.90030656360958 L755.8666666666668 164.9238537832346 L759.3333333333333 164.94216145645595 L762.8000000000001 164.95631084765463 L766.2666666666668 164.9671816198098 L769.7333333333332 164.97548409566608 L773.2 164.98178765171528 L776.6666666666667 164.98654538643217 L780.1333333333332 164.99011529384236 L783.6 164.99277823168995 L787.0666666666668 164.99475300570845 L790.5333333333333 164.99620890309996 L794 164.99727600421426 L797.4666666666668 164.9980535859516 L800.9333333333333 164.99861690732104 L804.4 164.99902263994028 L807.8666666666668 164.99931317650186 L811.3333333333333 164.9995200202051 L814.8000000000001 164.9996664292055 L818.2666666666668 164.99976946316008 L821.7333333333332 164.99984155450156 L825.2 164.99989170541852 L828.6666666666667 164.99992639271446 L832.1333333333332 164.99995024667268 L835.6 164.99996655657785 L839.0666666666666 164.99997764438896 L842.5333333333334 164.99998513894536 L846 164.99999017573722 L849.4666666666667 164.99999354141227 L852.9333333333334 164.9999957775705 L856.4 164.99999725479674 L859.8666666666667 164.99999822510014 L863.3333333333334 164.99999885880342 L866.8000000000001 164.99999927031686 L870.2666666666667 164.9999995360241 L873.7333333333335 164.99999970661102 L877.2 164.9999998155072 L880.6666666666666 164.9999998846275 L884.1333333333334 164.99999992825158 L887.6 164.9999999556279 L891.0666666666666 164.99999997271058 L894.5333333333334 164.9999999833096 L898 164.99999998984862 L901.4666666666667 164.99999999385994 L904.9333333333334 164.99999999630677 L908.4 164.99999999779084 L911.8666666666667 164.9999999986859 L915.3333333333334 164.99999999922264 L918.8000000000001 164.9999999995427 L922.2666666666667 164.99999999973247 L925.7333333333335 164.99999999984436 L929.2 164.99999999990996 L932.6666666666666 164.9999999999482 L936.1333333333334 164.99999999997036 L939.6 164.99999999998315 L943.0666666666666 164.99999999999045 L946.5333333333334 164.99999999999463 L950 164.999999999997 L953.4666666666667 164.99999999999832 L956.9333333333334 164.99999999999906 L960.4 164.9999999999995 L963.8666666666667 164.99999999999972 L967.3333333333334 164.99999999999986 L970.8000000000001 164.99999999999991 L974.2666666666667 164.99999999999994 L977.7333333333335 164.99999999999997 L981.2 165 L984.6666666666666 165 L988.1333333333334 165 L991.6 165 L995.0666666666666 165 L998.5333333333334 165 L1002 165 L1002 165 Z" fill="#53649a" fill-opacity=".14" stroke="#53649a" stroke-width="2"/><line x1="586" x2="586" y1="100" y2="165" stroke="#966016" stroke-dasharray="5 4"/><text x="6" y="210" font-size="19" fill="#475569">Means: n = 30</text><line x1="170" x2="1002" y1="255" y2="255" stroke="#94a3b8"/><path d="M170 255 L170 255 L173.46666666666667 255 L176.93333333333334 255 L180.4 255 L183.86666666666667 255 L187.33333333333331 255 L190.8 255 L194.26666666666668 255 L197.73333333333332 255 L201.2 255 L204.66666666666669 255 L208.13333333333333 255 L211.6 255 L215.06666666666666 255 L218.53333333333336 255 L222 255 L225.46666666666664 255 L228.93333333333334 255 L232.4 255 L235.86666666666667 255 L239.33333333333334 255 L242.8 255 L246.26666666666665 255 L249.73333333333335 255 L253.2 255 L256.6666666666667 255 L260.1333333333333 255 L263.6 255 L267.0666666666667 255 L270.5333333333333 255 L274 255 L277.4666666666667 255 L280.9333333333333 255 L284.4 255 L287.8666666666667 255 L291.3333333333333 255 L294.8 255 L298.2666666666667 255 L301.73333333333335 255 L305.20000000000005 255 L308.6666666666667 255 L312.1333333333333 255 L315.6 255 L319.0666666666667 255 L322.5333333333333 255 L326 255 L329.4666666666667 255 L332.9333333333333 255 L336.4 255 L339.8666666666667 255 L343.33333333333337 255 L346.8 255 L350.26666666666665 255 L353.73333333333335 255 L357.20000000000005 255 L360.66666666666663 255 L364.1333333333333 255 L367.6 255 L371.06666666666666 255 L374.53333333333336 255 L378 255 L381.4666666666667 255 L384.9333333333334 255 L388.4 255 L391.8666666666667 255 L395.33333333333337 255 L398.8 255 L402.26666666666665 255 L405.73333333333335 255 L409.20000000000005 255 L412.66666666666663 255 L416.1333333333334 255 L419.6 255 L423.0666666666666 255 L426.5333333333334 254.99999999999997 L430 254.99999999999986 L433.46666666666664 254.99999999999943 L436.9333333333334 254.99999999999753 L440.40000000000003 254.99999999998977 L443.8666666666666 254.9999999999592 L447.33333333333337 254.9999999998426 L450.8 254.9999999994128 L454.26666666666665 254.999999997881 L457.7333333333334 254.99999999260396 L461.2 254.9999999750316 L464.66666666666663 254.99999991847224 L468.1333333333334 254.99999974251958 L471.6 254.9999992134861 L475.0666666666666 254.9999976762356 L478.5333333333334 254.9999933594921 L482 254.99998164586077 L485.46666666666664 254.99995093291452 L488.9333333333334 254.99987312676308 L492.40000000000003 254.9996826976451 L495.8666666666666 254.99923246164394 L499.33333333333337 254.99820423130154 L502.8 254.99593627581055 L506.2666666666667 254.9911054994098 L509.73333333333335 254.9811703421028 L513.2 254.96144445837868 L516.6666666666667 254.9236419719196 L520.1333333333333 254.85373307958903 L523.6 254.72900514344323 L527.0666666666667 254.51437672230696 L530.5333333333333 254.1582919883919 L534 253.58893524863944 L537.4666666666667 252.71200040717727 L540.9333333333334 251.4117023581796 L544.4000000000001 249.55692280263526 L547.8666666666668 247.01409673451568 L551.3333333333333 243.6674638297463 L554.8 239.44558436124652 L558.2666666666667 234.3507727880752 L561.7333333333333 228.48586742492853 L565.2 222.0713018343584 L568.6666666666667 215.44556218797334 L572.1333333333333 209.0442996981211 L575.6 203.35752141449655 L579.0666666666667 198.86958089810292 L582.5333333333333 195.99171277070297 L586 195 L589.4666666666667 195.99171277070297 L592.9333333333334 198.86958089810292 L596.4000000000001 203.35752141449655 L599.8666666666668 209.0442996981211 L603.3333333333333 215.44556218797334 L606.8 222.0713018343584 L610.2666666666667 228.48586742492853 L613.7333333333333 234.3507727880752 L617.2 239.44558436124652 L620.6666666666667 243.6674638297463 L624.1333333333333 247.01409673451568 L627.6 249.55692280263526 L631.0666666666667 251.4117023581796 L634.5333333333333 252.71200040717727 L638 253.58893524863944 L641.4666666666667 254.1582919883919 L644.9333333333334 254.51437672230696 L648.4000000000001 254.72900514344323 L651.8666666666668 254.85373307958903 L655.3333333333333 254.9236419719196 L658.8 254.96144445837868 L662.2666666666667 254.9811703421028 L665.7333333333333 254.9911054994098 L669.2 254.99593627581055 L672.6666666666667 254.99820423130154 L676.1333333333333 254.99923246164394 L679.6 254.9996826976451 L683.0666666666667 254.99987312676308 L686.5333333333333 254.99995093291452 L690 254.99998164586077 L693.4666666666667 254.9999933594921 L696.9333333333333 254.9999976762356 L700.4 254.9999992134861 L703.8666666666667 254.99999974251958 L707.3333333333334 254.99999991847224 L710.8000000000001 254.9999999750316 L714.2666666666668 254.99999999260396 L717.7333333333333 254.999999997881 L721.2 254.9999999994128 L724.6666666666667 254.9999999998426 L728.1333333333333 254.9999999999592 L731.6 254.99999999998977 L735.0666666666668 254.99999999999753 L738.5333333333333 254.99999999999943 L742 254.99999999999986 L745.4666666666668 254.99999999999997 L748.9333333333333 255 L752.4 255 L755.8666666666668 255 L759.3333333333333 255 L762.8000000000001 255 L766.2666666666668 255 L769.7333333333332 255 L773.2 255 L776.6666666666667 255 L780.1333333333332 255 L783.6 255 L787.0666666666668 255 L790.5333333333333 255 L794 255 L797.4666666666668 255 L800.9333333333333 255 L804.4 255 L807.8666666666668 255 L811.3333333333333 255 L814.8000000000001 255 L818.2666666666668 255 L821.7333333333332 255 L825.2 255 L828.6666666666667 255 L832.1333333333332 255 L835.6 255 L839.0666666666666 255 L842.5333333333334 255 L846 255 L849.4666666666667 255 L852.9333333333334 255 L856.4 255 L859.8666666666667 255 L863.3333333333334 255 L866.8000000000001 255 L870.2666666666667 255 L873.7333333333335 255 L877.2 255 L880.6666666666666 255 L884.1333333333334 255 L887.6 255 L891.0666666666666 255 L894.5333333333334 255 L898 255 L901.4666666666667 255 L904.9333333333334 255 L908.4 255 L911.8666666666667 255 L915.3333333333334 255 L918.8000000000001 255 L922.2666666666667 255 L925.7333333333335 255 L929.2 255 L932.6666666666666 255 L936.1333333333334 255 L939.6 255 L943.0666666666666 255 L946.5333333333334 255 L950 255 L953.4666666666667 255 L956.9333333333334 255 L960.4 255 L963.8666666666667 255 L967.3333333333334 255 L970.8000000000001 255 L974.2666666666667 255 L977.7333333333335 255 L981.2 255 L984.6666666666666 255 L988.1333333333334 255 L991.6 255 L995.0666666666666 255 L998.5333333333334 255 L1002 255 L1002 255 Z" fill="#53649a" fill-opacity=".14" stroke="#53649a" stroke-width="2"/><line x1="586" x2="586" y1="190" y2="255" stroke="#966016" stroke-dasharray="5 4"/><text x="170" y="295" font-size="18" text-anchor="middle" fill="#475569">10</text><text x="378" y="295" font-size="18" text-anchor="middle" fill="#475569">30</text><text x="586" y="295" font-size="18" text-anchor="middle" fill="#475569">50</text><text x="794" y="295" font-size="18" text-anchor="middle" fill="#475569">70</text><text x="1002" y="295" font-size="18" text-anchor="middle" fill="#475569">90</text></svg><p class="subtle">For independent normal observations, sample means are exactly normally distributed for every positive n. Heights independently scaled.</p></div>
+~~~
+
+::: {.notes}
+Distinguish exact normality in this setting from the general asymptotic CLT. The center stays fixed and the sampling distribution narrows with n. (3 min)
+:::
+
+## Sampling from a Skewed Population {#skewed-population}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div data-skew-shapes><svg viewBox="0 0 900 300" role="img" aria-label="Shifted exponential population and exact distributions of means at n 5 and n 30"></svg></div><p class="subtle">Shifted-exponential population: mean 50, SD 10; exact sampling distributions of means. Shared horizontal axis, separately scaled heights.</p></div>
+~~~
+
+::: {.notes}
+The sample mean of independent shifted exponential observations has a shifted gamma distribution. As n grows it becomes more symmetric and concentrated. The original population remains unchanged. (3 min)
+:::
+
+## Interactive Central Limit Theorem Simulation {#clt-simulation}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div data-clt><div class="sl-inline"><label for="clt-shape">Population</label><select id="clt-shape"><option value="normal">Normal</option><option value="skewed">Right-skewed</option></select><label for="clt-n">Observations per sample (n)</label><select id="clt-n"><option value="1" >1</option><option value="2" >2</option><option value="5" selected>5</option><option value="10" >10</option><option value="30" >30</option><option value="50" >50</option><option value="100" >100</option></select></div><div class="quiz-actions"><button data-draw="1" type="button">Draw 1</button><button data-draw="100" type="button">Draw 100</button><button data-draw="1000" type="button">Draw 1,000</button><button data-reset type="button">Reset</button></div><svg viewBox="0 0 900 320" role="img" aria-label="Population, most recent sample, and accumulating sample means"></svg><div class="sl-results" data-clt-result aria-live="polite"></div><p class="subtle" data-clt-detail></p></div></div>
+~~~
+
+::: {.notes}
+Start with skewed n=2 and draw one sample; trace its mean into the bottom plot. Accumulate 100 and then 1,000 samples. Change n to 30 and repeat. Switch shape with n fixed. Plots share a score axis; population density, individual dots, and histogram counts have different vertical scales. Numerical summaries include out-of-range values. Settings changes reset the accumulated samples. (5 min)
+:::
+
+## Conditions and Limitations {#conditions}
+
+~~~{=html}
+<div class="lecture-content sllecture"><ul class="compact-list"><li>Independent, identically distributed observations with finite positive variance are the classical conditions.</li><li>Severe skew or heavy tails may require larger samples for an adequate approximation.</li><li>Dependence, unequal sampling probabilities, or large sampling fractions may require other SE formulas.</li><li>The population distribution does not change as n increases.</li></ul><p class="discussion">n = 30 is a teaching example, not a universal rule.</p></div>
+~~~
+
+::: {.notes}
+Discuss extreme heavy tails, design effects and finite-population corrections conceptually. Some extensions allow weaker conditions, but we do not assume they hold automatically. (3 min)
+:::
+
+## Calculating Probabilities Involving Sample Means {#probability-means}
+
+~~~{=html}
+<div class="lecture-content sllecture"><p>Normal population: μ = 50, σ = 10. Independent samples of n = 25.</p><div class="two-col"><div><div class="formula-panel"><p class="formula">SE = 10/√25 = 2</p><p class="formula">z = <span class="frac"><span>54 − 50</span><span>2</span></span> = 2</p></div></div><div><div class="fragment"><p>P(x̄ > 54) = 1 − Φ(2) ≈ 0.0228.</p><p>Compare: P(X > 54) ≈ 0.3446.</p></div></div></div><p class="discussion">The same cutoff has different probabilities for an individual observation and a sample mean.</p></div>
+~~~
+
+::: {.notes}
+For the individual z=.4, upper tail .34458. For xbar z=2, upper tail .02275. The normal model makes the mean calculation exact here. (3 min)
+:::
+
+## Why Surveys Produce Different Estimates {#everyday}
+
+~~~{=html}
+<div class="lecture-content sllecture"><p>Two independent, representative surveys estimate mean nightly sleep duration.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Survey</th><th scope="col">Mean</th><th scope="col">n</th></tr></thead><tbody><tr><th scope="row">A</th><td>7.1 hours</td><td>100</td></tr><tr><th scope="row">B</th><td>6.9 hours</td><td>100</td></tr></tbody></table></div><p class="discussion">Must one survey be wrong? What else would you need to assess the difference?</p></div>
+~~~
+
+::: {.notes}
+A 0.2-hour difference may reflect sampling variability, measurement, population, or time differences. Need spread, design and context before interpreting. (2 min)
+:::
+
+## Sample Size, Consistency, and Precision {#survey-precision}
+
+~~~{=html}
+<div class="lecture-content sllecture"><p>Suppose the population SD of nightly sleep is 1.5 hours.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Independent sample size</th><th scope="col">SE of the mean</th></tr></thead><tbody><tr><th scope="row">25</th><td>0.30 h</td></tr><tr><th scope="row">100</th><td>0.15 h</td></tr><tr><th scope="row">400</th><td>0.075 h</td></tr></tbody></table></div><p class="discussion">Which survey design is likely to yield a more precise estimate? Does it necessarily yield a more representative estimate?</p></div>
+~~~
+
+::: {.notes}
+Explain precision separately from accuracy. Compare equivalent independent designs; larger samples do not repair measurement or coverage bias. (3 min)
+:::
+
+## Professional Practice {#professional .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div class="divider-body"><p class="dark-copy">Estimating employee satisfaction</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to the applied context.
+:::
+
+## Estimating Organizational Characteristics {#employee-survey}
+
+~~~{=html}
+<div class="lecture-content sllecture"><p class="lead">A fictional organization wants to estimate the average employee satisfaction score.</p><ul class="compact-list"><li>Define the target workforce and measurement period.</li><li>Choose a sampling procedure that covers relevant employee groups.</li><li>Assess nonresponse and the reliability of the measure.</li></ul><p class="discussion">The sample mean is an estimate of the target mean, not the target mean itself.</p></div>
+~~~
+
+::: {.notes}
+No confidential or actual workforce data are used. Discuss when a census invitation still yields a nonrepresentative response sample. (2 min)
+:::
+
+## Survey Sample Size and Uncertainty {#employee-se}
+
+~~~{=html}
+<div class="lecture-content sllecture"><p>Suppose σ = 20 satisfaction points under an independent-sampling model.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Respondents</th><th scope="col">Theoretical SE</th></tr></thead><tbody><tr><th scope="row">25</th><td>4 points</td></tr><tr><th scope="row">100</th><td>2 points</td></tr><tr><th scope="row">400</th><td>1 point</td></tr></tbody></table></div><p class="discussion">What does quadrupling the number of independent respondents accomplish?</p></div>
+~~~
+
+::: {.notes}
+These examples assume independent sampling from a target distribution, or a negligible finite sampling fraction. In a finite workforce, sampling without replacement can require a finite-population correction. Response counts are not automatically random sample sizes. (2 min)
+:::
+
+## Precision Versus Representativeness {#employee-bias}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div class="two-col"><div><div class="formula-panel"><p>Survey A</p><p>100 respondents selected through a sound probability design.</p></div></div><div><div class="formula-panel"><p>Survey B</p><p>400 voluntary responses, predominantly from one division.</p></div></div></div><p class="discussion">Which estimate better represents the organization? Can you determine that from n alone?</p></div>
+~~~
+
+::: {.notes}
+Discuss potential coverage and nonresponse bias. Larger n does not repair systematic selection. Survey weights and design-based SEs may be appropriate, but require information and assumptions. (3 min)
+:::
+
+## Clinical Practice {#clinical .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div class="divider-body"><p class="dark-copy">Individual outcomes and average improvement</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to the applied context.
+:::
+
+## Variability of Individual Clinical Outcomes {#clinical-variation}
+
+~~~{=html}
+<div class="lecture-content sllecture"><p>Two hypothetical studies report the same mean improvement of 8 points and observed SD of 12 points.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Study</th><th scope="col">n</th><th scope="col">Mean</th><th scope="col">SD</th></tr></thead><tbody><tr><th scope="row">A</th><td>25</td><td>8</td><td>12</td></tr><tr><th scope="row">B</th><td>100</td><td>8</td><td>12</td></tr></tbody></table></div><p class="discussion">What do these summaries tell us about individual variation? What do they not tell us?</p></div>
+~~~
+
+::: {.notes}
+Observed SD describes variation among change scores. Clinical significance requires more than a score difference; examine individual outcomes and measurement. Data are fictional. (2 min)
+:::
+
+## Precision of Estimated Average Improvement {#clinical-se}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div class="two-col"><div><div class="formula-panel"><p>Study A (n = 25)</p><p class="formula">SÊ = 12/√25 = 2.4</p></div></div><div><div class="formula-panel"><p>Study B (n = 100)</p><p class="formula">SÊ = 12/√100 = 1.2</p></div></div></div><div data-clinical-bars><svg viewBox="0 0 900 160" role="img" aria-label="Two studies with same SD but different standard errors"></svg></div><p class="subtle">Estimated SEs assume independent participants. These are not confidence intervals.</p></div>
+~~~
+
+::: {.notes}
+Explain that the same observed SD in both studies implies the same reported spread of individual change scores, not necessarily identical distributions. The larger study has smaller estimated SE. (2 min)
+:::
+
+## Where Things Go Wrong: Interpreting SE {#clinical-misuse}
+
+~~~{=html}
+<div class="lecture-content sllecture"><p class="lead">A precise estimate of the mean does not imply consistent individual treatment outcomes.</p><ul class="compact-list"><li>SD describes observed differences among individuals.</li><li>SE describes estimated uncertainty in the sample mean.</li><li>Error bars require clear labels and a stated interpretation.</li></ul><p class="discussion">A report showing small SE bars cannot establish that every client improved similarly.</p></div>
+~~~
+
+::: {.notes}
+Contrast SD bars, SE bars and confidence intervals. None is automatically interchangeable. Avoid claiming the smaller SE establishes treatment effectiveness or clinical significance. (2 min)
+:::
+
+## Research Practice {#research .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div class="divider-body"><p class="dark-copy">Replication, study planning, and sampling units</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to the applied context.
+:::
+
+## Sampling Variability and Research Replication {#replication}
+
+~~~{=html}
+<div class="lecture-content sllecture"><p>Two independent studies use the same procedures and underlying population.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Study</th><th scope="col">Sample mean</th><th scope="col">n</th></tr></thead><tbody><tr><th scope="row">Original</th><td>48.5</td><td>50</td></tr><tr><th scope="row">Replication</th><td>51.2</td><td>50</td></tr></tbody></table></div><p class="discussion">Different point estimates alone do not demonstrate a failed replication.</p></div>
+~~~
+
+::: {.notes}
+Assess uncertainty, design, measures and possible population differences. Avoid treating failure to match the exact estimate as failure to replicate. (2 min)
+:::
+
+## Planning Studies With Precision in Mind {#planning}
+
+~~~{=html}
+<div class="lecture-content sllecture"><p>Assume σ ≈ 12. Desired theoretical SE: 1.5 points.</p><div class="formula-panel"><p class="formula">n ≥ (σ / SE)²</p><div class="fragment"><p class="formula">n ≥ (12 / 1.5)² = 64</p></div></div><p class="subtle">Illustrative planning calculation for independent observations; round up to an integer.</p></div>
+~~~
+
+::: {.notes}
+This targets SE rather than confidence interval width or power. A planning SD is uncertain. Nonresponse, clustering and missing observations may increase recruitment needs. (2 min)
+:::
+
+## Dependence and Effective Sample Size {#dependence}
+
+~~~{=html}
+<div class="lecture-content sllecture"><p class="lead">A study includes 100 participants, each completing 10 assessments.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Quantity</th><th scope="col">Count</th></tr></thead><tbody><tr><th scope="row">Participants</th><td>100</td></tr><tr><th scope="row">Assessments per participant</th><td>10</td></tr><tr><th scope="row">Recorded observations</th><td>1,000</td></tr></tbody></table></div><p class="discussion">Why should we not automatically substitute n = 1,000 into the independent-observations SE formula?</p></div>
+~~~
+
+::: {.notes}
+Measurements within participants can be correlated. Depending on the estimand and analysis, effective information differs from the row count. Paired, clustered, and multilevel methods account for dependence; effective sample size is not necessarily exactly 100. (2 min)
+:::
+
+## From Sampling Distributions to Inference {#inference}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Later method</th><th scope="col">Role of sampling variability</th></tr></thead><tbody><tr><th scope="row">Confidence intervals</th><td>Quantify estimation uncertainty</td></tr><tr><th scope="row">Hypothesis testing</th><td>Compare a statistic with its null sampling distribution</td></tr><tr><th scope="row">t procedures</th><td>Use estimated spread under relevant assumptions</td></tr><tr><th scope="row">Power</th><td>Depends on sample size, effect, variability, and decision rule</td></tr></tbody></table></div></div>
+~~~
+
+::: {.notes}
+Preview the next lecture. The sampling distribution is the conceptual bridge from point estimates to inference. (2 min)
+:::
+
+## Sampling Variability in Statistical Models {#modeling}
+
+~~~{=html}
+<div class="lecture-content sllecture"><p>A regression slope is a statistic. Fitting the same model to new samples generally produces different slopes.</p><ul class="compact-list"><li>Standard errors quantify sampling uncertainty in estimated coefficients.</li><li>ANOVA uses a sampling distribution of a statistic based on variation.</li><li>Bootstrap resampling can approximate sampling distributions under suitable conditions.</li></ul></div>
+~~~
+
+::: {.notes}
+Connect back to the residual-variation demonstration. Preview that model coefficient uncertainty depends on design, residual variation and predictor information. (1 min)
+:::
+
+## Check Your Understanding and Apply {#knowledge-check}
+
+~~~{=html}
+<div class="lecture-content sllecture"><div data-question-set><div class="quiz-actions" ><button type="button" data-qprev>Previous question</button><span data-qcount>1 / 5</span><button type="button" data-qnext>Next question</button></div><div data-qpage="0" ><div class="question" data-question data-answer="1" data-explanation="A sample of n observations contributes one mean."><p>What contributes one value to the sampling distribution of a mean?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="sl-check-0" value="0">Each individual observation</label><label><input type="radio" name="sl-check-0" value="1">Each repeated sample's mean</label><label><input type="radio" name="sl-check-0" value="2">Each population parameter</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="1" hidden><div class="question" data-question data-answer="2" data-explanation="12/√36 = 2 seconds; individual SD remains 12."><p>A task-completion time population has SD 12 seconds. For independent samples of n = 36, what is SE?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="sl-check-1" value="0">12 seconds</label><label><input type="radio" name="sl-check-1" value="1">0.33 seconds</label><label><input type="radio" name="sl-check-1" value="2">2 seconds</label><label><input type="radio" name="sl-check-1" value="3">6 seconds</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="2" hidden><div class="question" data-question data-answer="1" data-explanation="More repetitions reveal the distribution more reliably, but do not change its theoretical SE."><p>You draw 1,000 more simulated samples without changing n. What changes?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="sl-check-2" value="0">The theoretical SE decreases</label><label><input type="radio" name="sl-check-2" value="1">The approximation to the sampling distribution generally improves</label><label><input type="radio" name="sl-check-2" value="2">The population becomes normal</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="3" hidden><div class="question" data-question data-answer="1" data-explanation="Precision does not remove systematic coverage bias."><p>A large sample excludes all night-shift employees. Does a small SE establish representativeness?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="sl-check-3" value="0">Yes</label><label><input type="radio" name="sl-check-3" value="1">No, the sampling procedure may be biased</label><label><input type="radio" name="sl-check-3" value="2">Yes, if n exceeds 30</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="4" hidden><div class="question" data-question data-answer="1" data-explanation="The CLT concerns standardized means, not individual data or guarantees about a particular estimate."><p>What does the classical CLT describe?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="sl-check-4" value="0">A guarantee that raw data become normal</label><label><input type="radio" name="sl-check-4" value="1">The limiting distribution of standardized means under its conditions</label><label><input type="radio" name="sl-check-4" value="2">A guarantee that every larger sample is closer to μ</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div></div></div>
+~~~
+
+::: {.notes}
+Use the task-completion calculation in class and make remaining questions available for independent review. Ask students to state the relevant units and sampling assumptions. (2 min)
+:::
+
+## Key Takeaways {#takeaways}
+
+~~~{=html}
+<div class="lecture-content sllecture"><ul class="compact-list"><li>Repeated samples yield different estimates, even with sound sampling.</li><li>A sampling distribution describes the variation of a statistic.</li><li>SE of the mean is σ/√n under independent sampling; s/√n estimates it.</li><li>The CLT concerns standardized sample means, not individual data.</li><li>Increasing n can improve precision without removing systematic bias.</li></ul><p class="discussion">Next topic: Confidence Intervals and Estimation.</p></div>
+~~~
+
+::: {.notes}
+Return to the original three researchers. Different means can be expected; sampling distributions help quantify their uncertainty. (1 min)
+:::

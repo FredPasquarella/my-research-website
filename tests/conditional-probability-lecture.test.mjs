@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+import {makeTable as lessonTable,evaluate as lessonEval,isIndependent} from '../assets/interactive/conditional-probability-math.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const ctx={window:{},document:{readyState:'loading',addEventListener(){}}};vm.runInNewContext(read('assets/lectures/conditional-probability.js'),ctx);
+const {makeTable,evaluate,independent,screening,treatment}=ctx.window.ConditionalTeaching;
+const close=(a,b,tol=1e-9)=>assert.ok(Math.abs(a-b)<tol,a+' != '+b);
+test('39 slides, notes and 90 minutes',()=>{const q=read('courses/elementary-statistics/lectures/conditional-probability.qmd');assert.equal((q.match(/^## /gm)||[]).length,39);assert.equal((q.match(/^::: \{\.notes\}/gm)||[]).length,39);assert.equal([...q.matchAll(/\((\d+) min\)/g)].reduce((s,m)=>s+Number(m[1]),0),90);});
+test('all workshop settings match existing interactive lesson',()=>{for(let k=0;k<=40;k++){const c=makeTable(k);assert.deepEqual(Array.from(c),lessonTable(k));assert.equal(independent(c),isIndependent(lessonTable(k)));for(const key of ['b','both','bGivenA','aGivenB','bGivenNotA']){const v=evaluate(c,key),l=lessonEval(lessonTable(k),key);assert.equal(v.numerator,l.numerator);assert.equal(v.denominator,l.denominator);close(v.probability,l.probability);}}assert.equal(independent(makeTable(20)),true);assert.equal(independent(makeTable(0)),false);assert.throws(()=>makeTable(41));});
+test('screening counts, predictive values, edge cases',()=>{const v=screening(.05,.9,.9);close(v.tp,450);close(v.fp,950);close(v.fn,50);close(v.tn,8550);close(v.ppv,450/1400);close(v.npv,8550/8600);for(const p of [.01,.05,.2,.5])for(const s of [.5,.9,1])for(const t of [.5,.9,1]){const r=screening(p,s,t);close(r.tp+r.fn+r.fp+r.tn,10000);close(r.tp+r.fn,p*10000);assert.ok(r.ppv>=0&&r.ppv<=1);}assert.equal(screening(0,1,1).ppv,null);});
+test('Simpson reversal and equal weights',()=>{const o=treatment('overall')[0],g=treatment('strata'),w=treatment('balanced')[0];close(o.a,92/120);close(o.b,39/120);assert.ok(o.a>o.b);assert.ok(g.every(v=>v.b>v.a));close(w.a,.5);close(w.b,.575);});

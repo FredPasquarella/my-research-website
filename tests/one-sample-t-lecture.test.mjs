@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+import {oneSample,example,tP as lessonP,tDensity as lessonDensity,tCritical as lessonCritical} from '../assets/interactive/t-tests-math.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const ctx={window:{},document:{readyState:'loading',addEventListener(){}}};vm.runInNewContext(read('assets/lectures/one-sample-t.js'),ctx);
+const {fromSummary,fromData,tDensity,tP,tCritical,SCORES}=ctx.window.OneSampleTeaching;
+const close=(a,b,tol=1e-9)=>assert.ok(Math.abs(a-b)<tol,a+' != '+b);
+test('41 slides and notes, 90 minutes',()=>{const q=read('courses/elementary-statistics/lectures/one-sample-t.qmd');assert.equal((q.match(/^## /gm)||[]).length,41);assert.equal((q.match(/^::: \{\.notes\}/gm)||[]).length,41);assert.equal([...q.matchAll(/\((\d+) min\)/g)].reduce((s,m)=>s+Number(m[1]),0),90);});
+test('reference example agrees with independently calculated results',()=>{assert.deepEqual(Array.from(SCORES),example(3).b);const r=fromData(SCORES);close(r.mean,53);close(r.sd,5.312459150169742);close(r.se,1.6799470891138868);close(r.t,1.7857705277982265);close(r.p,.1077891799388513);close(r.meanLower,49.19969566,1e-7);close(r.meanUpper,56.80030434,1e-7);assert.equal(r.df,9);assert.equal(r.reject,false);});
+test('consistent with existing interactive t-tests math',()=>{for(const d of [-6,0,3,8])for(const a of [.01,.05,.1])for(const ref of [45,50,55]){const data=example(d).b,l=oneSample(data,ref,a),r=fromData(data,ref,a);for(const k of ['t','df','p','se','estimate','lower','upper','critical'])close(r[k],l[k]);assert.equal(r.reject,l.reject);}for(const df of [1,3,5,9,24,99])for(const a of [.01,.05,.1]){close(tCritical(df,a),lessonCritical(df,a));for(const v of [-3,0,2,7]){close(tDensity(v,df),lessonDensity(v,df));close(tP(v,df),lessonP(v,df));}}});
+test('summary cases, outliers, and inference',()=>{const r=fromSummary(54,10,25);close(r.p,.05693984993659173);const b=fromSummary(12,Math.sqrt(20),20,10);close(b.p,.06000203638609834);const x=fromSummary(6,10,100,5);close(x.t,1);assert.equal(x.reject,false);const o=fromData([...SCORES.slice(0,-1),90]);close(o.mean,56);close(o.t,1.4775954824320168);assert.ok(o.sd>fromData(SCORES).sd);assert.ok(o.t<fromData(SCORES).t);assert.throws(()=>fromSummary(1,0,10));assert.throws(()=>fromData([1,1,1]));});
+test('alpha affects interval and decision but not p; CI matches test away from boundary',()=>{for(const m of [45,50,54,60])for(const a of [.01,.05,.1]){const r=fromSummary(m,10,25,50,a);close(r.p,fromSummary(m,10,25,50,.05).p);assert.equal(r.reject,r.lower>0||r.upper<0);}assert.ok(tCritical(5,.05)>tCritical(99,.05));close(tCritical(9,.05),2.2621571628540993,1e-8);});

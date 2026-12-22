@@ -183,6 +183,7 @@ try{
  await goLecture('knowledge-check');const hq=page.locator('#knowledge-check [data-question]').first();await hq.locator('input[value="0"]').check();await hq.locator('[data-submit]').click();assert.match(await hq.locator('.feedback').innerText(),/^Not quite/);await hq.locator('input[value="1"]').check();await hq.locator('[data-submit]').click();assert.match(await hq.locator('.feedback').innerText(),/^Correct/);await page.locator('#knowledge-check [data-qnext]').click();const hq2=page.locator('#knowledge-check [data-question]').nth(1);await hq2.locator('input[value="2"]').check();await hq2.locator('[data-submit]').click();assert.match(await hq2.locator('.feedback').innerText(),/^Correct/);
  assert.deepEqual(errors,[]);
  console.log('Hypothesis testing browser checks passed.');
+ {
  errors=[];
  const pwResponse=await page.goto(base.replace('/lessons/','/lectures/')+'statistical-power.html');assert.ok(pwResponse.ok(),'power lecture loads');
  await page.waitForFunction(()=>window.Reveal?.isReady()&&window.PowerTeaching);
@@ -194,5 +195,6 @@ try{
  await goLecture('planner');const pp=page.locator('[data-pwl-planner]');assert.match(await pp.locator('[data-plan-result]').innerText(),/Minimum n \(model\)\s*50/);await pwSet('plan-d',.2);assert.match(await pp.locator('[data-plan-result]').innerText(),/Minimum n \(model\)\s*197/);await pwSet('plan-d',.5);assert.match(await pp.locator('[data-plan-result]').innerText(),/Minimum n \(model\)\s*32/);await pp.locator('#plan-target').selectOption('0.9');assert.match(await pp.locator('[data-plan-result]').innerText(),/Target\s*90\.00%/);
  await goLecture('knowledge-check');const pq=page.locator('#knowledge-check [data-question]').first();await pq.locator('input[value="0"]').check();await pq.locator('[data-submit]').click();assert.match(await pq.locator('.feedback').innerText(),/^Not quite/);await pq.locator('input[value="1"]').check();await pq.locator('[data-submit]').click();assert.match(await pq.locator('.feedback').innerText(),/^Correct/);await page.locator('#knowledge-check [data-qnext]').click();const pq2=page.locator('#knowledge-check [data-question]').nth(1);await pq2.locator('input[value="2"]').check();await pq2.locator('[data-submit]').click();assert.match(await pq2.locator('.feedback').innerText(),/^Correct/);
  assert.deepEqual(errors,[]);
+ }
  console.log('All instructional browser checks passed, including all nine native lectures.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}

@@ -196,5 +196,17 @@ try{
  await goLecture('knowledge-check');const pq=page.locator('#knowledge-check [data-question]').first();await pq.locator('input[value="0"]').check();await pq.locator('[data-submit]').click();assert.match(await pq.locator('.feedback').innerText(),/^Not quite/);await pq.locator('input[value="1"]').check();await pq.locator('[data-submit]').click();assert.match(await pq.locator('.feedback').innerText(),/^Correct/);await page.locator('#knowledge-check [data-qnext]').click();const pq2=page.locator('#knowledge-check [data-question]').nth(1);await pq2.locator('input[value="2"]').check();await pq2.locator('[data-submit]').click();assert.match(await pq2.locator('.feedback').innerText(),/^Correct/);
  assert.deepEqual(errors,[]);
  }
- console.log('All instructional browser checks passed, including all nine native lectures.');
+ {
+ errors=[];
+ const osResponse=await page.goto(base.replace('/lessons/','/lectures/')+'one-sample-t.html');assert.ok(osResponse.ok(),'one sample t lecture loads');
+ await page.waitForFunction(()=>window.Reveal?.isReady()&&window.OneSampleTeaching);
+ assert.equal(await page.evaluate(()=>Reveal.getTotalSlides()),41);
+ const osSet=async(id,v)=>page.locator('#'+id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},v);
+ await goLecture('distribution-explorer');const d=page.locator('[data-ost-dist]');assert.match(await d.locator('[data-dist-result]').innerText(),/t critical\s*2\.571/);await d.locator('#ost-df').selectOption('99');assert.match(await d.locator('[data-dist-result]').innerText(),/t critical\s*1\.984/);await d.locator('#ost-dist-alpha').selectOption('0.01');assert.match(await d.locator('[data-dist-result]').innerText(),/Combined t tails\s*1%/);await d.locator('[data-reset]').click();
+ await goLecture('test-explorer');const x=page.locator('[data-ost-test]');await osSet('ost-mean',54);await osSet('ost-sd',10);await x.locator('#ost-n').selectOption('25');assert.match(await x.locator('[data-test-result]').innerText(),/Two-sided p\s*0\.0569/);await x.locator('#ost-test-alpha').selectOption('0.1');assert.match(await x.locator('[data-test-detail]').innerText(),/^Reject H₀/);assert.match(await x.locator('[data-test-result]').innerText(),/Two-sided p\s*0\.0569/);await x.locator('[data-reset]').click();
+ await goLecture('outlier');const o=page.locator('[data-ost-outlier]');assert.match(await o.locator('[data-outlier-result]').innerText(),/1\.786/);await osSet('ost-last',90);assert.match(await o.locator('[data-outlier-result]').innerText(),/Mean\s*56\.00/);assert.match(await o.locator('[data-outlier-result]').innerText(),/1\.478/);await o.locator('[data-reset]').click();assert.match(await o.locator('[data-outlier-result]').innerText(),/Mean\s*53\.00/);
+ await goLecture('knowledge-check');const q=page.locator('#knowledge-check [data-question]').first();await q.locator('input[value="1"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Not quite/);await q.locator('input[value="0"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Correct/);
+ assert.deepEqual(errors,[]);
+ }
+ console.log('All instructional browser checks passed, including all ten native lectures.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}

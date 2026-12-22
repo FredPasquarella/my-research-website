@@ -2,6 +2,7 @@ project:
   type: website
   output-dir: docs
   resources:
+    - assets/lectures/independent-t.js
     - assets/lectures/one-sample-t.js
     - assets/lectures/statistical-power.js
     - assets/lectures/hypothesis-testing.js

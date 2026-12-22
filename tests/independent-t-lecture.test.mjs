@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+import {welch,example} from '../assets/interactive/t-tests-math.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const ctx={window:{},document:{readyState:'loading',addEventListener(){}}};vm.runInNewContext(read('assets/lectures/independent-t.js'),ctx);
+const {compare,compareData,partition,EX}=ctx.window.IndependentTeaching;
+const close=(a,b,tol=1e-9)=>assert.ok(Math.abs(a-b)<tol,a+' != '+b);
+test('43 slides and notes, 90 minutes',()=>{const q=read('courses/elementary-statistics/lectures/independent-t.qmd');assert.equal((q.match(/^## /gm)||[]).length,43);assert.equal((q.match(/^::: \{\.notes\}/gm)||[]).length,43);assert.equal([...q.matchAll(/\((\d+) min\)/g)].reduce((s,m)=>s+Number(m[1]),0),90);});
+test('worked example against independent reference',()=>{const r=compareData(EX.a,EX.b);close(r.w.se,2.2949219304078006);close(r.w.df,17.907860710616742);close(r.w.t,1.3072340109917853);close(r.w.p,.20766993012307372);close(r.w.lower,-1.82323085,1e-7);close(r.w.upper,7.82323085,1e-7);close(r.d,.5846128222154678);assert.ok(r.g<r.d);});
+test('Welch agrees with lesson across examples',()=>{for(const d of [-6,0,3,8])for(const a of [.01,.05,.1]){const x=example(d),r=compareData(x.a,x.b,a).w,l=welch(x.a,x.b,a);for(const k of ['estimate','se','df','t','p','lower','upper','critical'])close(r[k],l[k]);assert.equal(r.reject,l.reject);}});
+test('unequal variances and sample sizes, equal-variance special case, reverse contrast',()=>{const r=compare(50,55,4,12,60,15);close(r.w.p,.13258149865194555);close(r.pool.p,.00815300100191275);close(r.w.se,3.141125063837266);close(r.pool.se,1.838204404790162);assert.ok(!r.w.reject&&r.pool.reject);const z=compare(55,50,12,4,15,60);close(z.w.t,-r.w.t);close(z.w.p,r.w.p);close(z.w.lower,-r.w.upper);const eq=compare(70,74,10,10,25,25);close(eq.w.p,eq.pool.p);close(eq.w.p,.16375308124541757);const cl=compare(3,6,10,10,100,100);close(cl.w.p,.035138664204966495);close(cl.w.lower,.21114614,1e-7);assert.ok(cl.w.lower>0&&cl.w.upper>5);});
+test('alpha affects interval and decision not p; variance partition',()=>{const r=compare(50,55,4,12,60,15),a=compare(50,55,4,12,60,15,.01);close(a.w.p,r.w.p);assert.ok(a.w.upper>r.w.upper);const p=partition(EX.a,EX.b);close(p.grand,51.5);close(p.within,474);close(p.between,45);close(p.total,519);close(p.r2,45/519);assert.throws(()=>compare(50,55,0,0,10,10));});

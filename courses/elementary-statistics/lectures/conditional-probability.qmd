@@ -1,0 +1,398 @@
+---
+pagetitle: "Conditional Probability and Independence"
+format:
+  revealjs:
+    include-after-body:
+      - include-components.html
+      - include-conditional-probability.html
+---
+
+## Conditional Probability and Independence {#title .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="title-body"><p class="dark-copy course-title">Elementary Statistics for Psychology</p><h1>Conditional Probability<br>and Independence</h1><div class="dark-rule"></div><p class="dark-copy">Fred J. Pasquarella, M.A.</p><p class="dark-copy title-topic">Probability and Statistical Models</p></div></div>
+~~~
+
+::: {.notes}
+Connect probability to the interpretation of new information and evidence. (1 min)
+:::
+
+## Learning Goals {#learning-goals}
+
+~~~{=html}
+<div class="lecture-content cplecture"><p class="lead">By the end of this lecture, you should be able to:</p><ul class="compact-list"><li>Distinguish marginal, joint, and conditional probabilities.</li><li>Identify the correct denominator and calculate conditional probabilities.</li><li>Determine whether events are independent in a specified model.</li><li>Distinguish independence from mutual exclusivity and independent observations.</li><li>Interpret screening results in light of base rates.</li><li>Evaluate aggregate and subgroup comparisons responsibly.</li></ul></div>
+~~~
+
+::: {.notes}
+Emphasize selecting the relevant population before calculating. (1 min)
+:::
+
+## How Does Information Change Probability? {#problem}
+
+~~~{=html}
+<div class="lecture-content cplecture"><p class="lead">A hypothetical screening instrument identifies 90% of people who have a particular condition.</p><p>A person receives a positive screening result.</p><p class="discussion">What is the probability that the person actually has the condition?</p><div class="fragment"><div class="formula-panel"><p>We cannot determine this from sensitivity alone. We need additional information.</p></div></div></div>
+~~~
+
+::: {.notes}
+Invite predictions and record reasoning without judgment. The given number is P(positive | condition), not P(condition | positive). Return to this question in the clinical section. (3 min)
+:::
+
+## Reviewing Probability {#review}
+
+~~~{=html}
+<div class="lecture-content cplecture"><p>Consider one randomly selected student from a fictional population of 100.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Workshop</th><th scope="col">Passed</th><th scope="col">Did not pass</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Attended</th><td>30</td><td>10</td><td>40</td></tr><tr><th scope="row">Did not attend</th><td>20</td><td>40</td><td>60</td></tr><tr><th scope="row">Total</th><td>50</td><td>50</td><td>100</td></tr></tbody></table></div><p class="discussion">What is the probability that the selected student attended the workshop? Passed the assessment? Both?</p></div>
+~~~
+
+::: {.notes}
+This matches the existing interactive lesson. The finite population is constructed and each student is equally likely to be selected. Distinguish the population from an observed sample. (2 min)
+:::
+
+## Marginal and Joint Probabilities {#marginal-joint}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Workshop</th><th scope="col">Passed</th><th scope="col">Did not pass</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Attended</th><td>30</td><td>10</td><td>40</td></tr><tr><th scope="row">Did not attend</th><td>20</td><td>40</td><td>60</td></tr><tr><th scope="row">Total</th><td>50</td><td>50</td><td>100</td></tr></tbody></table></div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Probability</th><th scope="col">Calculation</th></tr></thead><tbody><tr><th scope="row">P(attended)</th><td>40/100 = 0.40</td></tr><tr><th scope="row">P(passed)</th><td>50/100 = 0.50</td></tr><tr><th scope="row">P(attended and passed)</th><td>30/100 = 0.30</td></tr></tbody></table></div></div>
+~~~
+
+::: {.notes}
+Marginal probabilities use the full population and marginal totals. Joint probability counts the intersection, still over the full population. (2 min)
+:::
+
+## What Is Conditional Probability? {#definition}
+
+~~~{=html}
+<div class="lecture-content cplecture"><p class="lead">Conditional probability describes the likelihood of one event given that another event has occurred.</p><div class="formula-panel"><p class="formula">P(B | A)</p><p>Read: the probability of B given A.</p></div><p class="discussion">The event after the vertical bar defines the reference population.</p></div>
+~~~
+
+::: {.notes}
+A condition restricts the set of eligible outcomes; it is not necessarily a causal influence or a time sequence. (2 min)
+:::
+
+## Changing the Reference Population {#denominator}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="two-col"><div><div class="formula-panel"><p>All students</p><p class="formula">50 / 100 = 50%</p><p>P(passed)</p></div></div><div><div class="formula-panel"><p>Workshop attendees only</p><p class="formula">30 / 40 = 75%</p><p>P(passed | attended)</p></div></div></div><p class="discussion">Which students count toward the denominator? Which count toward the numerator?</p></div>
+~~~
+
+::: {.notes}
+Ask students to explain the inclusion criteria in words. The numerator is a subset of the denominator. (3 min)
+:::
+
+## The Conditional Probability Formula {#formula}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="formula-panel"><p class="formula">P(B | A) = <span class="frac"><span>P(A ∩ B)</span><span>P(A)</span></span></p><p>Defined when P(A) > 0.</p></div><p>In an equally likely finite population, divide the number in both events by the number in the conditioning event.</p><p class="discussion">The denominator is not necessarily the full population.</p></div>
+~~~
+
+::: {.notes}
+Derive from the ratio of joint to marginal probabilities. If the conditioning event has zero probability, this elementary formula is undefined. (3 min)
+:::
+
+## Calculating Conditional Probabilities {#calculate}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Workshop</th><th scope="col">Passed</th><th scope="col">Did not pass</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Attended</th><td>30</td><td>10</td><td>40</td></tr><tr><th scope="row">Did not attend</th><td>20</td><td>40</td><td>60</td></tr><tr><th scope="row">Total</th><td>50</td><td>50</td><td>100</td></tr></tbody></table></div><div class="two-col"><div><p>Among attendees:</p><div class="fragment"><p class="formula">P(B | A) = 30/40 = 0.75</p></div></div><div><p>Among nonattendees:</p><div class="fragment"><p class="formula">P(B | Aᶜ) = 20/60 ≈ 0.333</p></div></div></div></div>
+~~~
+
+::: {.notes}
+Have students calculate both. The probabilities differ in this model; workshop attendance and passing are associated. This does not establish causation. (3 min)
+:::
+
+## Reading a Contingency Table {#table}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Workshop</th><th scope="col">Passed</th><th scope="col">Did not pass</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Attended</th><td>30</td><td>10</td><td>40</td></tr><tr><th scope="row">Did not attend</th><td>20</td><td>40</td><td>60</td></tr><tr><th scope="row">Total</th><td>50</td><td>50</td><td>100</td></tr></tbody></table></div><ul class="compact-list"><li>Marginal totals describe the overall distribution of each variable.</li><li>A cell contains a joint count.</li><li>Row percentages condition on workshop attendance; column percentages condition on assessment outcome.</li></ul></div>
+~~~
+
+::: {.notes}
+Ask for the numerator and denominator before each calculation. Row percentages sum to 100% within rows; column percentages sum to 100% within columns. (2 min)
+:::
+
+## Conditional Probability and Its Reverse {#reverse}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="two-col"><div><div class="formula-panel"><p class="formula">P(passed | attended)</p><p class="formula">30 / 40 = 75%</p></div></div><div><div class="formula-panel"><p class="formula">P(attended | passed)</p><p class="formula">30 / 50 = 60%</p></div></div></div><p class="discussion">The numerator is the same. Why do the answers differ?</p></div>
+~~~
+
+::: {.notes}
+Use natural language: among attendees, versus among passing students. The two conditional probabilities can coincide in some cases but are not generally equal. (2 min)
+:::
+
+## Interactive Conditional Probability Explorer {#conditional-explorer}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div data-conditional class="cp-sim"><div class="cp-controls"><label for="cp-overlap">Attended and passed: <output data-output="cp-overlap">30</output></label><input id="cp-overlap" type="range" min="0" max="40" step="1" value="30"><label for="cp-query">Probability</label><select id="cp-query"><option value="bGivenA">Passed | attended</option><option value="aGivenB">Attended | passed</option><option value="both">Attended and passed</option><option value="b">Passed</option><option value="bGivenNotA">Passed | did not attend</option></select><button type="button" data-reset>Reset</button><div data-cp-result class="cp-results" aria-live="polite"></div></div><div><div data-cp-table></div><svg viewBox="0 0 620 230" role="img" aria-label="Population grid with selected numerator and denominator"></svg><p class="subtle">Teal: numerator · blue-gray: other eligible students · pale gray: outside denominator</p></div></div></div>
+~~~
+
+::: {.notes}
+Switch the question without moving the overlap. Compare denominators, then change overlap. The margins stay fixed at 40 attended and 50 passed. (4 min)
+:::
+
+## The Multiplication Rule {#multiplication}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="formula-panel"><p class="formula">P(A ∩ B) = P(A) × P(B | A)</p></div><p>For the workshop example:</p><div class="fragment"><p class="formula">0.40 × 0.75 = 0.30</p></div><p class="discussion">When can we replace P(B | A) with P(B)?</p></div>
+~~~
+
+::: {.notes}
+The multiplication rule follows from rearranging conditional probability. The simple product of marginal probabilities requires independence. (2 min)
+:::
+
+## What Does Independence Mean? {#independence}
+
+~~~{=html}
+<div class="lecture-content cplecture"><p class="lead">Events A and B are independent when knowing that one occurred does not change the probability of the other.</p><div class="formula-panel"><p class="formula">P(B | A) = P(B)</p></div><p class="subtle">For this conditional expression, P(A) must be positive.</p><p>Example: the second flip of a fair coin is independent of the first under the independent-flips model.</p></div>
+~~~
+
+::: {.notes}
+Introduce independence as a property of a probability model, not merely different outcomes or events occurring at different times. (2 min)
+:::
+
+## Determining Whether Events Are Independent {#test-independent}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="formula-panel"><p class="formula">P(A ∩ B) = P(A) × P(B)</p></div><p>Workshop population: P(A) = 0.40; P(B) = 0.50.</p><div class="fragment"><p class="formula">Expected joint probability under independence = 0.20</p></div><p class="discussion">The actual joint probability is 0.30. Are A and B independent in this model?</p></div>
+~~~
+
+::: {.notes}
+No. In a known finite model, equality can be checked exactly. In real sample data, discrepancies can reflect sampling variation; statistical inference comes later. (3 min)
+:::
+
+## Statistically Dependent Events {#dependence}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Group</th><th scope="col">Probability of passing</th></tr></thead><tbody><tr><th scope="row">All students</th><td>50%</td></tr><tr><th scope="row">Attended</th><td>75%</td></tr><tr><th scope="row">Did not attend</th><td>33.3%</td></tr></tbody></table></div><p class="discussion">Knowing attendance changes the probability of passing in this constructed population.</p></div>
+~~~
+
+::: {.notes}
+Dependence means lack of independence, not necessarily causal dependence. Direction of conditioning changes interpretation. (2 min)
+:::
+
+## Independence and Mutual Exclusivity {#exclusive}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="two-col"><div><div class="formula-panel"><p>Mutually exclusive</p><p class="formula">P(A ∩ B) = 0</p><p>Passing and failing the same binary assessment.</p></div></div><div><div class="formula-panel"><p>Independent</p><p class="formula">P(A ∩ B) = P(A)P(B)</p><p>Heads on two independent coin flips.</p></div></div></div><p class="discussion">Mutually exclusive events with positive probabilities cannot be independent.</p></div>
+~~~
+
+::: {.notes}
+If A occurs, a mutually exclusive B cannot occur. With both marginal probabilities positive, their product is positive, so independence fails. Zero-probability exceptions exist. (2 min)
+:::
+
+## Independent Events and Independent Observations {#observations}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Concept</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">Independent events</th><td>Heads on separate independent coin flips</td></tr><tr><th scope="row">Dependent events</th><td>Passing and attending in the fictional workshop model</td></tr><tr><th scope="row">Independent observations</th><td>Independent sampling units under the study design</td></tr><tr><th scope="row">Potentially dependent observations</th><td>Repeated assessments of one participant; students within a classroom</td></tr></tbody></table></div><p class="discussion">Dependence among observations affects how uncertainty should be estimated.</p></div>
+~~~
+
+::: {.notes}
+Different people are not automatically independent; clustering, shared settings and sampling without replacement may induce dependence. Preview paired tests and clustered models. (3 min)
+:::
+
+## Interactive Investigation of Independence {#independence-explorer}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div data-independence><div class="cp-inline"><label for="ind-overlap">Attended and passed: <output data-output="ind-overlap">30</output></label><input id="ind-overlap" type="range" min="0" max="40" step="1" value="30"><button type="button" data-preset="20">Independent model</button><button type="button" data-preset="0">Mutually exclusive</button><button type="button" data-reset>Reset</button></div><svg viewBox="0 0 900 210" role="img" aria-label="Conditional and marginal passing probabilities"></svg><div data-ind-result class="cp-results" aria-live="polite"></div></div><p class="subtle">The marginal probabilities stay fixed: 40% attended and 50% passed.</p></div>
+~~~
+
+::: {.notes}
+At overlap 20, P(B|A)=P(B|not A)=P(B)=.5. At overlap zero, A and B are mutually exclusive and dependent. Explore both positive and negative associations. (3 min)
+:::
+
+## How Additional Information Changes Probability {#everyday}
+
+~~~{=html}
+<div class="lecture-content cplecture"><p>Suppose an email filter flags messages containing a particular phrase.</p><ul class="compact-list"><li>Before seeing the phrase, consider the overall probability of spam.</li><li>After seeing the phrase, consider spam among messages containing it.</li><li>A useful feature changes the conditional probability; it need not perfectly identify spam.</li></ul><p class="discussion">What information would you need to evaluate the filter?</p></div>
+~~~
+
+::: {.notes}
+Use a new nonclinical context. Discuss false positives, false negatives, and base rates informally. (2 min)
+:::
+
+## Interpreting Conditional Information {#evidence}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="two-col"><div><div class="formula-panel"><p>A common claim:</p><p>Most defective products trigger a warning.</p></div></div><div><div class="formula-panel"><p>A different question:</p><p>Among products triggering a warning, how many are defective?</p></div></div></div><p class="discussion">Why is the first statement insufficient to answer the second?</p></div>
+~~~
+
+::: {.notes}
+Ask students to identify the direction of each conditional probability. Need prevalence of defects and warning rate among nondefective items. (3 min)
+:::
+
+## Professional Practice {#professional .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="divider-body"><p class="dark-copy">Employee retention and organizational evaluation</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to the applied context.
+:::
+
+## Evaluating Employee Turnover {#turnover}
+
+~~~{=html}
+<div class="lecture-content cplecture"><p>Fictional annual data for 500 employees in a defined starting cohort.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Employee group</th><th scope="col">Left</th><th scope="col">Remained</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Clinical</th><td>90</td><td>210</td><td>300</td></tr><tr><th scope="row">Nonclinical</th><td>20</td><td>180</td><td>200</td></tr><tr><th scope="row">Total</th><td>110</td><td>390</td><td>500</td></tr></tbody></table></div><p class="discussion">Does the overall departure proportion describe both groups equally well?</p></div>
+~~~
+
+::: {.notes}
+Define the denominator as employees in the starting cohort, followed over one year. Do not equate this simple cohort departure risk to every operational turnover-rate definition. Data are entirely fictional. (2 min)
+:::
+
+## Comparing Conditional Turnover Probabilities {#turnover-conditional}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="cp-static-bars"><div><span>Overall</span><div class="cp-track"><span style="width:22%"></span></div><strong>22%</strong></div><div><span>Clinical staff</span><div class="cp-track"><span style="width:30%"></span></div><strong>30%</strong></div><div><span>Nonclinical staff</span><div class="cp-track"><span style="width:10%"></span></div><strong>10%</strong></div></div><div class="two-col"><div><p>P(left | clinical) = 90/300 = 30%</p></div><div><p>P(clinical | left) = 90/110 ≈ 81.8%</p></div></div><p class="discussion">What is the relevant denominator for a retention intervention?</p></div>
+~~~
+
+::: {.notes}
+Explain that the first probability identifies risk within clinical staff, the second describes the composition of departures. Both may matter for different decisions. (3 min)
+:::
+
+## Association Is Not Causation {#turnover-misuse}
+
+~~~{=html}
+<div class="lecture-content cplecture"><p class="lead">Clinical employees have a higher departure proportion in this fictional cohort.</p><ul class="compact-list"><li>Role may be associated with tenure, workload, location, or scheduling.</li><li>Differences may reflect workforce composition rather than a causal effect of role.</li><li>Additional data and appropriate research design are needed to explain why employees leave.</li></ul><p class="discussion">What would you investigate before recommending an intervention?</p></div>
+~~~
+
+::: {.notes}
+Distinguish descriptive disparity from causal explanation. Consider cohort definitions and missing data, and avoid treating these fictional figures as general industry benchmarks. (3 min)
+:::
+
+## Clinical Practice {#clinical .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="divider-body"><p class="dark-copy">Screening, base rates, and interpretation of evidence</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to the applied context.
+:::
+
+## Sensitivity and Specificity {#screening}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Measure</th><th scope="col">Conditional probability</th></tr></thead><tbody><tr><th scope="row">Sensitivity</th><td>P(positive | condition present)</td></tr><tr><th scope="row">Specificity</th><td>P(negative | condition absent)</td></tr><tr><th scope="row">False positive rate</th><td>1 − specificity</td></tr><tr><th scope="row">False negative rate</th><td>1 − sensitivity</td></tr></tbody></table></div><p class="discussion">Neither sensitivity nor specificity directly answers P(condition present | positive).</p></div>
+~~~
+
+::: {.notes}
+Use a hypothetical screening instrument, not a real diagnostic tool. These properties are specified for a reference population and threshold and may vary across settings. (3 min)
+:::
+
+## Base Rates and Predictive Values {#base-rates}
+
+~~~{=html}
+<div class="lecture-content cplecture"><p>Assume 10,000 people, 5% prevalence, 90% sensitivity, and 90% specificity.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Screening</th><th scope="col">Condition present</th><th scope="col">Condition absent</th></tr></thead><tbody><tr><th scope="row">Positive</th><td>450</td><td>950</td></tr><tr><th scope="row">Negative</th><td>50</td><td>8,550</td></tr><tr><th scope="row">Total</th><td>500</td><td>9,500</td></tr></tbody></table></div><div class="two-col"><div><div class="fragment"><p class="formula">PPV = 450/1,400 ≈ 32.1%</p></div></div><div><div class="fragment"><p class="formula">NPV = 8,550/8,600 ≈ 99.4%</p></div></div></div></div>
+~~~
+
+::: {.notes}
+Build the natural frequencies step by step. PPV is P(condition | positive); NPV is P(no condition | negative). Expected counts, not actual observed patients. (3 min)
+:::
+
+## Interactive Screening Probability Explorer {#screening-explorer}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div data-screen class="cp-sim"><div class="cp-controls"><label for="screen-prev">Prevalence (%): <output data-output="screen-prev">5</output></label><input id="screen-prev" type="range" min="1" max="50" step="1" value="5"><label for="screen-sens">Sensitivity (%): <output data-output="screen-sens">90</output></label><input id="screen-sens" type="range" min="50" max="100" step="1" value="90"><label for="screen-spec">Specificity (%): <output data-output="screen-spec">90</output></label><input id="screen-spec" type="range" min="50" max="100" step="1" value="90"><button type="button" data-reset>Reset</button></div><div><div data-screen-table></div><svg viewBox="0 0 620 85" role="img" aria-label="Composition of positive screening results"></svg><div class="cp-results" data-screen-result aria-live="polite"></div></div></div><p class="subtle">Expected frequencies in a hypothetical population of 10,000. No clinical recommendation is implied.</p></div>
+~~~
+
+::: {.notes}
+Vary prevalence while holding accuracy fixed, then specificity. At the default, PPV is 32.1%. Increasing prevalence to 20% gives PPV 69.2%. Explain why false positives can outnumber true positives when the condition is uncommon. (4 min)
+:::
+
+## Interpreting Screening Results Responsibly {#screening-misuse}
+
+~~~{=html}
+<div class="lecture-content cplecture"><p>Return to the opening question: sensitivity is 90%. What does a positive result tell us?</p><div class="formula-panel"><p>Under the illustrative 5% prevalence and 90% specificity assumptions, the positive predictive value is about 32.1%, not 90%.</p></div><ul class="compact-list"><li>A screening result is not a diagnosis.</li><li>Predictive values depend on the population and test properties.</li><li>Clinical interpretation requires additional assessment and context.</li></ul></div>
+~~~
+
+::: {.notes}
+Emphasize that the example is not individualized medical guidance. Changing prevalence or test performance changes the answer; sensitivity alone is insufficient. (2 min)
+:::
+
+## Research Practice {#research .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="divider-body"><p class="dark-copy">Conditional relationships and group composition</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to the applied context.
+:::
+
+## Examining Relationships Within Subgroups {#subgroups}
+
+~~~{=html}
+<div class="lecture-content cplecture"><p>Fictional observational comparison of treatment improvement by baseline severity.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Severity</th><th scope="col">Treatment A</th><th scope="col">Treatment B</th></tr></thead><tbody><tr><th scope="row">Lower</th><td>90/100 (90%)</td><td>19/20 (95%)</td></tr><tr><th scope="row">Higher</th><td>2/20 (10%)</td><td>20/100 (20%)</td></tr></tbody></table></div><p class="discussion">Which treatment has the higher improvement proportion within each severity group?</p></div>
+~~~
+
+::: {.notes}
+B has a higher improvement proportion in both strata. Group sizes are intentionally unequal; the example is constructed, not evidence about actual therapies. (2 min)
+:::
+
+## Aggregate Versus Conditional Comparisons {#aggregate}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div data-simpson><div class="quiz-actions"><button type="button" data-view="overall" aria-pressed="true">Overall</button><button type="button" data-view="strata" aria-pressed="false">Within severity groups</button><button type="button" data-view="balanced" aria-pressed="false">Equal severity mix</button></div><svg viewBox="0 0 900 220" role="img" aria-label="Treatment improvement proportions"></svg><div data-simpson-result class="cp-results" aria-live="polite"></div></div><p class="subtle">Equal-mix view averages each treatment's two stratum rates with 50% weights. It is a descriptive standardized comparison, not a causal estimate.</p></div>
+~~~
+
+::: {.notes}
+Compare overall A=76.7%, B=32.5%; within both strata B is higher. With an equal severity mix A=50%, B=57.5%. Explain how weighting changes an aggregate rate. (4 min)
+:::
+
+## Where Things Go Wrong: Simpson’s Paradox {#simpson}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Comparison</th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody><tr><th scope="row">Lower severity</th><td>90%</td><td>95%</td></tr><tr><th scope="row">Higher severity</th><td>10%</td><td>20%</td></tr><tr><th scope="row">Overall</th><td>76.7%</td><td>32.5%</td></tr></tbody></table></div><p class="discussion">The overall association reverses the direction of the associations within severity groups.</p><p class="subtle">Conditioning is not automatically appropriate: the research question and causal structure matter.</p></div>
+~~~
+
+::: {.notes}
+Discuss group composition. A contains mostly lower-severity participants, B mostly higher-severity participants. Baseline severity is a candidate confounder, but subgroup adjustment alone cannot establish causality. (2 min)
+:::
+
+## Conditional Probability and Statistical Inference {#inference}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Later topic</th><th scope="col">Connection</th></tr></thead><tbody><tr><th scope="row">Chi-square tests</th><td>Evaluate association between categorical variables</td></tr><tr><th scope="row">Paired observations</th><td>Account for dependence within sampling units</td></tr><tr><th scope="row">Hypothesis testing</th><td>Evaluate evidence under a specified null model</td></tr><tr><th scope="row">Bayesian inference</th><td>Update probabilities using evidence and prior information</td></tr></tbody></table></div><p class="discussion">The probability of evidence under a model is not generally the probability of the model given evidence.</p></div>
+~~~
+
+::: {.notes}
+Preview the distinction between a p-value and posterior probability. Do not imply the p-value is simply the probability of observed data; it includes outcomes at least as extreme under a null model. (2 min)
+:::
+
+## Conditional Relationships in Statistical Models {#models}
+
+~~~{=html}
+<div class="lecture-content cplecture"><ul class="compact-list"><li>Regression estimates relationships conditional on predictor values.</li><li>Multiple regression can compare outcomes while holding other predictors fixed in the model.</li><li>Logistic regression models the probability of a binary outcome conditional on predictors.</li><li>Accounting for dependence can require paired, clustered, or multilevel methods.</li></ul><p class="discussion">Statistical adjustment can clarify associations, but causal interpretation requires further assumptions.</p></div>
+~~~
+
+::: {.notes}
+Connect to the prior variability and probability lectures. Distinguish conditional mean models from conditional probability models. Avoid equating adjustment with causal control. (3 min)
+:::
+
+## Check Your Understanding {#knowledge-check}
+
+~~~{=html}
+<div class="lecture-content cplecture"><div data-question-set><div class="quiz-actions" ><button type="button" data-qprev>Previous question</button><span data-qcount>1 / 5</span><button type="button" data-qnext>Next question</button></div><div data-qpage="0" ><div class="question" data-question data-answer="2" data-explanation="The denominator is the 40 attendees; 30/40 = 75%."><p>In the workshop model, 30 of 40 attendees pass. What is P(passed | attended)?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="cp-check-0" value="0">30%</label><label><input type="radio" name="cp-check-0" value="1">60%</label><label><input type="radio" name="cp-check-0" value="2">75%</label><label><input type="radio" name="cp-check-0" value="3">50%</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="1" hidden><div class="question" data-question data-answer="0" data-explanation="The joint probability equals the product 0.4 × 0.5 = 0.2."><p>If P(A)=0.4, P(B)=0.5 and P(A and B)=0.2, are A and B independent?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="cp-check-1" value="0">Yes</label><label><input type="radio" name="cp-check-1" value="1">No</label><label><input type="radio" name="cp-check-1" value="2">Only if mutually exclusive</label><label><input type="radio" name="cp-check-1" value="3">Cannot be determined</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="2" hidden><div class="question" data-question data-answer="1" data-explanation="Their joint probability is zero but their product is positive."><p>Two mutually exclusive events have positive probabilities. Are they independent?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="cp-check-2" value="0">Always</label><label><input type="radio" name="cp-check-2" value="1">No</label><label><input type="radio" name="cp-check-2" value="2">Only when equally likely</label><label><input type="radio" name="cp-check-2" value="3">Only with a large sample</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="3" hidden><div class="question" data-question data-answer="2" data-explanation="Sensitivity conditions on the condition being present."><p>What does 90% sensitivity mean?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="cp-check-3" value="0">90% of positive results are true positives</label><label><input type="radio" name="cp-check-3" value="1">90% of people without the condition test negative</label><label><input type="radio" name="cp-check-3" value="2">90% of people with the condition test positive</label><label><input type="radio" name="cp-check-3" value="3">90% of the population has the condition</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="4" hidden><div class="question" data-question data-answer="1" data-explanation="Unequal group weights can reverse an aggregate association. Investigate composition and the research design."><p>A treatment has a better aggregate improvement rate but worse rates in both severity groups. What should you investigate?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="cp-check-4" value="0">Only the aggregate rate</label><label><input type="radio" name="cp-check-4" value="1">Group composition and the appropriateness of conditioning</label><label><input type="radio" name="cp-check-4" value="2">Whether the arithmetic must be wrong</label><label><input type="radio" name="cp-check-4" value="3">Whether the treatment is necessarily harmful</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div></div></div>
+~~~
+
+::: {.notes}
+Ask students to articulate the denominator and interpretation. Remaining questions may be completed independently. (3 min)
+:::
+
+## Applied Conditional Probability and Reporting {#applied}
+
+~~~{=html}
+<div class="lecture-content cplecture"><p>A fictional equipment reliability study follows 200 devices. Of 50 devices with a warning signal, 10 fail; of 150 without a warning, 15 fail.</p><div data-question-set><div class="quiz-actions" hidden><button type="button" data-qprev>Previous question</button><span data-qcount>1 / 1</span><button type="button" data-qnext>Next question</button></div><div data-qpage="0" ><div class="question" data-question data-answer="1" data-explanation="P(failure | warning)=10/50=20%; P(warning | failure)=10/25=40%. The association alone is not causal."><p>Which interpretation is correct?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="cp-applied-0" value="0">40% of devices with a warning fail.</label><label><input type="radio" name="cp-applied-0" value="1">20% of warned devices fail; 40% of failed devices had a warning. These answer different questions.</label><label><input type="radio" name="cp-applied-0" value="2">The warning causes failure because failures are more frequent among warned devices.</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div></div></div>
+~~~
+
+::: {.notes}
+Ask students to construct the table, calculate failure risk with and without a warning (20% vs 10%), and report both conditional directions. Novel context supports transfer. (3 min)
+:::
+
+## Key Takeaways {#takeaways}
+
+~~~{=html}
+<div class="lecture-content cplecture"><ul class="compact-list"><li>Conditional probability changes the reference population.</li><li>Reversing a conditional probability generally changes its value.</li><li>Independence means that conditioning does not change probability.</li><li>Screening interpretation requires base rates and test properties.</li><li>Aggregate and conditional comparisons can differ; study design matters.</li></ul><p class="discussion">Next topic: Sampling Distributions and the Central Limit Theorem.</p></div>
+~~~
+
+::: {.notes}
+Return to the opening screening question. Reinforce denominator selection and the difference between independence of events and observations. (1 min)
+:::

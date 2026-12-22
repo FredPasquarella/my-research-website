@@ -132,5 +132,19 @@ try{
  await goLecture('knowledge-check');const pq=page.locator('#knowledge-check [data-question]').first();await pq.locator('input[value="0"]').check();await pq.locator('[data-submit]').click();assert.match(await pq.locator('.feedback').innerText(),/^Not quite/);await pq.locator('input[value="1"]').check();await pq.locator('[data-submit]').click();assert.match(await pq.locator('.feedback').innerText(),/^Correct/);
  await goLecture('applied');const pa=page.locator('#applied [data-question]');await pa.locator('input[value="1"]').check();await pa.locator('[data-submit]').click();assert.match(await pa.locator('.feedback').innerText(),/^Correct/);
  assert.deepEqual(errors,[]);
- console.log('All instructional browser checks passed, including all four native lectures.');
+ console.log('Probability browser checks passed.');
+ errors=[];
+ const cpResponse=await page.goto(base.replace('/lessons/','/lectures/')+'conditional-probability.html');assert.ok(cpResponse.ok(),'conditional probability lecture loads');
+ await page.waitForFunction(()=>window.Reveal?.isReady()&&window.ConditionalTeaching);
+ assert.equal(await page.evaluate(()=>Reveal.getTotalSlides()),39);
+ const cpSet=async(id,v)=>page.locator('#'+id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},v);
+ await goLecture('conditional-explorer');const cp=page.locator('[data-conditional]');assert.match(await cp.locator('[data-cp-result]').innerText(),/75\.0%/);
+ await cp.locator('select').selectOption('aGivenB');assert.match(await cp.locator('[data-cp-result]').innerText(),/60\.0%/);await cpSet('cp-overlap',20);assert.match(await cp.locator('[data-cp-result]').innerText(),/40\.0%/);await cp.locator('[data-reset]').click();assert.match(await cp.locator('[data-cp-result]').innerText(),/75\.0%/);
+ await goLecture('independence-explorer');const ind=page.locator('[data-independence]');await ind.locator('[data-preset="20"]').click();assert.match(await ind.locator('[data-ind-result]').innerText(),/Independent/);await ind.locator('[data-preset="0"]').click();assert.match(await ind.locator('[data-ind-result]').innerText(),/Dependent/);
+ await goLecture('screening-explorer');const screen=page.locator('[data-screen]');assert.match(await screen.locator('[data-screen-result]').innerText(),/32\.1%/);await cpSet('screen-prev',20);assert.match(await screen.locator('[data-screen-result]').innerText(),/69\.2%/);await cpSet('screen-spec',100);assert.match(await screen.locator('[data-screen-result]').innerText(),/100\.0%/);await screen.locator('[data-reset]').click();assert.match(await screen.locator('[data-screen-result]').innerText(),/32\.1%/);
+ await goLecture('aggregate');const simp=page.locator('[data-simpson]');assert.match(await simp.locator('[data-simpson-result]').innerText(),/A 76\.7% · B 32\.5%/);await simp.locator('[data-view="strata"]').click();assert.match(await simp.locator('[data-simpson-result]').innerText(),/A 90\.0% · B 95\.0%/);await simp.locator('[data-view="balanced"]').click();assert.match(await simp.locator('[data-simpson-result]').innerText(),/A 50\.0% · B 57\.5%/);
+ await goLecture('knowledge-check');const cq=page.locator('#knowledge-check [data-question]').first();await cq.locator('input[value="0"]').check();await cq.locator('[data-submit]').click();assert.match(await cq.locator('.feedback').innerText(),/^Not quite/);await cq.locator('input[value="2"]').check();await cq.locator('[data-submit]').click();assert.match(await cq.locator('.feedback').innerText(),/^Correct/);
+ await goLecture('applied');const ca=page.locator('#applied [data-question]');await ca.locator('input[value="1"]').check();await ca.locator('[data-submit]').click();assert.match(await ca.locator('.feedback').innerText(),/^Correct/);
+ assert.deepEqual(errors,[]);
+ console.log('All instructional browser checks passed, including all five native lectures.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}

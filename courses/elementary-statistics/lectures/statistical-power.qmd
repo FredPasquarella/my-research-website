@@ -1,0 +1,438 @@
+---
+pagetitle: "Statistical Power, Effect Size, and Decision Errors"
+format:
+  revealjs:
+    include-after-body:
+      - include-components.html
+      - include-statistical-power.html
+---
+
+## Statistical Power, Effect Size, and Decision Errors {#title .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div class="title-body"><p class="dark-copy course-title">Elementary Statistics for Psychology</p><h1>Statistical Power, Effect Size,<br>and Decision Errors</h1><div class="dark-rule"></div><p class="dark-copy">Fred J. Pasquarella, M.A.</p><p class="dark-copy title-topic">Statistical Inference and Research Planning</p></div></div>
+~~~
+
+::: {.notes}
+Connect hypothesis testing and variability to designing a study. (1 min)
+:::
+
+## Learning Goals {#learning-goals}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><p class="lead">By the end of this lecture, you should be able to:</p><ul class="compact-list"><li>Distinguish Type I and Type II errors from correct decisions.</li><li>Calculate and interpret raw and standardized mean differences.</li><li>Explain why significance and effect magnitude differ.</li><li>Interpret power for a specified true effect.</li><li>Examine the effects of sample size, variability and alpha on power.</li><li>Plan a study around a substantively meaningful target effect.</li></ul></div>
+~~~
+
+::: {.notes}
+The lecture builds on the interactive power lesson and expands effect size and planning. (1 min)
+:::
+
+## Designing a Study to Detect Meaningful Differences {#problem}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><p>Suppose a new study strategy is associated with a true four-point increase in mean attention scores. Reference mean = 50, alternative mean = 54, known SD = 10.</p><p class="discussion">Will every study of 25 independent observations detect the difference?</p><div class="fragment"><div class="formula-panel"><p>No. Even a real difference can be missed because of sampling variability.</p></div></div></div>
+~~~
+
+::: {.notes}
+Distinguish the previous lecture's observed sample mean of 54 from the hypothetical true mean of 54 used here for planning. No causal inference is implied. (3 min)
+:::
+
+## Statistical Decisions Versus Underlying Reality {#reality}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div class="two-col"><div><div class="formula-panel"><p><strong>Decision</strong></p><p>Reject or fail to reject a specified null.</p></div></div><div><div class="formula-panel"><p><strong>Reality</strong></p><p>The null is true or a particular alternative is true.</p></div></div></div><p class="discussion">Researchers observe the decision but generally do not know which underlying reality holds.</p></div>
+~~~
+
+::: {.notes}
+A rule-based decision is not proof of a scientific claim. We specify truth in a simulation to study the procedure. (2 min)
+:::
+
+## Four Possible Outcomes of Hypothesis Testing {#four-outcomes}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Decision</th><th scope="col">Null is true</th><th scope="col">Specified alternative is true</th></tr></thead><tbody><tr><th scope="row">Reject H₀</th><td>Type I error (α)</td><td>Correct detection (1 − β)</td></tr><tr><th scope="row">Fail to reject H₀</th><td>Correct non-rejection (1 − α)</td><td>Type II error (β)</td></tr></tbody></table></div><p class="subtle">Probabilities refer to the exact continuous point-null test used here.</p></div>
+~~~
+
+::: {.notes}
+Read the table by column. Each column sums to one, but alpha and beta refer to different worlds. Neither is a posterior probability of truth. (3 min)
+:::
+
+## Type I Errors {#type-one}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div class="formula-panel"><p class="formula">α = P(reject H₀ | H₀ true)</p></div><p>At α = .05, about 5% of repeated studies reject a true point null under this exact model.</p><p class="discussion">Does this mean 5% of significant findings are false?</p></div>
+~~~
+
+::: {.notes}
+No. The fraction of false findings among rejections depends on the mix of true and false nulls, power and selection. For composite nulls, size controls the maximum false-rejection probability. (2 min)
+:::
+
+## Type II Errors {#type-two}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div class="formula-panel"><p class="formula">β = P(non-rejection | specified alternative)</p></div><p>A real difference may be difficult to detect when sampling variability is large.</p><p class="discussion">Why does β depend on the particular true difference?</p></div>
+~~~
+
+::: {.notes}
+Beta is not fixed by alpha alone. Failure to reject is not evidence of equality by itself. (2 min)
+:::
+
+## Correct Statistical Decisions {#correct}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div class="two-col"><div><div class="formula-panel"><p>If H₀ is true</p><p class="formula">P(non-rejection) = 1 − α</p></div></div><div><div class="formula-panel"><p>If the specified alternative is true</p><p class="formula">P(rejection) = 1 − β</p></div></div></div><p class="discussion">The second probability is statistical power.</p></div>
+~~~
+
+::: {.notes}
+The complements are computed separately within the two worlds. Do not add alpha and beta as if they partition one event. (2 min)
+:::
+
+## The Consequences of Decision Errors {#consequences}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Context</th><th scope="col">False rejection</th><th scope="col">Missed real difference</th></tr></thead><tbody><tr><th scope="row">Quality evaluation</th><td>Act on a nonexistent difference</td><td>Overlook genuine improvement or problems</td></tr><tr><th scope="row">Clinical research</th><td>Advance an ineffective approach</td><td>Miss a beneficial approach</td></tr><tr><th scope="row">Basic research</th><td>Pursue a spurious finding</td><td>Miss a real relationship</td></tr></tbody></table></div><p class="subtle">Consequences depend on the decision and the scientific question.</p></div>
+~~~
+
+::: {.notes}
+Discuss costs and harms; neither error is universally worse. A statistical test is one input into a decision. (2 min)
+:::
+
+## The Relationship Between Alpha and Beta {#tradeoff}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><p>At fixed design and a specified nonzero effect, a stricter rejection rule makes rejection less likely in both worlds.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Change</th><th scope="col">Type I error</th><th scope="col">Type II error</th><th scope="col">Power</th></tr></thead><tbody><tr><th scope="row">Decrease α</th><td>Decreases</td><td>Increases</td><td>Decreases</td></tr><tr><th scope="row">Increase α</th><td>Increases</td><td>Decreases</td><td>Increases</td></tr></tbody></table></div><p class="discussion">Increasing independent sample size can improve power while keeping α fixed.</p></div>
+~~~
+
+::: {.notes}
+This trade-off holds for the two-sided known-SD test in this lecture. Visualize shared rejection boundaries later. (2 min)
+:::
+
+## What Is an Effect Size? {#effect-definition}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><p class="lead">An effect size describes the magnitude and, where relevant, direction of a difference or relationship.</p><ul class="compact-list"><li>A difference in original measurement units.</li><li>A standardized difference relative to variability.</li><li>A measure of association or explained variation.</li></ul><p class="discussion">Magnitude answers a different question from a p-value.</p></div>
+~~~
+
+::: {.notes}
+Distinguish a population effect, its estimate and a planning target. Effect size alone does not imply causation. (2 min)
+:::
+
+## Raw Versus Standardized Effects {#raw-standardized}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div class="two-col"><div><div class="formula-panel"><p>Raw difference</p><p class="formula">Δ = μ − μ₀</p><p>54 − 50 = 4 points</p></div></div><div><div class="formula-panel"><p>Standardized population difference</p><p class="formula">d = <span class="frac"><span>μ − μ₀</span><span>σ</span></span></p><p>4 / 10 = 0.40</p></div></div></div><p class="subtle">Known-SD one-sample model. The observed mean can estimate the population difference.</p></div>
+~~~
+
+::: {.notes}
+Raw units support substantive interpretation. Standardization aids comparison where appropriate. Sample-based d estimates and their denominators vary by design. (2 min)
+:::
+
+## Calculating Standardized Mean Differences {#effect-calculate}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">True difference</th><th scope="col">Population SD</th><th scope="col">Standardized difference</th></tr></thead><tbody><tr><th scope="row">1</th><td>10</td><td>0.10</td></tr><tr><th scope="row">2</th><td>10</td><td>0.20</td></tr><tr><th scope="row">5</th><td>10</td><td>0.50</td></tr><tr><th scope="row">8</th><td>10</td><td>0.80</td></tr></tbody></table></div><p class="discussion">What if the difference is 5 but the SD is 20?</p></div>
+~~~
+
+::: {.notes}
+Answer 0.25. Signed d indicates direction, absolute d magnitude. In this model the standardizing denominator is known population SD. (2 min)
+:::
+
+## Visualizing Effect Magnitude {#effect-visual}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div data-pwl-effect><div class="pwl-inline"><label for="effect-d">Standardized difference: <output data-out="effect-d">0.5</output></label><input id="effect-d" type="range" min="0" max="2" step="0.05" value="0.5"><button type="button" data-reset>Reset</button></div><svg viewBox="0 0 900 215" role="img" aria-label="Two equal-SD normal populations"></svg><div data-effect-result class="pwl-results" aria-live="polite"></div></div><p class="subtle">Individual observations, not sample means. Reference population mean = 0 in SD units.</p></div>
+~~~
+
+::: {.notes}
+Move d from 0 to 2. The individual distributions separate but their SD is unchanged. Compare with sampling distributions later. (3 min)
+:::
+
+## Effect Size and Distribution Overlap {#overlap}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><p>Equal-SD normal populations can overlap substantially even when their means differ.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Absolute d</th><th scope="col">Shared density area</th></tr></thead><tbody><tr><th scope="row">0.20</th><td>92.0%</td></tr><tr><th scope="row">0.50</th><td>80.3%</td></tr><tr><th scope="row">0.80</th><td>68.9%</td></tr><tr><th scope="row">2.00</th><td>31.7%</td></tr></tbody></table></div><p class="subtle">Shared area = 2Φ(−|d|/2), for equal-variance normal populations.</p><p class="discussion">Does a larger mean imply every individual scores higher?</p></div>
+~~~
+
+::: {.notes}
+Overlap is not classification accuracy; it is shared density area under this particular model. (2 min)
+:::
+
+## Interpreting Effect Sizes in Context {#context-effect}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Conventional reference</th><th scope="col">Absolute d</th></tr></thead><tbody><tr><th scope="row">Small</th><td>0.20</td></tr><tr><th scope="row">Medium</th><td>0.50</td></tr><tr><th scope="row">Large</th><td>0.80</td></tr></tbody></table></div><p class="subtle">Cohen's conventional benchmarks are not universal definitions of practical importance.</p><p class="discussion">A small effect can matter at population scale; a large effect on a trivial outcome may not.</p></div>
+~~~
+
+::: {.notes}
+Use raw units, prior evidence, stakeholder priorities and meaningful thresholds rather than treating benchmarks as requirements. (2 min)
+:::
+
+## Statistical Significance Versus Effect Magnitude {#significance-effect}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><p>Same observed four-point difference, known SD 10, independent normal observations.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">n</th><th scope="col">Estimated standardized difference</th><th scope="col">z</th><th scope="col">Two-sided p</th></tr></thead><tbody><tr><th scope="row">25</th><td>0.40</td><td>2.00</td><td>.0455</td></tr><tr><th scope="row">100</th><td>0.40</td><td>4.00</td><td>.000063</td></tr></tbody></table></div><p class="discussion">What changed: the effect estimate or its precision?</p></div>
+~~~
+
+::: {.notes}
+This example uses an observed effect, not a true planning target. In this model z = estimated d × √n. (2 min)
+:::
+
+## What Is Statistical Power? {#power-definition}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div class="formula-panel"><p class="formula">Power = 1 − β</p><p>P(reject H₀ | specified alternative is true)</p></div><p class="discussion">Power is the probability of a decision under a stated effect and design, not the probability that the alternative is true.</p></div>
+~~~
+
+::: {.notes}
+80% power means about 80% rejection in repeated studies under the specified effect, not exactly 80 of every 100 studies. (3 min)
+:::
+
+## Null and Alternative Sampling Distributions {#sampling-distributions}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><p>Independent normal observations, known SD 10, n = 25.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">World</th><th scope="col">Mean of sample means</th><th scope="col">SE</th></tr></thead><tbody><tr><th scope="row">Null true</th><td>50</td><td>2</td></tr><tr><th scope="row">Specified alternative</th><td>54</td><td>2</td></tr></tbody></table></div><p class="formula">SE = 10/√25 = 2</p><p class="discussion">Both worlds use the same rejection rule derived under the null.</p></div>
+~~~
+
+::: {.notes}
+The alternative distribution shifts while SE remains unchanged. The actual true mean is unknown in real research. (3 min)
+:::
+
+## Visualizing Decision Errors and Power {#power-explorer}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div data-pwl-explorer class="pwl-sim"><div class="pwl-controls"><label for="power-n">Observations per study: <output data-out="power-n">25</output></label><input id="power-n" type="range" min="5" max="200" step="5" value="25"><label for="power-delta">True difference: <output data-out="power-delta">4</output></label><input id="power-delta" type="range" min="0.5" max="8" step="0.5" value="4"><label for="power-sd">Known SD: <output data-out="power-sd">10</output></label><input id="power-sd" type="range" min="5" max="20" step="1" value="10"><label for="power-alpha">Significance level</label><select id="power-alpha"><option value="0.01" >.01</option><option value="0.05" selected>.05</option><option value="0.1" >.10</option></select><button type="button" data-reset>Reset</button></div><div><svg viewBox="0 0 900 265" role="img" aria-label="Null and alternative sampling distributions with common critical boundaries"></svg><div data-power-result class="pwl-results" aria-live="polite"></div><p class="subtle" data-power-detail></p></div></div></div>
+~~~
+
+::: {.notes}
+Default n=25, difference=4, SD=10, alpha=.05. Reject at 46.08 or 53.92 (unrounded). The null tails are type I errors; the alternative center is beta, and both alternative tails are power. Vary one setting at a time. (4 min)
+:::
+
+## Sample Size and Statistical Power {#sample-size}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><p>True difference 4, SD 10, α = .05. Other settings held fixed.</p><div data-power-bars="n"></div><p class="discussion">Why does power increase while the true effect stays the same?</p></div>
+~~~
+
+::: {.notes}
+Larger independent samples reduce SE. The alternative mean is more distinguishable from the null; alpha stays fixed. (3 min)
+:::
+
+## Effect Magnitude and Statistical Power {#effect-power}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><p>n = 25, SD = 10, α = .05.</p><div data-power-bars="delta"></div><p class="discussion">A study has a power function across possible true effects, not one universal power value.</p></div>
+~~~
+
+::: {.notes}
+A greater absolute true difference increases power in this two-sided normal test. Very small effects have power near alpha. (3 min)
+:::
+
+## Population Variability and Statistical Power {#variability-power}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><p>n = 25, true difference 4, α = .05.</p><div data-power-bars="sd"></div><p class="discussion">Greater SD reduces standardized effect magnitude and increases SE.</p></div>
+~~~
+
+::: {.notes}
+Discuss measurement reliability and design. Restricting the population to reduce variance may change the estimand. (3 min)
+:::
+
+## Significance Levels and Statistical Power {#alpha-power}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><p>n = 25, difference 4, SD 10.</p><div data-alpha-table></div><p class="discussion">A stricter decision threshold reduces false alarms but increases missed effects at fixed design.</p></div>
+~~~
+
+::: {.notes}
+Choose alpha before analysis. Increasing n can improve power without relaxing alpha. (3 min)
+:::
+
+## Interactive Power Simulation {#power-simulation}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div data-pwl-sim class="pwl-sim"><div class="pwl-controls"><label for="study-n">Observations per study: <output data-out="study-n">25</output></label><input id="study-n" type="range" min="5" max="200" step="5" value="25"><label for="study-delta">True difference: <output data-out="study-delta">4</output></label><input id="study-delta" type="range" min="0.5" max="8" step="0.5" value="4"><label for="study-sd">Known SD: <output data-out="study-sd">10</output></label><input id="study-sd" type="range" min="5" max="20" step="1" value="10"><label for="study-alpha">Significance level</label><select id="study-alpha"><option value="0.01" >.01</option><option value="0.05" selected>.05</option><option value="0.1" >.10</option></select><button type="button" data-reset>Reset</button></div><div><div class="quiz-actions"><button type="button" data-draw="1">Draw 1 each</button><button type="button" data-draw="100">Draw 100 each</button><button type="button" data-draw="1000">Draw 1,000 each</button><button type="button" data-clear-sim>Clear studies</button></div><div data-study-results></div><div data-study-summary class="pwl-results" aria-live="polite"></div><p class="subtle">Each draw is a new study in each world. Changing design clears the results.</p></div></div></div>
+~~~
+
+::: {.notes}
+Draw one, then 100 and 1000 studies per world. Compare theoretical and empirical rates with separate denominators. Means are drawn directly from their exact normal sampling distributions. Limit 20,000 per world. Finite-run rates of zero or one are not guarantees. (3 min)
+:::
+
+## False Alarms and Missed Detections {#everyday}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div class="two-col"><div><div class="formula-panel"><p>Smoke detector sounds without a hazard</p><p>False alarm</p></div></div><div><div class="formula-panel"><p>Smoke detector does not sound during a hazard</p><p>Missed detection</p></div></div></div><p class="discussion">How could the consequences of each error shape a detection system?</p></div>
+~~~
+
+::: {.notes}
+Analogy only; detection systems are not necessarily formal statistical tests. Do not draw practical safety recommendations from the analogy. (2 min)
+:::
+
+## Balancing Competing Decision Risks {#risks}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><ul class="compact-list"><li>Different errors have different consequences.</li><li>A threshold should reflect the question and acceptable risks.</li><li>Additional reliable information can improve decisions without merely moving the threshold.</li></ul><p class="discussion">How could researchers reduce missed meaningful effects without increasing nominal Type I error?</p></div>
+~~~
+
+::: {.notes}
+Increase independent sample size, improve measurement or improve design where appropriate. There is no universally optimal alpha or target power. (3 min)
+:::
+
+## Professional Practice {#professional .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div class="divider-body"><p class="dark-copy">Designing an employee development evaluation</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to the applied context.
+:::
+
+## Designing an Organizational Evaluation {#employee}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><p>A fictional training initiative aims to improve competency scores. Leadership considers a four-point mean improvement meaningful.</p><ul class="compact-list"><li>Define the target workforce and credible comparison.</li><li>Estimate plausible outcome variability.</li><li>Choose a target effect, error rates and evaluation design in advance.</li></ul></div>
+~~~
+
+::: {.notes}
+Fictional data. A fixed benchmark is a teaching simplification; a comparison group or repeated measurements require their own analysis. (2 min)
+:::
+
+## Detecting Meaningful Organizational Improvement {#employee-power}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><p>Known SD 10, target difference 4, α = .05; independent normal observations against a fixed benchmark.</p><div data-power-bars="n"></div><p class="discussion">What is the cost of interpreting non-rejection as no improvement?</p></div>
+~~~
+
+::: {.notes}
+At n=25 power is about 51.6%; at n=50 about 80.7%. A benchmark difference is not proof that the training caused the improvement. (2 min)
+:::
+
+## Where Things Go Wrong: Underpowered Evaluations {#employee-misuse}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><p>An evaluation of 25 employees fails to reject the benchmark null.</p><ul class="compact-list"><li>A meaningful effect may remain compatible with the data.</li><li>Non-rejection does not prove the initiative ineffective.</li><li>Examine the estimate, confidence interval and design limitations.</li></ul><p class="discussion">What additional evidence would help leadership decide?</p></div>
+~~~
+
+::: {.notes}
+Do not infer low power merely from nonsignificance. Prospective power depends on specified effects; actual precision depends on the data and design. (2 min)
+:::
+
+## Clinical Practice {#clinical .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div class="divider-body"><p class="dark-copy">Meaningful improvement and research design</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to the applied context.
+:::
+
+## Defining Meaningful Clinical Improvement {#clinical-target}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><p>Recall the hypothetical five-point meaningful average improvement threshold.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Target mean change</th><th scope="col">Known SD</th><th scope="col">Standardized effect</th></tr></thead><tbody><tr><th scope="row">2 points</th><td>10</td><td>0.20</td></tr><tr><th scope="row">5 points</th><td>10</td><td>0.50</td></tr></tbody></table></div><p class="discussion">Which target addresses the substantive clinical question?</p></div>
+~~~
+
+::: {.notes}
+Five points is fictional and refers to a population mean, not an individual clinical criterion. Actual thresholds require substantive justification. (2 min)
+:::
+
+## Statistical Power and Clinical Research {#clinical-power}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Design target</th><th scope="col">Detect 2 points</th><th scope="col">Detect 5 points</th></tr></thead><tbody><tr><th scope="row">Standardized effect</th><td>0.20</td><td>0.50</td></tr><tr><th scope="row">α</th><td>.05</td><td>.05</td></tr><tr><th scope="row">Target power</th><td>80%</td><td>80%</td></tr><tr><th scope="row">Approximate n</th><td>197</td><td>32</td></tr></tbody></table></div><p class="subtle">One-sample two-sided known-SD z test against zero; independent normal observations.</p><p class="discussion">Detecting a five-point difference from zero is not demonstrating that the true mean exceeds five.</p></div>
+~~~
+
+::: {.notes}
+To establish mean improvement exceeding a meaningful threshold, specify that threshold in the null and a larger true alternative. Causal conclusions need an appropriate design. (2 min)
+:::
+
+## Where Things Go Wrong: Nonsignificant Findings {#clinical-misuse}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><p>Fictional mean improvement = 4 points; 95% CI [−2, 10].</p><ul class="compact-list"><li>The matching two-sided test of zero fails to reject.</li><li>The interval includes zero and the illustrative meaningful mean of five.</li><li>The evidence is inconclusive about whether mean improvement reaches the threshold.</li></ul><p class="discussion">What would a more precise, well-designed study contribute?</p></div>
+~~~
+
+::: {.notes}
+Non-rejection is not equivalence. Equivalence and noninferiority require appropriate designs and margins. Mean change is not automatically causal. (2 min)
+:::
+
+## Research Practice {#research .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div class="divider-body"><p class="dark-copy">Prospective study planning and reproducibility</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to the applied context.
+:::
+
+## A Priori Statistical Power Analysis {#planning}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><ul class="compact-list"><li>Define the estimand and scientifically meaningful target difference.</li><li>Choose the test and significance level.</li><li>Estimate plausible variability and choose desired power.</li><li>Calculate independent sample size and account for design and attrition.</li></ul><p class="discussion">Plan for independent information, not merely the number of rows in a dataset.</p></div>
+~~~
+
+::: {.notes}
+Planning assumptions are uncertain. Sensitivity calculations over plausible effect sizes and variances are helpful. (2 min)
+:::
+
+## Interactive Sample-Size Planning {#planner}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div data-pwl-planner class="pwl-sim"><div class="pwl-controls"><label for="plan-d">Target absolute standardized effect: <output data-out="plan-d">0.4</output></label><input id="plan-d" type="range" min="0.1" max="1" step="0.05" value="0.4"><label for="plan-target">Desired power</label><select id="plan-target"><option value="0.8" selected>80%</option><option value="0.9" >90%</option><option value="0.95" >95%</option></select><label for="plan-alpha">Significance level</label><select id="plan-alpha"><option value="0.01" >.01</option><option value="0.05" selected>.05</option><option value="0.1" >.10</option></select><button type="button" data-reset>Reset</button></div><div><div class="formula-panel"><p class="formula">n ≈ (<span class="frac"><span>z₁₋α/₂ + z₁₋β</span><span>d</span></span>)²</p></div><div data-plan-result class="pwl-results" aria-live="polite"></div><div data-plan-comparison></div><p class="subtle">Known-SD one-sample normal model. Search checks both tails and finds the smallest integer meeting target (within numerical approximation).</p></div></div></div>
+~~~
+
+::: {.notes}
+At d=.4, alpha=.05, target .8, formula rounds to 50. Check achieved power at n and n−1. The planning approximation neglects the opposite rejection tail; the model-based search uses both. This is not a two-group or t-based planner. (3 min)
+:::
+
+## Where Things Go Wrong: Low Power and Observed Power {#observed-power}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><ul class="compact-list"><li>Prospective power uses a specified true effect for planning.</li><li>Observed post-hoc power calculated from the same sample's effect is largely a transformation of its test statistic in this model.</li><li>For a completed study, examine estimates, intervals and design limitations.</li></ul><p class="discussion">Which meaningful effects remain compatible with the data?</p></div>
+~~~
+
+::: {.notes}
+Observed power is not independent evidence explaining a null result. Sensitivity analysis for prespecified substantive effects is useful for future planning. (1 min)
+:::
+
+## Effect Sizes Across Statistical Methods {#effect-methods}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Method</th><th scope="col">Effect size or quantity of interest</th></tr></thead><tbody><tr><th scope="row">Comparing means</th><td>Raw and standardized mean differences</td></tr><tr><th scope="row">ANOVA</th><td>Proportion of variation associated with group differences</td></tr><tr><th scope="row">Chi-square</th><td>Cramér's V or other association measures</td></tr><tr><th scope="row">Correlation</th><td>Magnitude and direction of linear association</td></tr><tr><th scope="row">Regression</th><td>Coefficients, R², incremental contribution</td></tr></tbody></table></div></div>
+~~~
+
+::: {.notes}
+Preview multiple effect measures, not interchangeable values. Some need bias corrections and uncertainty estimates. (2 min)
+:::
+
+## Power and Model-Based Research Planning {#model-planning}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><ul class="compact-list"><li>Power depends on the estimand, model, test and design.</li><li>Two-group, paired, clustered and regression designs need their own calculations.</li><li>Adequate power does not ensure valid measurement, representativeness or causal identification.</li></ul></div>
+~~~
+
+::: {.notes}
+Connect to independence, sampling bias and variability. Planning includes precision, feasibility and uncertainty in assumptions. (1 min)
+:::
+
+## Check Your Understanding and Apply {#knowledge-check}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><div data-question-set><div class="quiz-actions"><button type="button" data-qprev>Previous question</button><span data-qcount>1 / 5</span><button type="button" data-qnext>Next question</button></div><div data-qpage="0" ><div class="question" data-question data-answer="1" data-explanation="Type I error is rejection under a true null model."><p>A true null is rejected. Which outcome occurred?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="pwl-check-0" value="0">Type II error</label><label><input type="radio" name="pwl-check-0" value="1">Type I error</label><label><input type="radio" name="pwl-check-0" value="2">Correct detection</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="1" hidden><div class="question" data-question data-answer="2" data-explanation="Power conditions on a specified alternative and design, not an observed decision."><p>What does 80% power mean for a specified real effect?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="pwl-check-1" value="0">The alternative has an 80% chance of being true</label><label><input type="radio" name="pwl-check-1" value="1">Exactly 80 of every 100 studies reject</label><label><input type="radio" name="pwl-check-1" value="2">About 80% of repeated studies reject under the specified alternative and design</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="2" hidden><div class="question" data-question data-answer="0" data-explanation="Divide the target difference by population SD: 4/10 = .4."><p>Memory training targets a four-point mean difference, known SD 10. What is absolute d?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="pwl-check-2" value="0">0.40</label><label><input type="radio" name="pwl-check-2" value="1">2.50</label><label><input type="radio" name="pwl-check-2" value="2">4.00</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="3" hidden><div class="question" data-question data-answer="2" data-explanation="n=50 yields about 80.7% power in this model; a larger sample does not create a larger effect."><p>At α=.05, which independent one-sample known-SD design meets an 80% power target for d=.4?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="pwl-check-3" value="0">n=10 (power about 24%)</label><label><input type="radio" name="pwl-check-3" value="1">n=25 (power about 52%)</label><label><input type="radio" name="pwl-check-3" value="2">n=50 (power about 81%)</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="4" hidden><div class="question" data-question data-answer="1" data-explanation="Analysis begins with design. Report uncertainty and limitations regardless of significance."><p>Which plan is most defensible?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="pwl-check-4" value="0">Choose target and alpha after seeing significance</label><label><input type="radio" name="pwl-check-4" value="1">Prespecify a meaningful target, test, alpha and power; justify design and report uncertainty</label><label><input type="radio" name="pwl-check-4" value="2">Treat nonsignificance as proof of no effect</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div></div></div>
+~~~
+
+::: {.notes}
+New memory-training case supports transfer. Ask students to explain both errors and why a meaningful target matters. Discuss why a benchmark is not causal evidence. Remaining items may be independent practice. (3 min)
+:::
+
+## Key Takeaways {#takeaways}
+
+~~~{=html}
+<div class="lecture-content pwllecture"><ul class="compact-list"><li>Statistical decisions can be wrong in two distinct ways.</li><li>Effect size and practical importance differ from significance.</li><li>Power is specific to an effect and design.</li><li>Sample size, effect, variability and alpha determine power.</li><li>Plan before collection; interpret estimates and uncertainty afterward.</li></ul><p class="discussion">Next topic: Comparing Means — One-Sample Tests.</p></div>
+~~~
+
+::: {.notes}
+Return to the opening attention example: default power is about 51.6%. Bridge to t-based methods. (1 min)
+:::

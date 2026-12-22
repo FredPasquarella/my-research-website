@@ -2,6 +2,7 @@ project:
   type: website
   output-dir: docs
   resources:
+    - assets/lectures/statistical-power.js
     - assets/lectures/hypothesis-testing.js
     - assets/lectures/confidence-intervals.js
     - assets/lectures/sampling-distributions.js

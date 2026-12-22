@@ -37,6 +37,8 @@ Comprehensive lectures with worked examples, applied case studies, interactive d
 
 [Hypothesis Testing and P-values](lectures/hypothesis-testing.qmd) — null models, p-values, statistical decisions, and responsible inference.
 
+[Statistical Power, Effect Size, and Decision Errors](lectures/statistical-power.qmd) — decision probabilities, effect magnitude, and prospective research planning.
+
 ## Learning pathway
 
 The 18-week learning pathway is organized into seven units, beginning with research questions and descriptive statistics and progressing toward statistical inference, analysis, and communication. All 17 interactive resources are available for independent practice. The week labels suggest a semester-length sequence; learners can work through the material at their own pace.

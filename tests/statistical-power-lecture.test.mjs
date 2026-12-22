@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+import {powerModel as lessonModel,drawStudy as lessonDraw} from '../assets/interactive/statistical-power-math.mjs';
+import {makeSeededRandom} from '../assets/interactive/sampling-math.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const ctx={window:{},document:{readyState:'loading',addEventListener(){}}};vm.runInNewContext(read('assets/lectures/statistical-power.js'),ctx);
+const {powerModel,drawStudy,plan,overlap,rejects}=ctx.window.PowerTeaching;
+const close=(a,b,tol=1e-9)=>assert.ok(Math.abs(a-b)<tol,a+' != '+b);
+test('43 slides and notes, 90 minutes',()=>{const q=read('courses/elementary-statistics/lectures/statistical-power.qmd');assert.equal((q.match(/^## /gm)||[]).length,43);assert.equal((q.match(/^::: \{\.notes\}/gm)||[]).length,43);assert.equal([...q.matchAll(/\((\d+) min\)/g)].reduce((s,m)=>s+Number(m[1]),0),90);});
+test('cross-validation against existing lesson',()=>{for(const n of [5,10,25,50,100,200])for(const d of [.5,2,4,8])for(const s of [5,10,15,20])for(const a of [.01,.05,.1]){const x=powerModel(n,d,s,a),y=lessonModel(n,d,s,a);for(const k of ['se','lower','upper','power','beta','d','alternativeMean'])close(x[k],y[k]);close(x.power+x.beta,1,1e-7);}const m=powerModel(25,4,10,.05);close(m.power,.51597,1e-5);assert.ok(rejects(m.lower,m));assert.ok(rejects(m.upper,m));assert.ok(!rejects(50,m));for(const truth of ['null','alternative']){const x=drawStudy(m,truth,makeSeededRandom(37)),y=lessonDraw(lessonModel(25,4,10,.05),truth,makeSeededRandom(37));close(x.mean,y.mean);assert.equal(x.reject,y.reject);}});
+test('power monotonicity and overlap',()=>{let m=powerModel(25,4,10,.05);assert.ok(powerModel(50,4,10,.05).power>m.power);assert.ok(powerModel(25,6,10,.05).power>m.power);assert.ok(powerModel(25,4,20,.05).power<m.power);assert.ok(powerModel(25,4,10,.01).power<m.power);close(overlap(0),1);close(overlap(.5),.80258735,1e-7);assert.ok(overlap(2)<overlap(.5));});
+test('planner finds smallest sample size meeting target',()=>{for(const d of [.1,.2,.4,.5,1])for(const target of [.8,.9,.95])for(const a of [.01,.05,.1]){const r=plan(d,target,a);assert.ok(r.achieved>=target);assert.ok(r.previous===null||r.previous<target);assert.ok(r.n<=r.approximate+1);}assert.equal(plan(.4,.8,.05).n,50);assert.equal(plan(.2,.8,.05).n,197);assert.equal(plan(.5,.8,.05).n,32);assert.throws(()=>plan(0,.8,.05));});
+test('seeded decision rates approximate model',()=>{let m=powerModel(25,4,10,.05),r=makeSeededRandom(518),fp=0,tp=0,n=10000;for(let i=0;i<n;i++){fp+=Number(drawStudy(m,'null',r).reject);tp+=Number(drawStudy(m,'alternative',r).reject);}close(fp/n,m.alpha,.015);close(tp/n,m.power,.025);});

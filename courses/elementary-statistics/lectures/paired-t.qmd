@@ -1,0 +1,438 @@
+---
+pagetitle: "Paired-Samples t-Tests"
+format:
+  revealjs:
+    include-after-body:
+      - include-components.html
+      - include-paired-t.html
+---
+
+## Paired-Samples t-Tests {#title .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="title-body"><p class="dark-copy course-title">Elementary Statistics for Psychology</p><h1>Paired-Samples<br>t-Tests</h1><div class="dark-rule"></div><p class="dark-copy">Fred J. Pasquarella, M.A.</p><p class="dark-copy title-topic">Comparing Means</p></div></div>
+~~~
+
+::: {.notes}
+Complete the three t-test designs; introduce covariance as a bridge to correlation and regression. (1 min)
+:::
+
+## Learning Goals {#learning-goals}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><p class="lead">By the end of this lecture, you should be able to:</p><ul class="compact-list"><li>Recognize repeated-measures and matched-pair designs.</li><li>Calculate and interpret paired differences and their variability.</li><li>Conduct and report a paired t-test.</li><li>Explain why covariance changes the standard error of differences.</li><li>Distinguish average change from individual experiences and causation.</li><li>Identify assumptions, incomplete pairs, and appropriate model extensions.</li></ul></div>
+~~~
+
+::: {.notes}
+Emphasize design, differences, and uncertainty rather than introducing another unrelated formula. (1 min)
+:::
+
+## When Observations Are Related {#problem}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><p>Our hypothetical study-skills workshop now measures the same ten students before and after the workshop.</p><div class="two-col"><div><div class="formula-panel"><p>Before mean</p><p class="formula">50</p></div></div><div><div class="formula-panel"><p>After mean</p><p class="formula">53</p></div></div></div><p class="discussion">What additional information do we gain when we know which two scores belong to each student?</p></div>
+~~~
+
+::: {.notes}
+These marginal scores match the earlier examples but represent a different hypothetical study design. Do not reinterpret actual independent groups as paired. (3 min)
+:::
+
+## What Makes Observations Paired? {#paired-design}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><p class="lead">A pair links two measurements through the study design.</p><ul class="compact-list"><li>The same student measured at two occasions.</li><li>The same person completing two conditions.</li><li>Meaningfully matched participants, such as matched research units.</li></ul><p class="discussion">Pairing comes from how data were collected, not from sorting scores.</p></div>
+~~~
+
+::: {.notes}
+Discuss matching established before analysis. Two groups with equal sample sizes do not automatically form pairs. (2 min)
+:::
+
+## Repeated Measurements and Matched Participants {#repeated-matched}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="two-col"><div><div class="formula-panel"><p>Repeated measurements</p><p>One person contributes before and after scores.</p></div></div><div><div class="formula-panel"><p>Matched pairs</p><p>Two units form one matched set using a justified design.</p></div></div></div><p class="discussion">Which two observations are linked, and why?</p></div>
+~~~
+
+::: {.notes}
+Matched participants may be different individuals. Dependence within pairs is allowed; independence across pairs is a central assumption for the ordinary paired t-test. (2 min)
+:::
+
+## Identifying the Independent Sampling Unit {#unit}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><p>Ten students contribute twenty scores but only ten student-level differences.</p><div class="formula-panel"><p class="formula">n = 10 pairs</p><p class="formula">df = n − 1 = 9</p></div><p class="discussion">Why is the sample size not 20?</p></div>
+~~~
+
+::: {.notes}
+One independent difference per pair is analyzed. If students are clustered within classrooms or participants contribute multiple pairs, independence may require a more appropriate model. (2 min)
+:::
+
+## Calculating Individual Differences {#differences}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="formula-panel"><p class="formula">Dᵢ = Xᵢ,after − Xᵢ,before</p></div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Student</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Difference</th></tr></thead><tbody><tr><th scope="row">1</th><td>42</td><td>43</td><td>+1</td></tr><tr><th scope="row">2</th><td>45</td><td>49</td><td>+4</td></tr><tr><th scope="row">3</th><td>46</td><td>49</td><td>+3</td></tr></tbody></table></div><p class="subtle">Define the direction before analysis; positive change is not automatically desirable.</p></div>
+~~~
+
+::: {.notes}
+For this outcome higher scores are favorable. In stress or completion-time examples a reduction may be favorable. Use after minus before consistently unless explicitly defining another contrast. (2 min)
+:::
+
+## The Distribution of Paired Differences {#distribution}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div data-pst-diffs><svg viewBox="0 0 900 205" role="img" aria-label="Ten observed paired differences"></svg></div><p>The analysis concerns the distribution of D, not two separate marginal distributions.</p><p class="discussion">How consistent is the change across students?</p></div>
+~~~
+
+::: {.notes}
+Differences are [1,4,3,5,2,4,1,3,5,2]. All positive in this fictional example. Inspect shape and influential differences; n=10 offers limited diagnostic information. (3 min)
+:::
+
+## Mean Differences Versus Individual Differences {#average-individual}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="formula-panel"><p class="formula">D̄ = x̄after − x̄before = 3</p></div><p>The difference between the marginal means equals the mean of the paired differences when the same complete pairs are used.</p><p class="discussion">Does a mean improvement of 3 imply every student improved by 3?</p></div>
+~~~
+
+::: {.notes}
+No. The mean is preserved under permutations of complete paired values, but individual differences and their variance change. Unequal missing-data sets break the simple equivalence of marginal averages. (2 min)
+:::
+
+## A Paired t-Test Is a One-Sample t-Test {#one-sample}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="two-col"><div><div class="formula-panel"><p>Original observations</p><p>Before and after for each student</p></div></div><div><div class="formula-panel"><p>Transformed observations</p><p>One difference per student</p></div></div></div><p class="formula">t = <span class="frac"><span>D̄ − μᴰ,₀</span><span>sᴰ/√n</span></span></p><p class="discussion">We already know how to test one mean against a fixed reference.</p></div>
+~~~
+
+::: {.notes}
+The paired test is exactly the one-sample test on differences. The exact classical reference requires independent normal differences and positive sample SD. (2 min)
+:::
+
+## Formulating Statistical Hypotheses {#hypotheses}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="formula-panel"><p class="formula">H₀: μᴰ = 0</p><p class="formula">H₁: μᴰ ≠ 0</p></div><p class="subtle">Two-sided mean-change question, prespecified before observing results.</p><p class="discussion">A null mean difference of zero does not mean every individual has zero change.</p></div>
+~~~
+
+::: {.notes}
+The population parameter is mean change. Directional tests and nonzero reference differences can be specified prospectively. No causal claim follows automatically. (2 min)
+:::
+
+## Examining Paired Observations {#observations}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div data-pst-pairs><svg viewBox="0 0 900 255" role="img" aria-label="Ten student before and after score trajectories"></svg></div><p class="subtle">Every line links the same hypothetical student at both occasions.</p><p class="discussion">What does a line connecting two scores tell us that two separate dot plots cannot?</p></div>
+~~~
+
+::: {.notes}
+Observe slopes and crossings, not merely group means. Before scores A and after scores B exactly match prior synthetic examples. (3 min)
+:::
+
+## Calculating Individual and Average Differences {#mean-change}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="two-col"><div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Student</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">1</th><td>42</td><td>43</td><td>1</td></tr><tr><th scope="row">2</th><td>45</td><td>49</td><td>4</td></tr><tr><th scope="row">3</th><td>46</td><td>49</td><td>3</td></tr><tr><th scope="row">4</th><td>48</td><td>53</td><td>5</td></tr><tr><th scope="row">5</th><td>49</td><td>51</td><td>2</td></tr></tbody></table></div></div><div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Student</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">D</th></tr></thead><tbody><tr><th scope="row">6</th><td>51</td><td>55</td><td>4</td></tr><tr><th scope="row">7</th><td>52</td><td>53</td><td>1</td></tr><tr><th scope="row">8</th><td>54</td><td>57</td><td>3</td></tr><tr><th scope="row">9</th><td>55</td><td>60</td><td>5</td></tr><tr><th scope="row">10</th><td>58</td><td>60</td><td>2</td></tr></tbody></table></div></div></div><p class="formula">D̄ = 30/10 = 3</p></div>
+~~~
+
+::: {.notes}
+Walk through each row. The pair IDs have meaning; a row is not an arbitrary independent-groups arrangement. (3 min)
+:::
+
+## Calculating the SD of Differences {#sd-change}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="formula-panel"><p class="formula">sᴰ² = <span class="frac"><span>Σ(Dᵢ − D̄)²</span><span>n − 1</span></span> = 20/9</p><p class="formula">sᴰ = √(20/9) ≈ 1.491</p></div><p class="discussion">The spread of differences is much smaller than either marginal SD.</p></div>
+~~~
+
+::: {.notes}
+The sum of squared deviations from mean change 3 is 20. Marginal SDs are 4.944 and 5.312. Do not subtract SDs to obtain SD of change. (2 min)
+:::
+
+## Calculating the Estimated Standard Error {#se-change}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="formula-panel"><p class="formula">SÊ = <span class="frac"><span>sᴰ</span><span>√n</span></span> = <span class="frac"><span>1.49071</span><span>√10</span></span> ≈ 0.4714</p></div><p class="discussion">What uncertainty does 0.4714 describe?</p></div>
+~~~
+
+::: {.notes}
+Estimated variability of the sample mean difference across repetitions of this paired design, not variability among individuals. (2 min)
+:::
+
+## Calculating the t-Statistic {#statistic}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="formula-panel"><p class="formula">t = <span class="frac"><span>3 − 0</span><span>0.4714045</span></span> ≈ 6.364</p><p class="formula">df = 9</p></div><p class="discussion">Why is t much larger than the independent-group statistic for the same mean difference?</p></div>
+~~~
+
+::: {.notes}
+Because the estimated SE differs. Preserve full numerical precision; the paired statistic is 6.363961030678928. (2 min)
+:::
+
+## Determining the P-value and Confidence Interval {#inference}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div data-pst-null><svg viewBox="0 0 900 190" role="img" aria-label="t distribution with both tails beyond the observed paired t statistic"></svg></div><p>Two-sided p = .000131; reject H₀ at α = .05.</p><p class="formula">95% CI: 3 ± 2.26216 × 0.4714</p><p>Mean change interval: [1.93, 4.07].</p></div>
+~~~
+
+::: {.notes}
+The full two-sided t tail probability is .0001307033933, including beyond plotted limits. Interval estimates mean change, not individual changes. It excludes zero but lies below the illustrative five-point mean threshold. (3 min)
+:::
+
+## Reporting the Result and Effect Size {#reporting}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><p>Ten students: before M = 50.00 (SD = 4.94), after M = 53.00 (SD = 5.31).</p><div class="formula-panel"><p>Mean change = 3.00 (SD of changes = 1.49), paired t(9) = 6.36, p &lt; .001, 95% CI [1.93, 4.07].</p></div><p class="formula">dᶻ = D̄/sᴰ ≈ 2.01</p><p class="subtle">Report the raw estimate and identify the standardizing denominator.</p><p class="discussion">What can we conclude about change, and what can we not conclude about the workshop?</p></div>
+~~~
+
+::: {.notes}
+An observed standardized change of 2.01 uses the change-score SD. It is not interchangeable with pooled-SD independent d. Do not infer causality from this pre–post result. (3 min)
+:::
+
+## The Same Estimated Difference, Three Study Designs {#three-designs}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Quantity</th><th scope="col">One-sample</th><th scope="col">Independent (Welch)</th><th scope="col">Paired</th></tr></thead><tbody><tr><th scope="row">Difference</th><td>3</td><td>3</td><td>3</td></tr><tr><th scope="row">SE</th><td>1.680</td><td>2.295</td><td>0.471</td></tr><tr><th scope="row">t</th><td>1.786</td><td>1.307</td><td>6.364</td></tr><tr><th scope="row">Two-sided p</th><td>.108</td><td>.208</td><td>.000131</td></tr></tbody></table></div><p class="discussion">What changed when the data structure changed?</p><p class="subtle">These are separate hypothetical designs with shared relevant marginal values. Never choose a design by its p-value.</p></div>
+~~~
+
+::: {.notes}
+The one-sample test uses a fixed reference of 50, independent comparison estimates both means, and paired analysis uses variability of differences. Same estimate, different uncertainty. (3 min)
+:::
+
+## Introducing Covariance {#covariance}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><p class="lead">Covariance describes how two variables vary together around their means.</p><div class="formula-panel"><p class="formula">sᴬᴮ = <span class="frac"><span>Σ(Aᵢ − Ā)(Bᵢ − B̄)</span><span>n − 1</span></span></p></div><p>Positive products accumulate when deviations tend to have the same sign; negative products accumulate when signs differ.</p><p class="subtle">Covariance is in product units; correlation rescales it to a unitless measure.</p></div>
+~~~
+
+::: {.notes}
+Preview correlation. For the aligned example sample covariance is 25.2222 score-squared units. Covariance is not evidence of causality or a measure of average change. (3 min)
+:::
+
+## Variance of Paired Differences {#variance}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="formula-panel"><p class="formula">sᴰ² = sᴬ² + sᴮ² − 2sᴬᴮ</p><p class="formula">sᴰ² = sᴬ² + sᴮ² − 2rsᴬsᴮ</p></div><p>Aligned example: 24.444 + 28.222 − 2(25.222) ≈ 2.222.</p><p class="discussion">Why does a positive covariance reduce the variance of the difference?</p></div>
+~~~
+
+::: {.notes}
+Use the sample covariance and variances with the same n−1 denominator. For independent means the cross-covariance term is zero. This identity is algebraic; it does not require normality. (3 min)
+:::
+
+## Positive, Negative, and Weak Relationships {#relationships}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Association</th><th scope="col">Consequence, holding SDs fixed</th></tr></thead><tbody><tr><th scope="row">Positive</th><td>Lower variance of differences</td></tr><tr><th scope="row">Zero covariance</th><td>Variance contributions add</td></tr><tr><th scope="row">Negative</th><td>Higher variance of differences</td></tr></tbody></table></div><p class="subtle">Correlation requires positive marginal SDs. A zero correlation does not imply independence in general.</p><p class="discussion">Does strong positive correlation imply the mean after score is higher?</p></div>
+~~~
+
+::: {.notes}
+No. Correlation reflects association, not average location. A paired design may be less precise than a corresponding independent design when covariance is negative. (2 min)
+:::
+
+## Interactive Pairing-Pattern Explorer {#pairing-explorer}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div data-pst-pattern class="pst-sim"><div class="pst-controls"><label for="pst-pattern">Hypothetical pairing</label><select id="pst-pattern"><option value="aligned" selected>Similar ranks</option><option value="reversed" >Reversed ranks</option></select><label for="pst-delta">Mean change: <output data-out="pst-delta">3</output></label><input id="pst-delta" type="range" min="-6" max="8" step="1" value="3"><label for="pst-alpha">Significance level</label><select id="pst-alpha"><option value="0.01" >.01</option><option value="0.05" selected>.05</option><option value="0.1" >.10</option></select><button type="button" data-reset>Reset</button><p class="subtle">Different fictional datasets; never rearrange real pairs.</p></div><div><svg viewBox="0 0 900 250" role="img" aria-label="Paired scatterplot and distribution of changes"></svg><div data-pattern-result class="pst-results" aria-live="polite"></div><p class="subtle" data-pattern-detail></p></div></div></div>
+~~~
+
+::: {.notes}
+Predict before switching ranks. Both marginal SDs and mean difference stay fixed at a given delta; correlation flips from +.9603 to −.9603, change SD from 1.491 to 10.154. Changing delta shifts all after values and differences by the same amount. Alpha changes CI and decision, not p. The same displayed data determine all results. (4 min)
+:::
+
+## Interactive Covariance and Precision Explorer {#precision-explorer}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div data-pst-precision class="pst-sim"><div class="pst-controls"><label for="pst-r">Before–after correlation: <output data-out="pst-r">0.6</output></label><input id="pst-r" type="range" min="-0.95" max="0.95" step="0.05" value="0.6"><label for="pst-sa">Before SD: <output data-out="pst-sa">10</output></label><input id="pst-sa" type="range" min="5" max="20" step="1" value="10"><label for="pst-sb">After SD: <output data-out="pst-sb">10</output></label><input id="pst-sb" type="range" min="5" max="20" step="1" value="10"><label for="pst-n">Independent pairs</label><select id="pst-n"><option value="10" >10</option><option value="25" selected>25</option><option value="50" >50</option><option value="100" >100</option></select><button type="button" data-reset>Reset</button></div><div><svg viewBox="0 0 900 230" role="img" aria-label="SD of paired differences as a function of correlation"></svg><div data-precision-result class="pst-results" aria-live="polite"></div><p class="subtle">Comparison SE assumes two independent groups of the same size and marginal SDs. These are hypothetical summary statistics.</p></div></div></div>
+~~~
+
+::: {.notes}
+Default r=.6, SDs 10, n25 gives change SD sqrt80=8.944, SE1.789. At r=0 paired and independent SEs agree numerically, but df differ. Negative correlation can increase the paired SE. n controls SE, not SD of individual differences. Avoid degenerate r=1 with equal SD. (3 min)
+:::
+
+## Where Things Go Wrong: Ignoring Dependence {#dependence}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Misstep</th><th scope="col">Better practice</th></tr></thead><tbody><tr><th scope="row">Analyze 20 scores as independent</th><td>Analyze the 10 linked differences.</td></tr><tr><th scope="row">Choose pairing by matching similar ranks</th><td>Preserve actual study-design links.</td></tr><tr><th scope="row">Check normality of both marginal distributions only</th><td>Inspect differences and independence across pairs.</td></tr><tr><th scope="row">Assume pairing guarantees precision</th><td>Consider covariance and measurement quality.</td></tr></tbody></table></div></div>
+~~~
+
+::: {.notes}
+Classical paired t is exact for independent normally distributed differences. A large sample may help approximate inference but does not fix informative missingness or dependence across pairs. (2 min)
+:::
+
+## Comparing Performance Within Individuals {#interfaces}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><p>Same users complete tasks on both software interfaces. Define D = time on B − time on A; negative is faster on B.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Summary of changes</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Independent users</th><td>20</td></tr><tr><th scope="row">Mean change</th><td>−4 seconds</td></tr><tr><th scope="row">SD of changes</th><td>6 seconds</td></tr><tr><th scope="row">Estimated SE</th><td>1.342 seconds</td></tr></tbody></table></div><p>Paired t(19) ≈ −2.98; 95% CI [−6.81, −1.19] seconds.</p><p class="discussion">Why might within-user comparisons be more precise?</p></div>
+~~~
+
+::: {.notes}
+Fictional repeated-measures example. Stable user differences may cancel. The reported interval is based on sD=6, n20; it does not compare independent groups. (3 min)
+:::
+
+## Order Effects and Measurement Conditions {#order}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><ul class="compact-list"><li>Practice can improve performance on the second interface.</li><li>Fatigue can reduce performance on the second task.</li><li>Carryover from the first condition may affect the second.</li><li>Randomized or counterbalanced order can help address order effects.</li></ul><p class="discussion">How would you separate interface effects from measurement-order effects?</p></div>
+~~~
+
+::: {.notes}
+Paired analysis accounts for within-person dependence, not confounding by order. A crossover design may require period/carryover analyses beyond the introductory paired test. (2 min)
+:::
+
+## Professional Practice {#professional .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="divider-body"><p class="dark-copy">Employee development and competency assessment</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to the applied context.
+:::
+
+## Measuring Employee Performance Before and After Training {#employee}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Summary</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Complete employee pairs</th><td>25</td></tr><tr><th scope="row">Mean competency change</th><td>4 points</td></tr><tr><th scope="row">SD of individual changes</th><td>8 points</td></tr><tr><th scope="row">Estimated SE</th><td>1.60 points</td></tr></tbody></table></div><p class="discussion">The comparison is now within employees, rather than between separate training groups.</p></div>
+~~~
+
+::: {.notes}
+Synthetic data. Contrast with the independent training evaluation in which groups of 25 each yielded SE2.828. These are different hypothetical designs, not interchangeable analyses. (2 min)
+:::
+
+## Magnitude and Consistency of Improvement {#employee-result}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="formula-panel"><p>Mean change = 4; paired t(24) = 2.50, p = .020.</p><p>95% CI for mean change [0.70, 7.30].</p></div><p class="formula">dᶻ = 4/8 = 0.50</p><p class="discussion">Does the interval establish that average improvement exceeds the four-point target?</p></div>
+~~~
+
+::: {.notes}
+No. Four is the point estimate; the interval spans values smaller and larger than four. A meaningful threshold is distinct from a test against zero. (2 min)
+:::
+
+## Where Things Go Wrong: Attributing Change to Training {#employee-misuse}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><ul class="compact-list"><li>Other organizational changes may affect employees.</li><li>Practice, measurement changes, and selective follow-up can influence scores.</li><li>A paired test does not establish what would have happened without training.</li></ul><p class="discussion">What comparison or design would strengthen a causal conclusion?</p></div>
+~~~
+
+::: {.notes}
+Discuss control groups, randomized timing or assignment, common measurement, and attrition. Do not attribute all observed change to training. (2 min)
+:::
+
+## Clinical Practice {#clinical .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="divider-body"><p class="dark-copy">Individual treatment response and clinical interpretation</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to the applied context.
+:::
+
+## Measuring Change Within Clients {#client}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><p>Each client has a baseline and follow-up outcome score. Define improvement so positive values represent better outcomes.</p><ul class="compact-list"><li>Inspect individual changes as well as their average.</li><li>Use independent clients as the sampling units.</li><li>Distinguish average change from an individual clinically meaningful change.</li></ul><p class="discussion">Can an average improvement conceal clients who worsened?</p></div>
+~~~
+
+::: {.notes}
+Retain fictional examples. Outcome coding must be explicit; if raw symptom scores decrease with improvement, use baseline minus follow-up when defining improvement. (2 min)
+:::
+
+## Average Improvement Versus Individual Treatment Response {#heterogeneity}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div data-pst-clinical><svg viewBox="0 0 900 255" role="img" aria-label="Two sets of individual changes with mean six but different spreads"></svg></div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Change pattern</th><th scope="col">Mean</th><th scope="col">SD of change</th><th scope="col">Worsened</th></tr></thead><tbody><tr><th scope="row">Consistent</th><td>6.00</td><td>1.94</td><td>0 of 10</td></tr><tr><th scope="row">Highly variable</th><td>6.00</td><td>11.76</td><td>3 of 10</td></tr></tbody></table></div><p class="subtle">Fictional changes. Negative = worsening; five is illustrative, not an individual clinical standard.</p><p class="discussion">What is lost when we report only the mean?</p></div>
+~~~
+
+::: {.notes}
+Both arrays sum to 60; the second includes three negative changes. Use the data-driven plot and summary. Discuss variability, distribution and follow-up of individuals, not clinical advice. (2 min)
+:::
+
+## Where Things Go Wrong: Pre–Post Clinical Outcomes {#clinical-misuse}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><ul class="compact-list"><li>Natural recovery and concurrent care may contribute to change.</li><li>Regression to the mean may matter when clients enter with unusually high symptom scores.</li><li>Attrition can hide unfavorable outcomes.</li><li>A population mean interval is not an individual response interval.</li></ul><p class="discussion">What evidence is needed to distinguish observed change from a treatment effect?</p></div>
+~~~
+
+::: {.notes}
+A credible comparison design, valid measures, missing-data evaluation, and context are necessary. Five-point meaningful mean threshold remains hypothetical. (2 min)
+:::
+
+## Research Practice {#research .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="divider-body"><p class="dark-copy">Design, planning, and transparent reporting</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to the applied context.
+:::
+
+## Designing Repeated-Measures and Matched-Pair Studies {#research-design}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><ul class="compact-list"><li>Define the pair, measurement occasions and target contrast.</li><li>Plan consistent measurement and justified pairing.</li><li>Consider practice, order, carryover, clustering and missing follow-up.</li><li>Prespecify the analysis and relevant assumptions.</li></ul><p class="discussion">Matching is a design feature, not a post-hoc way to reduce p-values.</p></div>
+~~~
+
+::: {.notes}
+Different matched designs may need specialized analyses. Independent differences are assumed here; randomization and matching serve distinct purposes. (2 min)
+:::
+
+## Effect Size, Precision, and Sample-Size Planning {#effect-planning}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="formula-panel"><p class="formula">dᶻ = D̄/sᴰ</p><p class="formula">SÊ = sᴰ/√n</p></div><p>For prospective planning, specify a meaningful true mean change and plausible SD of change.</p><p class="subtle">A high positive correlation may reduce change variance; uncertain correlations motivate sensitivity calculations.</p><p class="discussion">Why is dᶻ not automatically comparable with independent-groups pooled-SD d?</p></div>
+~~~
+
+::: {.notes}
+Different denominators represent different variability. A paired t-test planning calculation typically uses a noncentral t model for independent normal differences. Do not reuse a two-group or known-SD formula without qualification. (2 min)
+:::
+
+## Missing Pairs, Attrition, and Reproducible Reporting {#missing}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Report</th><th scope="col">Include</th></tr></thead><tbody><tr><th scope="row">Design</th><td>Pair IDs, occasions and independent units</td></tr><tr><th scope="row">Completeness</th><td>Eligible participants, complete pairs, missing follow-up</td></tr><tr><th scope="row">Descriptives</th><td>Marginal means/SDs, mean and SD of differences</td></tr><tr><th scope="row">Inference</th><td>Paired t(df), p, CI, raw change and dᶻ</td></tr><tr><th scope="row">Limitations</th><td>Assumptions, attrition, causal scope</td></tr></tbody></table></div><p class="subtle">A complete-pair estimate may not represent all enrolled participants.</p></div>
+~~~
+
+::: {.notes}
+Investigate missingness and explain the analysis population. Do not impute arbitrary follow-up values. More advanced missing-data models require justified assumptions. (2 min)
+:::
+
+## Modeling Individual Differences {#model}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="formula-panel"><p class="formula">Dᵢ = β₀ + εᵢ</p><p class="formula">β̂₀ = D̄ = 3</p></div><div data-pst-model><svg viewBox="0 0 900 175" role="img" aria-label="Change scores and fitted mean-change model"></svg></div><p class="subtle">The intercept test β₀ = 0 is the paired t-test.</p></div>
+~~~
+
+::: {.notes}
+This is precisely a one-sample mean model applied to differences. Residuals are individual changes minus mean change; residual SS=20, df9, residual SD1.491. (2 min)
+:::
+
+## Participant Effects and Repeated-Measures Models {#extension}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div class="formula-panel"><p class="formula">Yᵢⱼ = β₀ + β₁Postⱼ + uᵢ + εᵢⱼ</p></div><ul class="compact-list"><li>Participant effect uᵢ represents stable between-person variation.</li><li>Within-person subtraction cancels a shared additive participant effect.</li><li>More occasions, incomplete measurements and complex dependence may require more advanced models.</li></ul><p class="subtle">Conceptual preview, not a mixed-effects modeling procedure.</p></div>
+~~~
+
+::: {.notes}
+For two occasions under a simple additive participant-effect model, differencing cancels the shared effect. Do not assert equivalence to every repeated-measures or mixed-effects model. (1 min)
+:::
+
+## Check Your Understanding and Apply {#knowledge-check}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><div data-question-set><div class="quiz-actions"><button type="button" data-qprev>Previous question</button><span data-qcount>1 / 5</span><button type="button" data-qnext>Next question</button></div><div data-qpage="0" ><div class="question" data-question data-answer="1" data-explanation="Each participant supplies one linked difference, so n=8 and df=7."><p>Eight participants have before and after stress scores. How many independent pairs enter the ordinary paired t-test?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="pst-0" value="0">16</label><label><input type="radio" name="pst-0" value="1">8</label><label><input type="radio" name="pst-0" value="2">7</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="1" hidden><div class="question" data-question data-answer="0" data-explanation="The changes sum to −24; divide by eight. Negative change means lower stress in this coding."><p>After-minus-before stress changes are −2, −4, −3, −5, −1, −2, −3, −4. What is the mean change?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="pst-1" value="0">−3</label><label><input type="radio" name="pst-1" value="1">3</label><label><input type="radio" name="pst-1" value="2">−24</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="2" hidden><div class="question" data-question data-answer="2" data-explanation="The paired t-test is a one-sample test on differences. SE=sD/√8."><p>What variability is used in the paired standard error?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="pst-2" value="0">Difference of the marginal SDs</label><label><input type="radio" name="pst-2" value="1">Pooled marginal SD</label><label><input type="radio" name="pst-2" value="2">Sample SD of the eight individual changes</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="3" hidden><div class="question" data-question data-answer="0" data-explanation="The covariance term is subtracted in Var(B−A). Mean change and correlation are distinct."><p>Holding marginal SDs and mean change fixed, what happens when before–after correlation becomes more positive?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="pst-3" value="0">SD of differences generally decreases</label><label><input type="radio" name="pst-3" value="1">Mean change must become positive</label><label><input type="radio" name="pst-3" value="2">Number of pairs doubles</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="4" hidden><div class="question" data-question data-answer="1" data-explanation="A paired comparison quantifies mean change and its uncertainty, not individual effects or causation by itself."><p>A paired test detects a statistically significant stress reduction. What is warranted?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="pst-4" value="0">Every participant benefited</label><label><input type="radio" name="pst-4" value="1">Evidence about mean change under the model; causal interpretation requires appropriate design</label><label><input type="radio" name="pst-4" value="2">The intervention necessarily caused the change</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div></div></div>
+~~~
+
+::: {.notes}
+Use the eight synthetic differences for transfer: mean −3, SD √(12/7)≈1.3093, SE≈.463, t≈−6.481, df7. Have students construct the 95% interval and report assumptions. Additional questions can be independent practice. (3 min)
+:::
+
+## Key Takeaways {#takeaways}
+
+~~~{=html}
+<div class="lecture-content pstlecture"><ul class="compact-list"><li>Choose the design from how observations were collected.</li><li>A paired test analyzes one difference per independent pair.</li><li>Covariance changes the variability and precision of differences.</li><li>Report mean change, interval, effect size and individual response context.</li><li>Mean change is not automatically causal evidence.</li></ul><p class="discussion">Next topic: Analysis of Variance.</p></div>
+~~~
+
+::: {.notes}
+Return to the three t-test designs. Preview within- and between-group variability and models with more than two means. (1 min)
+:::

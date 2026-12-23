@@ -1,0 +1,458 @@
+---
+pagetitle: "Analysis of Variance (ANOVA)"
+format:
+  revealjs:
+    include-after-body:
+      - include-components.html
+      - include-anova.html
+---
+
+## Analysis of Variance (ANOVA) {#title .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="title-body"><p class="dark-copy course-title">Elementary Statistics for Psychology</p><h1>Analysis of Variance<br>(ANOVA)</h1><div class="dark-rule"></div><p class="dark-copy">Fred J. Pasquarella, M.A.</p><p class="dark-copy title-topic">Comparing Means and Statistical Models</p></div></div>
+~~~
+
+::: {.notes}
+Frame one-way ANOVA as comparing nested mean models, extending the binary predictor example. (1 min)
+:::
+
+## Learning Goals {#learning-goals}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><ul class="compact-list"><li>Explain the omnibus hypothesis and limits of unadjusted multiple tests.</li><li>Partition total variation into between- and within-group components.</li><li>Calculate and interpret the ANOVA table, F and effect size.</li><li>Evaluate assumptions and follow-up comparisons.</li><li>Connect ANOVA to regression and substantive interpretation.</li></ul></div>
+~~~
+
+::: {.notes}
+Focus on classical independent-groups one-way ANOVA; alternative designs are previews. (1 min)
+:::
+
+## Comparing Multiple Population Means {#problem}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><p>A fictional study compares three learning strategies using independent students' attention scores.</p><p class="discussion">Do separate group means predict scores better than one overall mean? Is the improvement larger than expected under the equal-means null?</p></div>
+~~~
+
+::: {.notes}
+Extend study skills to a new synthetic three-group design. Adding parameters reduces sample residual SS, but does not necessarily improve population prediction or establish causation. (3 min)
+:::
+
+## Limitations of Multiple Unadjusted t-Tests {#multiple-tests}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><p class="formula">Number of pairs = k(k − 1)/2</p><ul class="compact-list"><li>Three groups produce three pairs; five groups produce ten.</li><li>Each test creates another opportunity for false rejection.</li><li>Comparisons sharing groups are generally dependent.</li><li>An omnibus test addresses a single global equal-means question.</li></ul><p class="discussion">Does omnibus significance justify unadjusted pairwise claims?</p></div>
+~~~
+
+::: {.notes}
+No. Recall the multiple-testing lecture; the independent-tests formula is not generally exact for pairwise tests. Introduce planned comparisons and error control. (2 min)
+:::
+
+## The Omnibus Hypothesis {#hypotheses}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="formula-panel"><p class="formula">H₀: μᴬ = μᴮ = μᶜ</p><p class="formula">H₁: Not all population means are equal</p></div><p class="discussion">Does rejecting H₀ tell us which pair differs?</p></div>
+~~~
+
+::: {.notes}
+No. The alternative includes many possible patterns; at least one pair differs. ANOVA tests mean equality, not equality of variances. (2 min)
+:::
+
+## Revisiting the Overall Mean Model {#overall}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="formula-panel"><p class="formula">Yᵢ = β₀ + εᵢ</p><p class="formula">Ŷᵢ = grand mean</p></div><p>Every observation receives the same prediction; residuals are deviations from the grand mean.</p><p class="discussion">What changes if we fit one mean per group?</p></div>
+~~~
+
+::: {.notes}
+The intercept-only model minimizes squared residuals among constant predictions. Weight group means by group sizes. (2 min)
+:::
+
+## Fitting Separate Group Means {#group-model}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div data-anv-model class="anv-sim"><div class="anv-controls"><label for="model-type">Fitted model</label><select id="model-type"><option value="overall" >Overall mean</option><option value="groups" selected>Separate group means</option></select><label for="model-gap">Adjacent mean gap: <output data-out="model-gap">4</output></label><input id="model-gap" type="range" min="0" max="12" step="1" value="4"><label for="model-spread">Within-group spread: <output data-out="model-spread">1</output></label><input id="model-spread" type="range" min="0.5" max="3" step="0.5" value="1"><button type="button" data-reset>Reset</button></div><div><svg viewBox="0 0 900 250" role="img" aria-label="Scores and residuals under selected model"></svg><div data-model-result class="anv-results" aria-live="polite"></div><div data-model-bar></div></div></div></div>
+~~~
+
+::: {.notes}
+Switch models with the same data; interpret dashed residuals. Change gap and spread separately. More parameters reduce or preserve training SSE; the F test addresses the improvement relative to residual variability. (3 min)
+:::
+
+## Within-Group Variation {#within}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="formula-panel"><p class="formula">SSwithin = Σⱼ Σᵢ (xᵢⱼ − x̄ⱼ)²</p></div><p>Residuals from group means describe variation not accounted for by group membership.</p><p class="discussion">Can groups have different averages but similar within-group spread?</p></div>
+~~~
+
+::: {.notes}
+Each observation is compared with its own group mean. Units are squared score units. Residual variation need not be random measurement noise alone. (2 min)
+:::
+
+## Between-Group Variation {#between}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="formula-panel"><p class="formula">SSbetween = Σⱼ nⱼ(x̄ⱼ − grand mean)²</p></div><p>This equals the reduction in residual sum of squares when replacing the grand mean with group means.</p><p class="discussion">Why does group size matter?</p></div>
+~~~
+
+::: {.notes}
+Each mean represents n_j observations. The weighted identity works for unequal group sizes as well. (2 min)
+:::
+
+## Partitioning Total Variation {#partition}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="formula-panel"><p class="formula">SStotal = SSbetween + SSwithin</p></div><div data-anv-partition></div><p class="discussion">What proportion of variation is accounted for by group membership?</p></div>
+~~~
+
+::: {.notes}
+Default total 412, between 256, within 156. This least-squares identity is not itself a distributional assumption or a causal statement. (2 min)
+:::
+
+## Examining the Observed Data {#data}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div data-anv-static><svg viewBox="0 0 900 240" role="img" aria-label="Synthetic attention scores in three groups"></svg></div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody><tr><th scope="row">42, 43, 45, 46</th><td>46, 47, 49, 50</td><td>50, 51, 53, 54</td></tr><tr><th scope="row">47, 49, 50, 46</th><td>51, 53, 54, 50</td><td>55, 57, 58, 54</td></tr></tbody></table></div><p class="subtle">Eight observations per group; identical residual patterns for illustration.</p></div>
+~~~
+
+::: {.notes}
+Existing ANOVA interactive lesson, gap4 spread1. Deterministic synthetic data illustrate calculations, not actual experimental evidence. (2 min)
+:::
+
+## Group Means and the Grand Mean {#means}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Statistic</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead><tbody><tr><th scope="row">n</th><td>8</td><td>8</td><td>8</td></tr><tr><th scope="row">Mean</th><td>46</td><td>50</td><td>54</td></tr><tr><th scope="row">Sample SD</th><td>2.726</td><td>2.726</td><td>2.726</td></tr></tbody></table></div><p class="formula">Grand mean = (8×46 + 8×50 + 8×54)/24 = 50</p></div>
+~~~
+
+::: {.notes}
+The unweighted mean of group means works here only because n is equal. Per-group variance=52/7. (2 min)
+:::
+
+## Total Sum of Squares {#ss-total}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><p>Compare every observed score with 50, the grand mean.</p><div class="formula-panel"><p class="formula">SStotal = Σ(x − 50)² = 412</p></div><p class="discussion">Which model has this residual sum of squares?</p></div>
+~~~
+
+::: {.notes}
+First A score 42 contributes 64. All 24 deviations squared sum to 412. This is the reduced intercept-only model SSE. (2 min)
+:::
+
+## Within-Group Sum of Squares {#ss-within}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Group</th><th scope="col">Residual SS</th></tr></thead><tbody><tr><th scope="row">A</th><td>52</td></tr><tr><th scope="row">B</th><td>52</td></tr><tr><th scope="row">C</th><td>52</td></tr><tr><th scope="row">Total within</th><td>156</td></tr></tbody></table></div><p class="formula">SSwithin = 156</p><p class="discussion">Which model has this residual sum of squares?</p></div>
+~~~
+
+::: {.notes}
+First A observation contributes (42−46)^2=16. All groups share residual pattern [−4,−3,−1,0,1,3,4,0]. Full model SSE=156. (2 min)
+:::
+
+## Between-Group Sum of Squares {#ss-between}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="formula-panel"><p class="formula">SSbetween = 8(46−50)² + 8(50−50)² + 8(54−50)²</p><p class="formula">= 128 + 0 + 128 = 256</p></div><p class="discussion">Check: 412 − 156 = 256.</p></div>
+~~~
+
+::: {.notes}
+Group B contributes zero because its mean equals the grand mean. This is the improvement in model fit. (2 min)
+:::
+
+## Degrees of Freedom {#df}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Source</th><th scope="col">Degrees of freedom</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">Total</th><td>N − 1</td><td>23</td></tr><tr><th scope="row">Between</th><td>k − 1</td><td>2</td></tr><tr><th scope="row">Within</th><td>N − k</td><td>21</td></tr></tbody></table></div><p class="formula">23 = 2 + 21</p></div>
+~~~
+
+::: {.notes}
+Each fitted group mean consumes one df. Full model estimates three means, reduced model one. Between df counts the additional parameters. (2 min)
+:::
+
+## Calculating Mean Squares {#mean-squares}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="formula-panel"><p class="formula">MSbetween = 256/2 = 128</p><p class="formula">MSwithin = 156/21 ≈ 7.43</p></div><p class="subtle">Mean squares scale sums of squares by their respective degrees of freedom.</p></div>
+~~~
+
+::: {.notes}
+Under the classical null both mean squares estimate common error variance. The F ratio's expectation need not equal one exactly. (2 min)
+:::
+
+## Constructing the F-Statistic {#f-statistic}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="formula-panel"><p class="formula">F = MSbetween / MSwithin</p><p class="formula">= 128 / 7.42857 ≈ 17.231</p></div><p class="discussion">Why compare improvement per additional parameter with residual variation per residual degree of freedom?</p></div>
+~~~
+
+::: {.notes}
+Under classical normal independent common-variance errors, the scaled numerator and denominator chi-square variables are independent under H0. Larger F supports the alternative. (2 min)
+:::
+
+## The F-Distribution and P-value {#f-distribution}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div data-anv-f><svg viewBox="0 0 900 225" role="img" aria-label="F distribution and upper tail"></svg></div><p class="formula">p = P(F₂,₂₁ ≥ 17.231) ≈ .0000373</p><p class="subtle">Right-tail probability; the shaded area is very small.</p></div>
+~~~
+
+::: {.notes}
+The 95th percentile is 3.4668. Tail includes probability beyond display. F is nonnegative; p is not the probability all means are equal. (2 min)
+:::
+
+## Completing and Interpreting the ANOVA Table {#anova-table}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Source</th><th scope="col">SS</th><th scope="col">df</th><th scope="col">MS</th><th scope="col">F</th></tr></thead><tbody><tr><th scope="row">Between</th><td>256</td><td>2</td><td>128.00</td><td>17.231</td></tr><tr><th scope="row">Within</th><td>156</td><td>21</td><td>7.429</td><td>—</td></tr><tr><th scope="row">Total</th><td>412</td><td>23</td><td>—</td><td>—</td></tr></tbody></table></div><div class="formula-panel"><p>F(2, 21) = 17.23, p &lt; .001; evidence against equality of all population means.</p></div><p class="discussion">Which groups differ?</p></div>
+~~~
+
+::: {.notes}
+The omnibus test alone cannot identify the pairs. Exact p=.0000372724. Report group means, uncertainty, effect size and assumptions. (2 min)
+:::
+
+## Interactive ANOVA Explorer {#explorer}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div data-anv-explorer class="anv-sim"><div class="anv-controls"><label for="anova-gap">Adjacent mean gap: <output data-out="anova-gap">4</output></label><input id="anova-gap" type="range" min="0" max="12" step="1" value="4"><label for="anova-spread">Within-group spread: <output data-out="anova-spread">1</output></label><input id="anova-spread" type="range" min="0.5" max="3" step="0.5" value="1"><label for="anova-alpha">Significance level</label><select id="anova-alpha"><option value="0.01" >.01</option><option value="0.05" selected>.05</option><option value="0.1" >.10</option></select><button type="button" data-reset>Reset</button></div><div><svg viewBox="0 0 900 175" role="img" aria-label="Three groups with adjustable mean separation and spread"></svg><div data-anova-table></div><div data-anova-result class="anv-results" aria-live="polite"></div><p class="subtle" data-anova-decision></p></div></div></div>
+~~~
+
+::: {.notes}
+Set gap0: F=0, p=1. Compare spread .5 and3 at gap4. Change alpha; F, p and effect sizes do not change. Deterministic teaching data. (4 min)
+:::
+
+## Between-Group Differences and F {#gap}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><p>Hold within-group spread fixed at 1.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Adjacent mean gap</th><th scope="col">Between SS</th><th scope="col">Within SS</th><th scope="col">F</th></tr></thead><tbody><tr><th scope="row">0</th><td>0</td><td>156</td><td>0</td></tr><tr><th scope="row">2</th><td>64</td><td>156</td><td>4.308</td></tr><tr><th scope="row">4</th><td>256</td><td>156</td><td>17.231</td></tr><tr><th scope="row">8</th><td>1024</td><td>156</td><td>68.923</td></tr></tbody></table></div><p class="discussion">Why does doubling the gap quadruple between-group SS?</p></div>
+~~~
+
+::: {.notes}
+Means 50−gap,50,50+gap. The numerator changes, denominator fixed. This quadratic relation is for this specific pattern. (3 min)
+:::
+
+## Within-Group Variability and F {#spread}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><p>Hold group means fixed at 46, 50, 54.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Spread multiplier</th><th scope="col">Between SS</th><th scope="col">Within SS</th><th scope="col">F</th></tr></thead><tbody><tr><th scope="row">0.5</th><td>256</td><td>39</td><td>68.923</td></tr><tr><th scope="row">1</th><td>256</td><td>156</td><td>17.231</td></tr><tr><th scope="row">2</th><td>256</td><td>624</td><td>4.308</td></tr><tr><th scope="row">3</th><td>256</td><td>1404</td><td>1.915</td></tr></tbody></table></div><p class="discussion">The same mean differences can provide different statistical evidence.</p></div>
+~~~
+
+::: {.notes}
+Multiplying residual deviations by s multiplies SS by s squared. Larger spread decreases F and eta squared at fixed design. (3 min)
+:::
+
+## Eta Squared and Omega Squared {#effect-size}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="formula-panel"><p class="formula">η² = SSbetween / SStotal ≈ .621</p><p class="formula">ω² = (SSbetween − (k−1)MSwithin) / (SStotal + MSwithin) ≈ .575</p></div><p class="subtle">Eta squared is observed R². Omega squared adjusts for finite-sample bias under the classical model.</p><p class="discussion">Does explained variation establish causation?</p></div>
+~~~
+
+::: {.notes}
+No. Negative untruncated omega estimates can arise and do not imply negative population explained variance. Raw differences and intervals remain important. (3 min)
+:::
+
+## Classical ANOVA Assumptions {#assumptions}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><ul class="compact-list"><li>Independent sampling units and relevant quantitative outcome.</li><li>Normal within-group errors for exact classical inference.</li><li>Equal population error variances.</li><li>Appropriate measurement, sampling and study design.</li></ul><p class="discussion">Can larger samples repair clustering or selection bias?</p></div>
+~~~
+
+::: {.notes}
+Diagnostics help assess shape and spread but cannot establish independence. Larger samples can improve robustness to nonnormality; they do not fix design. (2 min)
+:::
+
+## Unequal Variances and Alternative Methods {#alternatives}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Situation</th><th scope="col">Possible approach</th></tr></thead><tbody><tr><th scope="row">Unequal variances</th><td>Welch ANOVA; heteroscedastic follow-ups</td></tr><tr><th scope="row">Repeated observations</th><td>Repeated-measures or mixed-effects models</td></tr><tr><th scope="row">Clusters</th><td>Design-aware or multilevel analysis</td></tr><tr><th scope="row">Severe distribution concerns</th><td>Justified robust, rank or resampling method</td></tr></tbody></table></div><p class="subtle">Choose a method based on design and estimand, not a preferred p-value.</p></div>
+~~~
+
+::: {.notes}
+Welch ANOVA extends Welch t. Games–Howell is one unequal-variance pairwise option. Rank procedures do not generally test equality of means. (2 min)
+:::
+
+## Follow-Up Comparisons and Multiple Testing {#followups}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div data-anv-follow class="anv-sim"><div class="anv-controls"><label for="follow-gap">Adjacent mean gap: <output data-out="follow-gap">3</output></label><input id="follow-gap" type="range" min="0" max="12" step="1" value="3"><label for="follow-spread">Within-group spread: <output data-out="follow-spread">1</output></label><input id="follow-spread" type="range" min="0.5" max="3" step="0.5" value="1"><label for="follow-adjust">Pairwise inference</label><select id="follow-adjust"><option value="none" >Unadjusted</option><option value="bonf" selected>Bonferroni adjusted</option></select><button type="button" data-reset>Reset</button></div><div><div data-follow-global class="anv-results" aria-live="polite"></div><div data-follow-table aria-live="polite"></div><p class="subtle">Pooled ANOVA error variance. Two-sided contrasts; intervals match the selected error rate.</p></div></div></div>
+~~~
+
+::: {.notes}
+Default means47,50,53, F≈9.69, p=.00104. Raw adjacent p=.03903; adjusted .11708. Outer p=.000248; adjusted .000744. Bonferroni controls familywise error via alpha/3, regardless of dependence. Tukey is another classical all-pairs procedure. Planned contrasts need not universally await omnibus significance. (3 min)
+:::
+
+## Comparing Three Products or Services {#interfaces}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><p>Fictional software experiment: independent users assigned to three interfaces. Lower time is better.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Interface</th><th scope="col">n</th><th scope="col">Mean seconds</th><th scope="col">SD</th></tr></thead><tbody><tr><th scope="row">A</th><td>20</td><td>30</td><td>7</td></tr><tr><th scope="row">B</th><td>20</td><td>26</td><td>7</td></tr><tr><th scope="row">C</th><td>20</td><td>25</td><td>7</td></tr></tbody></table></div><div class="formula-panel"><p>F(2, 57) = 2.86, p = .066; η² = .091.</p></div></div>
+~~~
+
+::: {.notes}
+Synthetic summaries; SSB280, SSW2793. Non-rejection does not prove equivalent usability. (3 min)
+:::
+
+## From an Omnibus Result to a Practical Decision {#practical}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><ul class="compact-list"><li>Inspect contrasts and their uncertainty.</li><li>Consider errors, accessibility and satisfaction.</li><li>Use planned or adjusted comparisons.</li><li>Non-rejection does not establish equivalence.</li></ul><p class="discussion">Would a five-second estimated difference matter? What else would you need?</p></div>
+~~~
+
+::: {.notes}
+Discuss costs and other outcomes; individual preferences are not group means. Equivalence requires an appropriate design and margin. (2 min)
+:::
+
+## Professional Practice {#professional .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="divider-body"><p class="dark-copy">Comparing service quality across programs</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to professional application.
+:::
+
+## Comparing Outcomes Across Programs {#programs}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><p>Fictional service quality scores across three programs.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Program</th><th scope="col">n</th><th scope="col">Mean</th><th scope="col">SD</th></tr></thead><tbody><tr><th scope="row">A</th><td>25</td><td>72</td><td>12</td></tr><tr><th scope="row">B</th><td>25</td><td>76</td><td>12</td></tr><tr><th scope="row">C</th><td>25</td><td>80</td><td>12</td></tr></tbody></table></div><p class="discussion">Does a higher observed mean establish better performance?</p></div>
+~~~
+
+::: {.notes}
+Illustrative independent-client model; actual clients may cluster within teams or programs. Consider case mix, measures and follow-up. (2 min)
+:::
+
+## Between-Program and Within-Program Variation {#program-result}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="formula-panel"><p>SS between = 800; SS within = 10,368.</p><p>F(2,72) = 2.78, p = .069; η² ≈ .072.</p></div><p class="discussion">An eight-point difference between the extreme means can coexist with substantial individual variability.</p></div>
+~~~
+
+::: {.notes}
+Interpret magnitude and uncertainty together. Non-rejection is not equal performance. (2 min)
+:::
+
+## Where Things Go Wrong: Program Rankings {#program-rankings}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><ul class="compact-list"><li>Client needs and case mix may differ.</li><li>Measurement and follow-up rates may differ.</li><li>Clients may share staff or environments.</li><li>Unadjusted means do not establish effectiveness.</li></ul><p class="discussion">How might risk adjustment or multilevel analysis help?</p></div>
+~~~
+
+::: {.notes}
+Conceptual preview only. Adjustment requires justified covariates and estimands; it is not an automatic causal remedy. Multilevel models can represent clustering and partial pooling. (2 min)
+:::
+
+## Clinical Practice {#clinical .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="divider-body"><p class="dark-copy">Treatment approaches and meaningful differences</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to clinical application.
+:::
+
+## Comparing Average Treatment Improvement {#treatments}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Treatment</th><th scope="col">n</th><th scope="col">Mean improvement</th><th scope="col">SD</th></tr></thead><tbody><tr><th scope="row">A</th><td>100</td><td>3</td><td>10</td></tr><tr><th scope="row">B</th><td>100</td><td>6</td><td>10</td></tr><tr><th scope="row">C</th><td>100</td><td>8</td><td>10</td></tr></tbody></table></div><div class="formula-panel"><p>F(2,297) = 6.33, p = .0020; η² ≈ .041.</p></div><p class="subtle">Hypothetical independent participants; one change score per person.</p></div>
+~~~
+
+::: {.notes}
+SSB1266.6667, SSW29700. Design and missing outcomes determine causal scope. (2 min)
+:::
+
+## Statistical Versus Meaningful Clinical Differences {#meaningful}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div data-anv-clinical><svg viewBox="0 0 900 170" role="img" aria-label="Three treatment mean differences and Bonferroni intervals"></svg></div><p>Largest estimated contrast C − A = 5 points; hypothetical meaningful between-treatment difference = 5 points.</p><p class="discussion">Does evidence of some mean differences establish a difference exceeding five?</p></div>
+~~~
+
+::: {.notes}
+Show Bonferroni familywise 95% intervals using df297 and MSE100. C−A interval crosses 5. Five is a hypothetical mean contrast, not a validated individual clinical cutoff. (2 min)
+:::
+
+## Where Things Go Wrong: Treatment Rankings {#clinical-rank}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><ul class="compact-list"><li>Highest observed mean may reflect sampling variability.</li><li>Individual improvement and worsening may be heterogeneous.</li><li>Clinical decisions require magnitude, uncertainty, harms and context.</li><li>Assignment, adherence and attrition affect causal interpretation.</li></ul><p class="discussion">What evidence beyond the omnibus p-value is needed?</p></div>
+~~~
+
+::: {.notes}
+Return to individual response heterogeneity. The omnibus test is not a ranking procedure. (2 min)
+:::
+
+## Research Practice {#research .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="divider-body"><p class="dark-copy">Planning, contrasts and reproducible reporting</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to research application.
+:::
+
+## Planning Multi-Group Research {#planning}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><ul class="compact-list"><li>Define target groups, estimand and independent units.</li><li>Identify meaningful contrasts and plausible residual variability.</li><li>Plan allocation and sample size for intended tests.</li><li>Prespecify multiplicity and missing-data handling.</li></ul><p class="discussion">Does omnibus power guarantee power for each pairwise comparison?</p></div>
+~~~
+
+::: {.notes}
+No. Omnibus power depends on full mean pattern, variance and allocation. Contrast-specific planning is often needed. Do not reuse the one-sample z planner. (2 min)
+:::
+
+## Planned Contrasts Versus Exploratory Follow-Ups {#contrasts}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="formula-panel"><p class="formula">Example contrast: C − (A+B)/2</p></div><ul class="compact-list"><li>A planned contrast addresses a substantive question specified before analysis.</li><li>Exploratory comparisons investigate a pattern; report the family and error control.</li><li>A significant omnibus test is not universally required for planned contrasts.</li></ul></div>
+~~~
+
+::: {.notes}
+Weights [−.5,−.5,1] sum to zero. Choose error control appropriate to the claims; do not change the family after examining results. (2 min)
+:::
+
+## Transparent and Reproducible ANOVA Reporting {#report}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Component</th><th scope="col">Include</th></tr></thead><tbody><tr><th scope="row">Design</th><td>Groups, units, allocation, missingness</td></tr><tr><th scope="row">Descriptives</th><td>Group n, means, SDs, distributions</td></tr><tr><th scope="row">Omnibus</th><td>F(df1,df2), p, assumptions</td></tr><tr><th scope="row">Magnitude</th><td>η² or justified alternative</td></tr><tr><th scope="row">Follow-up</th><td>Contrasts, intervals, multiplicity</td></tr><tr><th scope="row">Limitations</th><td>Diagnostics, design, causal scope</td></tr></tbody></table></div></div>
+~~~
+
+::: {.notes}
+Example F(2,21)=17.23,p<.001,eta=.621. Report contrast estimates and justified intervals, not significance alone. (2 min)
+:::
+
+## ANOVA as a Regression Model {#regression}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="formula-panel"><p class="formula">Yᵢ = β₀ + β₁Gᴮᵢ + β₂Gᶜᵢ + εᵢ</p><p class="formula">Ŷ = 46 + 4Gᴮ + 8Gᶜ</p></div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Group</th><th scope="col">GB</th><th scope="col">GC</th><th scope="col">Fitted mean</th></tr></thead><tbody><tr><th scope="row">A</th><td>0</td><td>0</td><td>46</td></tr><tr><th scope="row">B</th><td>1</td><td>0</td><td>50</td></tr><tr><th scope="row">C</th><td>0</td><td>1</td><td>54</td></tr></tbody></table></div><p class="subtle">Omnibus null: β₁ = β₂ = 0.</p></div>
+~~~
+
+::: {.notes}
+Changing reference alters coefficients but not fitted values or omnibus F. Classical model assumes common error variance. (2 min)
+:::
+
+## Comparing Nested Statistical Models {#nested}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div class="formula-panel"><p class="formula">F = [(RSSreduced − RSSfull)/(k−1)] / [RSSfull/(N−k)]</p></div><p>For two independent groups under the common-variance model, F = t²pooled.</p><p class="discussion">What happens when group indicators are replaced by a continuous predictor?</p></div>
+~~~
+
+::: {.notes}
+Prior example: between45, within474, df1=1, df2=18, F=45/(474/18)=1.70886=pooled t squared, not generally Welch t squared. (1 min)
+:::
+
+## Check Your Understanding and Apply {#knowledge-check}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><div data-question-set><div class="quiz-actions"><button type="button" data-qprev>Previous question</button><span data-qcount>1 / 5</span><button type="button" data-qnext>Next question</button></div><div data-qpage="0" ><div class="question" data-question data-answer="1" data-explanation="One-way ANOVA compares independent population means."><p>Three independent intervention groups are compared on mean stress scores. Which test addresses mean equality under the classical common-variance model?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="anv-0" value="0">Paired t-test</label><label><input type="radio" name="anv-0" value="1">One-way ANOVA</label><label><input type="radio" name="anv-0" value="2">Chi-square independence</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="1" hidden><div class="question" data-question data-answer="1" data-explanation="Total is 128+1620=1748."><p>SS between=128 and SS within=1620. What is SS total?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="anv-1" value="0">1492</label><label><input type="radio" name="anv-1" value="1">1748</label><label><input type="radio" name="anv-1" value="2">128</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="2" hidden><div class="question" data-question data-answer="0" data-explanation="k−1=2 and N−k=45."><p>Three groups of 16: what are the numerator and denominator df?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="anv-2" value="0">2 and 45</label><label><input type="radio" name="anv-2" value="1">3 and 48</label><label><input type="radio" name="anv-2" value="2">2 and 47</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="3" hidden><div class="question" data-question data-answer="2" data-explanation="Non-rejection does not prove equality. Eta squared describes observed fit."><p>F(2,45)=1.78, p=.181, η²=.073. What is warranted?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="anv-3" value="0">Means are proven equal</label><label><input type="radio" name="anv-3" value="1">Treatment effectiveness is proven</label><label><input type="radio" name="anv-3" value="2">Fail to reject; report estimates and uncertainty</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="4" hidden><div class="question" data-question data-answer="1" data-explanation="Follow-up comparisons address specific contrasts and error control."><p>A significant omnibus result: what identifies specific differences?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="anv-4" value="0">Largest observed mean alone</label><label><input type="radio" name="anv-4" value="1">Appropriate planned or adjusted contrasts</label><label><input type="radio" name="anv-4" value="2">Declare every pair different</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div></div></div>
+~~~
+
+::: {.notes}
+Synthetic stress example: n16 each, means24,22,20, SD6. SSB128 SSW1620 SST1748, F1.7778 p.180678 eta.07323. Discuss design limitations and reporting. (3 min)
+:::
+
+## Key Takeaways {#takeaways}
+
+~~~{=html}
+<div class="lecture-content anvlecture"><ul class="compact-list"><li>ANOVA compares mean models by partitioning variation.</li><li>F scales explained and residual SS by degrees of freedom.</li><li>Omnibus evidence does not identify specific pairs.</li><li>Effect sizes, contrasts, assumptions and design guide interpretation.</li><li>ANOVA is a linear model with categorical predictors.</li></ul><p class="discussion">Next topic: Chi-Square Tests for Categorical Data.</p></div>
+~~~
+
+::: {.notes}
+Contrast quantitative outcomes with categorical counts. Carry the model-based view into regression. (1 min)
+:::

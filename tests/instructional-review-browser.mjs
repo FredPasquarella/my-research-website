@@ -231,5 +231,17 @@ try{
  await goLecture('knowledge-check');const q=page.locator('#knowledge-check [data-question]').first();await q.locator('input[value="0"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Not quite/);await q.locator('input[value="1"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Correct/);
  assert.deepEqual(errors,[]);
  }
- console.log('All instructional browser checks passed, including all twelve native lectures.');
+ {
+ errors=[];
+ const anovaResponse=await page.goto(base.replace('/lessons/','/lectures/')+'anova.html');assert.ok(anovaResponse.ok(),'ANOVA lecture loads');
+ await page.waitForFunction(()=>window.Reveal?.isReady()&&window.ANOVATeaching);
+ assert.equal(await page.evaluate(()=>Reveal.getTotalSlides()),45);
+ const anSet=async(id,v)=>page.locator('#'+id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},v);
+ await goLecture('group-model');const model=page.locator('[data-anv-model]');assert.match(await model.locator('[data-model-result]').innerText(),/Residual SS\s*156\.0/);await model.locator('#model-type').selectOption('overall');assert.match(await model.locator('[data-model-result]').innerText(),/Residual SS\s*412\.0/);await model.locator('[data-reset]').click();
+ await goLecture('explorer');const x=page.locator('[data-anv-explorer]');assert.match(await x.locator('[data-anova-result]').innerText(),/17\.231/);await anSet('anova-gap',0);assert.match(await x.locator('[data-anova-result]').innerText(),/F\s*0\.000/);assert.match(await x.locator('[data-anova-decision]').innerText(),/^Fail to reject/);await x.locator('[data-reset]').click();await anSet('anova-spread',3);assert.match(await x.locator('[data-anova-result]').innerText(),/1\.915/);await x.locator('[data-reset]').click();
+ await goLecture('followups');const z=page.locator('[data-anv-follow]');assert.match(await z.locator('[data-follow-table]').innerText(),/0\.1171/);await z.locator('#follow-adjust').selectOption('none');assert.match(await z.locator('[data-follow-table]').innerText(),/0\.0390/);await z.locator('[data-reset]').click();
+ await goLecture('knowledge-check');const q=page.locator('#knowledge-check [data-question]').first();await q.locator('input[value="0"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Not quite/);await q.locator('input[value="1"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Correct/);
+ assert.deepEqual(errors,[]);
+ }
+ console.log('All instructional browser checks passed, including all thirteen native lectures.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}

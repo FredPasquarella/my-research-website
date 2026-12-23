@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+import {anova,anovaData as lessonData} from '../assets/interactive/batch-review-math.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const ctx={window:{},document:{readyState:'loading',addEventListener(){}}};vm.runInNewContext(read('assets/lectures/anova.js'),ctx);
+const {evaluate,fromSummary,anovaData,fTail,fDensity,follow}=ctx.window.ANOVATeaching;
+const close=(a,b,tol=1e-9)=>assert.ok(Math.abs(a-b)<tol,a+' != '+b);
+test('45 slides and notes, 90 minutes',()=>{const q=read('courses/elementary-statistics/lectures/anova.qmd');assert.equal((q.match(/^## /gm)||[]).length,45);assert.equal((q.match(/^::: \{\.notes\}/gm)||[]).length,45);assert.equal([...q.matchAll(/\((\d+) min\)/g)].reduce((s,m)=>s+Number(m[1]),0),90);});
+test('all interactive settings match existing lesson',()=>{for(let gap=0;gap<=12;gap++)for(let s=.5;s<=3;s+=.5){const r=evaluate(anovaData(gap,s)),l=anova(lessonData(gap,s));for(const k of ['between','within','grand','df1','df2','F','p','eta'])close(r[k],l[k]);close(r.total,r.within+r.between);close(r.p,fTail(r.F,r.df1,r.df2));close(r.between,16*gap*gap);close(r.within,156*s*s);}const r=evaluate(anovaData(4,1));close(r.p,.00003727241340094931);close(r.omega,.5749318801089918);assert.equal(evaluate(anovaData(0,1)).p,1);assert.ok(evaluate(anovaData(0,1)).omega<0);});
+test('follow-up contrasts versus independent SciPy reference',()=>{const r=evaluate(anovaData(3,1)),a=follow(r.means,[8,8,8],r,true),b=follow(r.means,[8,8,8],r,false);close(r.p,.0010424016932589117);close(a[0].p,.0390276342979764);close(a[1].p,.0002480048637312405);close(a[0].adjusted,3*b[0].p);assert.deepEqual(Array.from(a,v=>v.reject),[false,true,false]);assert.deepEqual(Array.from(b,v=>v.reject),[true,true,true]);assert.ok(a[0].lower<b[0].lower&&a[0].upper>b[0].upper);});
+test('summary examples, unbalanced design, two-group identity',()=>{for(const [means,n,s,p] of [[[30,26,25],20,7,.06568840249094596],[[72,76,80],25,12,.0688501668267783],[[3,6,8],100,10,.0020253753563511377],[[24,22,20],16,6,.18067817305295272]])close(fromSummary(means,[n,n,n],[s,s,s]).p,p);const groups=[[1,2,3],[3,4,5,6],[7,8]],r=evaluate(groups),means=groups.map(g=>g.reduce((a,b)=>a+b,0)/g.length),sds=groups.map((g,i)=>Math.sqrt(g.reduce((a,v)=>a+(v-means[i])**2,0)/(g.length-1)));const s=fromSummary(means,groups.map(g=>g.length),sds);close(r.F,s.F);close(r.p,s.p);const two=fromSummary([50,53],[10,10],[Math.sqrt(220/9),Math.sqrt(254/9)]);close(two.F,45/(474/18));close(fDensity(0,2,21),1);assert.throws(()=>evaluate([[1,1],[2,2]]));});

@@ -220,5 +220,16 @@ try{
  await goLecture('knowledge-check');const q=page.locator('#knowledge-check [data-question]').first();await q.locator('input[value="0"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Not quite/);await q.locator('input[value="1"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Correct/);
  assert.deepEqual(errors,[]);
  }
- console.log('All instructional browser checks passed, including all eleven native lectures.');
+ {
+ errors=[];
+ const pairedResponse=await page.goto(base.replace('/lessons/','/lectures/')+'paired-t.html');assert.ok(pairedResponse.ok(),'paired t lecture loads');
+ await page.waitForFunction(()=>window.Reveal?.isReady()&&window.PairedTeaching);
+ assert.equal(await page.evaluate(()=>Reveal.getTotalSlides()),43);
+ const ptSet=async(id,v)=>page.locator('#'+id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},v);
+ await goLecture('pairing-explorer');const pat=page.locator('[data-pst-pattern]');assert.match(await pat.locator('[data-pattern-result]').innerText(),/Mean change\s*3\.00/);assert.match(await pat.locator('[data-pattern-result]').innerText(),/SD of changes\s*1\.491/);await pat.locator('#pst-pattern').selectOption('reversed');assert.match(await pat.locator('[data-pattern-result]').innerText(),/SD of changes\s*10\.154/);assert.match(await pat.locator('[data-pattern-result]').innerText(),/Mean change\s*3\.00/);assert.match(await pat.locator('[data-pattern-result]').innerText(),/0\.3746/);await ptSet('pst-delta',0);assert.match(await pat.locator('[data-pattern-result]').innerText(),/Mean change\s*0\.00/);await pat.locator('[data-reset]').click();await pat.locator('#pst-alpha').selectOption('0.01');assert.match(await pat.locator('[data-pattern-result]').innerText(),/99% CI/);assert.match(await pat.locator('[data-pattern-result]').innerText(),/0\.000131/);await pat.locator('[data-reset]').click();
+ await goLecture('precision-explorer');const pr=page.locator('[data-pst-precision]');assert.match(await pr.locator('[data-precision-result]').innerText(),/Paired SE\s*1\.79/);await ptSet('pst-r',0);assert.match(await pr.locator('[data-precision-result]').innerText(),/Paired SE\s*2\.83/);await ptSet('pst-r',-.6);assert.match(await pr.locator('[data-precision-result]').innerText(),/Paired SE\s*3\.58/);await pr.locator('#pst-n').selectOption('100');assert.match(await pr.locator('[data-precision-result]').innerText(),/Paired SE\s*1\.79/);await pr.locator('[data-reset]').click();
+ await goLecture('knowledge-check');const q=page.locator('#knowledge-check [data-question]').first();await q.locator('input[value="0"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Not quite/);await q.locator('input[value="1"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Correct/);
+ assert.deepEqual(errors,[]);
+ }
+ console.log('All instructional browser checks passed, including all twelve native lectures.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}

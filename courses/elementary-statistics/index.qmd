@@ -43,6 +43,8 @@ Comprehensive lectures with worked examples, applied case studies, interactive d
 
 [Independent-Samples t-Tests](lectures/independent-t.qmd) — Welch inference, group variability, effect sizes, and binary-predictor regression.
 
+[Paired-Samples t-Tests](lectures/paired-t.qmd) — within-pair differences, covariance, repeated measurements, and individual change.
+
 ## Learning pathway
 
 The 18-week learning pathway is organized into seven units, beginning with research questions and descriptive statistics and progressing toward statistical inference, analysis, and communication. All 17 interactive resources are available for independent practice. The week labels suggest a semester-length sequence; learners can work through the material at their own pace.

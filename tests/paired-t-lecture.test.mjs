@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+import {paired,example,oneSample} from '../assets/interactive/t-tests-math.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const ctx={window:{},document:{readyState:'loading',addEventListener(){}}};vm.runInNewContext(read('assets/lectures/paired-t.js'),ctx);
+const {analyze,precision,describe,clinical}=ctx.window.PairedTeaching;
+const close=(a,b,tol=1e-9)=>assert.ok(Math.abs(a-b)<tol,a+' != '+b);
+test('43 slides and notes, 90 minutes',()=>{const q=read('courses/elementary-statistics/lectures/paired-t.qmd');assert.equal((q.match(/^## /gm)||[]).length,43);assert.equal((q.match(/^::: \{\.notes\}/gm)||[]).length,43);assert.equal([...q.matchAll(/\((\d+) min\)/g)].reduce((s,m)=>s+Number(m[1]),0),90);});
+test('worked examples against independent references',()=>{const ex=example(3),r=analyze(ex.a,ex.b);close(r.estimate,3);close(r.D.sd,1.4907119849998598);close(r.se,.4714045207910317);close(r.t,6.363961030678928);close(r.p,.00013070339329353118);close(r.lower,1.93360888669,1e-8);close(r.upper,4.06639111331,1e-8);close(r.cor,.960279501784092,1e-8);assert.ok(r.reject);const rev=example(3,'reversed'),v=analyze(rev.a,rev.b);close(v.estimate,3);close(v.D.sd,10.154364141151877);close(v.p,.374555582441293);assert.ok(!v.reject);close(r.cor,-v.cor);close(r.A.sd,v.A.sd);close(r.B.sd,v.B.sd);});
+test('shared lesson and one-sample differences agree across all controls',()=>{for(let d=-6;d<=8;d++)for(const pat of ['aligned','reversed'])for(const a of [.01,.05,.1]){const x=example(d,pat),r=analyze(x.a,x.b,a),l=paired(x.a,x.b,a),o=oneSample(x.b.map((v,i)=>v-x.a[i]),0,a);for(const k of ['estimate','se','df','t','p','lower','upper']){close(r[k],l[k]);close(r[k],o[k]);}close(r.D.variance,r.A.variance+r.B.variance-2*r.cov);close(precision(r.A.sd,r.B.sd,r.cor,r.A.n).se,r.se);assert.equal(r.reject,l.reject);}});
+test('covariance precision and clinical heterogeneity',()=>{const p=precision(10,10,.6,25);close(p.variance,80);close(p.se,Math.sqrt(80)/5);close(precision(10,10,0,25).se,p.independentSE);assert.ok(precision(10,10,-.6,25).se>p.independentSE);assert.ok(precision(10,10,.9,25).se<p.se);for(const d of clinical)close(describe(d).mean,6);close(describe(clinical[0]).sd,2);close(describe(clinical[1]).sd,Math.sqrt(1280/9));assert.ok(describe(clinical[1]).sd>describe(clinical[0]).sd);assert.equal(clinical[1].filter(v=>v<0).length,3);assert.throws(()=>analyze([1,2],[2]));assert.throws(()=>analyze([1,2],[2,3]));assert.throws(()=>precision(10,10,1.2,25));});

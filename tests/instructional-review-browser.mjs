@@ -243,5 +243,18 @@ try{
  await goLecture('knowledge-check');const q=page.locator('#knowledge-check [data-question]').first();await q.locator('input[value="0"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Not quite/);await q.locator('input[value="1"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Correct/);
  assert.deepEqual(errors,[]);
  }
- console.log('All instructional browser checks passed, including all thirteen native lectures.');
+ {
+ errors=[];
+ const chiResponse=await page.goto(base.replace('/lessons/','/lectures/')+'chi-square.html');assert.ok(chiResponse.ok(),'chi-square lecture loads');
+ await page.waitForFunction(()=>window.Reveal?.isReady()&&window.ChiTeaching);
+ assert.equal(await page.evaluate(()=>Reveal.getTotalSlides()),45);
+ const chSet=async(id,v)=>page.locator('#'+id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},v);
+ await goLecture('chi-distribution');const d=page.locator('[data-chi-dist]');await d.locator('#chi-df').selectOption('4');assert.match(await d.locator('[data-dist-result]').innerText(),/df\s*4/);await d.locator('[data-reset]').click();
+ await goLecture('gof-explorer');const g=page.locator('[data-chi-gof]');assert.match(await g.locator('[data-gof-result]').innerText(),/16\.250/);await g.locator('[data-match]').click();assert.match(await g.locator('[data-gof-result]').innerText(),/χ²\s*0\.000/);await g.locator('#chi-null').selectOption('unequal');await g.locator('[data-match]').click();assert.match(await g.locator('[data-gof-result]').innerText(),/χ²\s*0\.000/);await chSet('chi-a',120);assert.equal(await g.locator('#chi-b').inputValue(),'0');await g.locator('[data-reset]').click();
+ await goLecture('ind-explorer');const x=page.locator('[data-chi-ind]');assert.match(await x.locator('[data-ind-result]').innerText(),/16\.667/);await x.locator('[data-reverse]').click();assert.match(await x.locator('[data-ind-result]').innerText(),/−?[-]41\.7 pp/);assert.match(await x.locator('[data-ind-result]').innerText(),/16\.667/);await x.locator('[data-null]').click();assert.match(await x.locator('[data-ind-result]').innerText(),/χ²\s*0\.000/);await x.locator('[data-reset]').click();
+ await goLecture('residuals');const r=page.locator('[data-chi-resid]');assert.match(await r.locator('[data-resid-grid]').innerText(),/\+2\.236/);await r.locator('#chi-res-type').selectOption('adjusted');assert.match(await r.locator('[data-resid-grid]').innerText(),/\+4\.082/);await chSet('chi-res-overlap',20);assert.match(await r.locator('[data-resid-grid]').innerText(),/Matches expected/);await r.locator('[data-reset]').click();
+ await goLecture('knowledge-check');const q=page.locator('#knowledge-check [data-question]').first();await q.locator('input[value="0"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Not quite/);await q.locator('input[value="1"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Correct/);
+ assert.deepEqual(errors,[]);
+ }
+ console.log('All instructional browser checks passed, including all fourteen native lectures.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}

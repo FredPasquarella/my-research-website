@@ -2,6 +2,7 @@ project:
   type: website
   output-dir: docs
   resources:
+    - assets/lectures/chi-square.js
     - assets/lectures/anova.js
     - assets/lectures/paired-t.js
     - assets/lectures/independent-t.js

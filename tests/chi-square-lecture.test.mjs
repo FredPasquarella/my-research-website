@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+import {serviceFit,workshopRates} from '../assets/interactive/chi-square-lesson.mjs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const ctx={window:{},document:{readyState:'loading',addEventListener(){}}};vm.runInNewContext(read('assets/lectures/chi-square.js'),ctx);
+const {tail,logTail,density,goodness,independence,workshop,service}=ctx.window.ChiTeaching;
+const close=(a,b,tol=1e-9)=>assert.ok(Math.abs(a-b)<tol,a+' != '+b);
+test('45 slides and notes, 90 minutes',()=>{const q=read('courses/elementary-statistics/lectures/chi-square.qmd');assert.equal((q.match(/^## /gm)||[]).length,45);assert.equal((q.match(/^::: \{\.notes\}/gm)||[]).length,45);assert.equal([...q.matchAll(/\((\d+) min\)/g)].reduce((s,m)=>s+Number(m[1]),0),90);});
+test('all workshop overlap settings agree with existing lesson',()=>{for(let k=0;k<=40;k++){const r=workshop(k),l=workshopRates(k);close(r.stat,l.stat);close(r.p,l.p,2e-7);close(r.rates[0],l.attended);close(r.rates[1],l.other);close(r.residuals.reduce((s,v)=>s+v*v,0),r.stat);close(r.V,workshop(40-k).V);close(r.diff,-workshop(40-k).diff);}const r=workshop(30);close(r.p,4.455709060405612e-5);close(r.adjusted[0],Math.sqrt(50/3));close(r.V,.408248290463863);assert.equal(workshop(20).p,1);});
+test('all service count settings agree with lesson and alternate null',()=>{for(let a=0;a<=120;a++)for(let b=0;b<=120-a;b++){const r=service(a,b),l=serviceFit(a,b);close(r.stat,l.stat);close(r.p,l.p);assert.equal(r.n,120);}close(service(60,35).p,.0002960447300568555);assert.equal(service(40,40).p,1);assert.equal(service(60,36,true).p,1);close(goodness([54,42,24],[.4,.4,.2]).p,Math.exp(-.75));});
+test('applied examples and generalized tables against SciPy',()=>{const t=independence([[90,210],[20,180]]);close(t.stat,27.972027972027973);close(t.p,1.2308182043018826e-7);close(t.V,.23652495839563303);const s=independence([[450,50],[950,8550]]);close(s.stat,2524.9169435215945);close(s.V,.5024855165595915);assert.ok(Number.isFinite(s.logP)&&s.logP<Math.log(1e-300));const a=independence([[12,8],[10,10],[6,14]]);close(a.stat,3.75);close(a.p,.1533549668449285);close(a.V,.25);close(a.expected[0],28/3);close(tail(9.487729036781154,4),.05);close(tail(18.307038053275146,10),.05);close(density(0,2),.5);assert.throws(()=>independence([[0,0],[1,2]]));assert.throws(()=>service(120,1));assert.throws(()=>goodness([1,2],[.3,.3]));});

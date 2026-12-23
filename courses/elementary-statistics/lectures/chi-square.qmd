@@ -1,0 +1,458 @@
+---
+pagetitle: "Chi-Square Tests for Categorical Data"
+format:
+  revealjs:
+    include-after-body:
+      - include-components.html
+      - include-chi-square.html
+---
+
+## Chi-Square Tests for Categorical Data {#title .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="title-body"><p class="dark-copy course-title">Elementary Statistics for Psychology</p><h1>Chi-Square Tests<br>for Categorical Data</h1><div class="dark-rule"></div><p class="dark-copy">Fred J. Pasquarella, M.A.</p><p class="dark-copy title-topic">Categorical Outcomes and Null Models</p></div></div>
+~~~
+
+::: {.notes}
+Introduce goodness of fit and independence as comparisons of observed and expected counts. (1 min)
+:::
+
+## Learning Goals {#learning-goals}
+
+~~~{=html}
+<div class="lecture-content chilecture"><ul class="compact-list"><li>Distinguish goodness of fit from independence.</li><li>Calculate expected counts, Pearson chi-square, degrees of freedom and p-values.</li><li>Interpret discrepancies using residuals and association magnitude.</li><li>Evaluate assumptions, sparse tables and paired categorical designs.</li><li>Report categorical outcomes in context and avoid causal overinterpretation.</li></ul></div>
+~~~
+
+::: {.notes}
+Connect conditional probability, hypothesis testing and model fitting. All examples are fictional. (1 min)
+:::
+
+## Analyzing Categorical Outcomes {#problem}
+
+~~~{=html}
+<div class="lecture-content chilecture"><p>A survey asks students which support service they prefer. Another study records workshop attendance and whether students pass an assessment.</p><p class="discussion">What would these categorical counts look like if a proposed null model were true?</p></div>
+~~~
+
+::: {.notes}
+We are no longer testing differences in numerical means. One question compares a distribution to specified probabilities; the other compares a joint distribution to independence. (3 min)
+:::
+
+## Quantitative Versus Categorical Data {#data-types}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Outcome</th><th scope="col">Example</th><th scope="col">Question</th></tr></thead><tbody><tr><th scope="row">Quantitative</th><td>Attention score</td><td>Compare population means</td></tr><tr><th scope="row">Nominal</th><td>Preferred service</td><td>Compare category probabilities</td></tr><tr><th scope="row">Binary</th><td>Pass or did not pass</td><td>Compare outcome probabilities</td></tr></tbody></table></div><p class="discussion">Why is the average of arbitrary category codes not generally meaningful?</p></div>
+~~~
+
+::: {.notes}
+Binary 0/1 averages are proportions; numerical labels for nominal categories do not create meaningful measurement scales. Distinguish categorical and quantitative estimands. (2 min)
+:::
+
+## Frequencies, Proportions and Percentages {#frequencies}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Preference</th><th scope="col">Count</th><th scope="col">Proportion</th></tr></thead><tbody><tr><th scope="row">Tutoring</th><td>60</td><td>.500</td></tr><tr><th scope="row">Advising</th><td>35</td><td>.292</td></tr><tr><th scope="row">Workshops</th><td>25</td><td>.208</td></tr><tr><th scope="row">Total</th><td>120</td><td>1.000</td></tr></tbody></table></div><p class="formula">Proportion = category count / total</p><p class="discussion">Why must we retain the sample size when reporting percentages?</p></div>
+~~~
+
+::: {.notes}
+Counts carry information about sample size and precision; percentages alone do not. Each independent student chooses one service. (2 min)
+:::
+
+## Observed Versus Expected Frequencies {#expected}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Observed (O)</th><th scope="col">Expected (E)</th></tr></thead><tbody><tr><th scope="row">Count recorded in sample</th><td>Mean count under a specified null model</td></tr><tr><th scope="row">Nonnegative integer</th><td>Can be fractional</td></tr><tr><th scope="row">Varies across repeated samples</th><td>Depends on null probabilities and design</td></tr></tbody></table></div><p class="discussion">Are expected counts guaranteed to appear in any sample?</p></div>
+~~~
+
+::: {.notes}
+No. Expected counts are model-based expectations. In independence, marginal probabilities are estimated from the data, rather than specified beforehand. (2 min)
+:::
+
+## Measuring Discrepancies from a Null Model {#discrepancies}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="formula-panel"><p class="formula">O − E</p></div><p>Positive and negative differences can cancel when observed and expected totals agree.</p><p class="formula">Σ(O − E) = 0</p><p class="discussion">How could we combine discrepancies without losing evidence of departure?</p></div>
+~~~
+
+::: {.notes}
+Square discrepancies and scale by expected count. The signs are useful for residual interpretation even though the omnibus test is nondirectional. (2 min)
+:::
+
+## Introducing the Chi-Square Statistic {#chi-stat}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="formula-panel"><p class="formula">χ² = Σ (O − E)² / E</p></div><ul class="compact-list"><li>Every contribution is nonnegative.</li><li>Larger discrepancies generally increase the statistic.</li><li>Expected counts must be positive.</li><li>The statistic equals zero when all counts match.</li></ul></div>
+~~~
+
+::: {.notes}
+Pearson statistic compares count discrepancies scaled by expected frequency. This is not a sum of unscaled residual squares or a variance ratio. (2 min)
+:::
+
+## Understanding the Chi-Square Distribution {#chi-distribution}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div data-chi-dist class="chi-sim"><div class="chi-controls"><label for="chi-df">Degrees of freedom</label><select id="chi-df"><option value="1" >1</option><option value="2" selected>2</option><option value="3" >3</option><option value="4" >4</option><option value="6" >6</option><option value="10" >10</option></select><label for="chi-cut">Observed statistic: <output data-out="chi-cut">8</output></label><input id="chi-cut" type="range" min="0" max="25" step="0.5" value="8"><button type="button" data-reset>Reset</button></div><div><svg viewBox="0 0 900 235" role="img" aria-label="Chi-square density and right-tail probability"></svg><div data-dist-result class="chi-results" aria-live="polite"></div><p class="subtle">For df=1 the density rises without bound near zero; the plot clips its height.</p></div></div></div>
+~~~
+
+::: {.notes}
+Use right-tail area for Pearson goodness-of-fit and independence tests. Change df and cutoff. Density is asymmetric and nonnegative; df follows the fitted null model, not sample size minus one in general. (2 min)
+:::
+
+## When Is Goodness of Fit Appropriate? {#gof-purpose}
+
+~~~{=html}
+<div class="lecture-content chilecture"><p>One categorical variable; a fully specified set of null category probabilities.</p><ul class="compact-list"><li>Mutually exclusive, exhaustive categories.</li><li>Independent observations, one category per unit.</li><li>Specified probabilities sum to one.</li></ul><p class="discussion">Could the null probabilities be unequal?</p></div>
+~~~
+
+::: {.notes}
+Yes. Here they are fixed before observing data. Fitting parameters changes the degrees of freedom and may need a different reference model. (2 min)
+:::
+
+## Formulating Goodness-of-Fit Hypotheses {#gof-hypotheses}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="formula-panel"><p class="formula">H₀: p₁ = p₂ = p₃ = 1/3</p><p class="formula">H₁: At least one probability differs</p></div><p>Hypothetical survey of 120 students; choose one preferred support service.</p><p class="discussion">Does rejecting the null identify the categories that differ?</p></div>
+~~~
+
+::: {.notes}
+Not by itself. Hypotheses concern population probabilities, not exact sample counts. (2 min)
+:::
+
+## Calculating Expected Frequencies {#gof-expected}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="formula-panel"><p class="formula">Eᵢ = n × pᵢ</p></div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Service</th><th scope="col">Null probability</th><th scope="col">Expected</th></tr></thead><tbody><tr><th scope="row">Tutoring</th><td>1/3</td><td>40</td></tr><tr><th scope="row">Advising</th><td>1/3</td><td>40</td></tr><tr><th scope="row">Workshops</th><td>1/3</td><td>40</td></tr></tbody></table></div><p class="discussion">If a prespecified null instead assigns 50%, 30%, 20%, what are the expected counts?</p></div>
+~~~
+
+::: {.notes}
+60,36,24. Unequal null proportions are valid if justified in advance. Expected counts sum to n. (2 min)
+:::
+
+## Individual Category Contributions {#gof-contributions}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Service</th><th scope="col">O</th><th scope="col">E</th><th scope="col">O−E</th><th scope="col">(O−E)²/E</th></tr></thead><tbody><tr><th scope="row">Tutoring</th><td>60</td><td>40</td><td>+20</td><td>10.000</td></tr><tr><th scope="row">Advising</th><td>35</td><td>40</td><td>−5</td><td>0.625</td></tr><tr><th scope="row">Workshops</th><td>25</td><td>40</td><td>−15</td><td>5.625</td></tr></tbody></table></div><p class="discussion">Which category contributes most? In what direction?</p></div>
+~~~
+
+::: {.notes}
+Tutoring has the largest contribution and is overrepresented relative to the specified null. Squared contributions lose direction. (2 min)
+:::
+
+## Calculating the Goodness-of-Fit Statistic {#gof-stat}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div data-chi-gof-static><svg viewBox="0 0 900 205" role="img" aria-label="Observed and expected student support counts"></svg></div><div class="formula-panel"><p class="formula">χ² = 10 + 0.625 + 5.625 = 16.25</p></div></div>
+~~~
+
+::: {.notes}
+This is the same example as the standalone interactive lesson. Each outlined bar shows the expected count 40; filled bars show observed counts. (2 min)
+:::
+
+## Degrees of Freedom and P-values {#gof-inference}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="formula-panel"><p class="formula">df = k − 1 = 3 − 1 = 2</p></div><p>χ²(2) = 16.25; p ≈ .000296.</p><p class="discussion">At α = .05, what conclusion is justified?</p><p class="subtle">For fully specified probabilities; estimated parameters may change df.</p></div>
+~~~
+
+::: {.notes}
+Reject equal population proportions under the assumptions. Because total n is fixed, only k−1 counts are free. Do not infer all pairwise differences or probability that H0 is true. (2 min)
+:::
+
+## Interactive Goodness-of-Fit Explorer {#gof-explorer}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div data-chi-gof class="chi-sim"><div class="chi-controls"><label for="chi-a">Tutoring: <output data-out="chi-a">60</output></label><input id="chi-a" type="range" min="0" max="120" step="1" value="60"><label for="chi-b">Advising: <output data-out="chi-b">35</output></label><input id="chi-b" type="range" min="0" max="60" step="1" value="35"><label for="chi-null">Prespecified null</label><select id="chi-null"><option value="equal" selected>1/3, 1/3, 1/3</option><option value="unequal" >50%, 30%, 20%</option></select><label for="chi-gof-alpha">Significance level</label><select id="chi-gof-alpha"><option value="0.01" >.01</option><option value="0.05" selected>.05</option><option value="0.1" >.10</option></select><button type="button" data-match>Match expected counts</button><button type="button" data-reset>Reset</button></div><div><svg viewBox="0 0 900 145" role="img" aria-label="Observed and expected counts"></svg><div data-gof-table></div><div data-gof-result class="chi-results" aria-live="polite"></div><p class="subtle" data-gof-decision></p></div></div></div>
+~~~
+
+::: {.notes}
+Change tutoring; advising maximum adjusts so total remains 120. Workshop count is the remainder. Compare equal and unequal nulls only as separate prespecified questions. Match expected counts produces zero statistic and p=1. Alpha changes decision only. (4 min)
+:::
+
+## Reporting Goodness of Fit {#gof-report}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="formula-panel"><p>Among 120 hypothetical students, 50.0% preferred tutoring, 29.2% advising and 20.8% workshops. Preferences departed from equal population proportions, χ²(2, N=120)=16.25, p&lt;.001.</p></div><p class="discussion">What additional information would inform a resource allocation decision?</p></div>
+~~~
+
+::: {.notes}
+Report the specified null, observed proportions, sample size and assumptions. Consider sampling representativeness, demand, cost and capacity; a goodness-of-fit test is not a policy decision. (2 min)
+:::
+
+## When Is a Test of Independence Appropriate? {#ind-purpose}
+
+~~~{=html}
+<div class="lecture-content chilecture"><p>Two categorical variables measured on each independent observational unit.</p><ul class="compact-list"><li>Workshop attendance: yes or no.</li><li>Assessment outcome: passed or did not pass.</li><li>Question: are the variables associated?</li></ul><p class="discussion">Does recording two variables on a student violate the independence assumption?</p></div>
+~~~
+
+::: {.notes}
+No. Independence of observational units is different from the null hypothesis of independence between variables within a unit. Paired before/after binary outcome comparisons ask a different question. (2 min)
+:::
+
+## Constructing a Contingency Table {#contingency}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Workshop</th><th scope="col">Passed</th><th scope="col">Did not pass</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Attended</th><td>30</td><td>10</td><td>40</td></tr><tr><th scope="row">Did not attend</th><td>20</td><td>40</td><td>60</td></tr><tr><th scope="row">Total</th><td>50</td><td>50</td><td>100</td></tr></tbody></table></div><p class="discussion">Where is the joint count for attending and passing?</p></div>
+~~~
+
+::: {.notes}
+Recall conditional probability example. Each student contributes to exactly one cell; 30 attended and passed. Hypothetical independent random sample. (2 min)
+:::
+
+## Marginal and Joint Frequencies {#marginal}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Quantity</th><th scope="col">Calculation</th><th scope="col">Probability</th></tr></thead><tbody><tr><th scope="row">Attended</th><td>40/100</td><td>.40</td></tr><tr><th scope="row">Passed</th><td>50/100</td><td>.50</td></tr><tr><th scope="row">Attended and passed</th><td>30/100</td><td>.30</td></tr></tbody></table></div><p class="discussion">Under independence, what joint probability would we expect?</p></div>
+~~~
+
+::: {.notes}
+Product of marginals .40×.50=.20; expected joint count20. The observed joint probability is .30. (2 min)
+:::
+
+## Revisiting Conditional Probability {#conditional}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="formula-panel"><p class="formula">P(pass | attend) = 30/40 = .75</p><p class="formula">P(pass | no attendance) = 20/60 ≈ .333</p></div><p>Observed difference = 41.7 percentage points.</p><p class="discussion">Would the conditional passing probabilities differ under independence?</p></div>
+~~~
+
+::: {.notes}
+Under the null both population conditional rates equal the marginal passing probability. These are sample estimates, not causal effects. (2 min)
+:::
+
+## Formulating the Independence Hypothesis {#ind-hypotheses}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="formula-panel"><p>H₀: Attendance and passing are independent in the population.</p><p>H₁: Attendance and passing are associated.</p></div><p class="formula">P(A ∩ B) = P(A)P(B) under H₀</p><p class="discussion">Can this test detect associations in either direction?</p></div>
+~~~
+
+::: {.notes}
+Yes. The omnibus Pearson test is nondirectional. In a homogeneity design with separate independent group samples, the same Pearson statistic compares category distributions; sampling interpretation differs. (2 min)
+:::
+
+## Expected Frequencies Under Independence {#ind-expected}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="formula-panel"><p class="formula">Eᵢⱼ = row total × column total / grand total</p></div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Workshop</th><th scope="col">Passed</th><th scope="col">Did not pass</th></tr></thead><tbody><tr><th scope="row">Attended</th><td>20</td><td>20</td></tr><tr><th scope="row">Did not attend</th><td>30</td><td>30</td></tr></tbody></table></div><p class="discussion">Why are the expected passing rates both 50%?</p></div>
+~~~
+
+::: {.notes}
+Using estimated margins: 40×50/100=20, 60×50/100=30. Expected margins reproduce observed margins. Fractional expected counts are legitimate. (2 min)
+:::
+
+## Calculating Cell Contributions {#ind-contributions}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Cell</th><th scope="col">O</th><th scope="col">E</th><th scope="col">Contribution</th></tr></thead><tbody><tr><th scope="row">Attended / pass</th><td>30</td><td>20</td><td>5.000</td></tr><tr><th scope="row">Attended / not pass</th><td>10</td><td>20</td><td>5.000</td></tr><tr><th scope="row">No attendance / pass</th><td>20</td><td>30</td><td>3.333</td></tr><tr><th scope="row">No attendance / not pass</th><td>40</td><td>30</td><td>3.333</td></tr></tbody></table></div><p class="formula">χ² ≈ 16.667</p></div>
+~~~
+
+::: {.notes}
+Use the unrounded contributions. Each cell has absolute discrepancy10, but expected counts20 vs30 differ. This is uncorrected Pearson chi-square. (2 min)
+:::
+
+## Degrees of Freedom and Statistical Decisions {#ind-inference}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="formula-panel"><p class="formula">df = (R−1)(C−1) = 1</p></div><p>χ²(1, N=100)=16.667, p≈.0000446.</p><p class="discussion">What does rejecting independence tell us? What does it not tell us?</p></div>
+~~~
+
+::: {.notes}
+Reject at .05. There is evidence of a categorical association under the model, not a causal claim. For fixed margins one 2×2 cell determines all others. Discuss df=(rows−1)(columns−1). (3 min)
+:::
+
+## Interactive Independence Explorer {#ind-explorer}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div data-chi-ind class="chi-sim"><div class="chi-controls"><label for="chi-overlap">Attended and passed: <output data-out="chi-overlap">30</output></label><input id="chi-overlap" type="range" min="0" max="40" step="1" value="30"><label for="chi-ind-alpha">Significance level</label><select id="chi-ind-alpha"><option value="0.01" >.01</option><option value="0.05" selected>.05</option><option value="0.1" >.10</option></select><button type="button" data-null>Equal passing rates</button><button type="button" data-reverse>Reverse association</button><button type="button" data-reset>Reset</button></div><div><svg viewBox="0 0 900 120" role="img" aria-label="Conditional passing rates"></svg><div data-ind-table></div><div data-ind-result class="chi-results" aria-live="polite"></div><p class="subtle" data-ind-decision></p></div></div></div>
+~~~
+
+::: {.notes}
+Hold attendance40, passing50 and n100 fixed. Compare overlap30,20,10. At20 expected counts match, p=1; at10 direction reverses but chi-square and V equal the starting values. Zero observed cells at extremes are valid because all expected cells are positive and adequate. (5 min)
+:::
+
+## Identifying Which Cells Contribute {#cell-contributions}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div data-chi-cell-static></div><p class="discussion">Why are contributions nonnegative even when observed counts are below expected?</p></div>
+~~~
+
+::: {.notes}
+Contribution=(O−E)^2/E. The original 2×2 example has two contributions5 and two10/3. Examine the original proportions and signed residuals to retain direction. (2 min)
+:::
+
+## Pearson and Adjusted Standardized Residuals {#residuals}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div data-chi-resid class="chi-sim"><div class="chi-controls"><label for="chi-res-overlap">Attended and passed: <output data-out="chi-res-overlap">30</output></label><input id="chi-res-overlap" type="range" min="0" max="40" step="1" value="30"><label for="chi-res-type">Residual type</label><select id="chi-res-type"><option value="pearson" selected>Pearson</option><option value="adjusted" >Adjusted standardized</option></select><button type="button" data-reset>Reset</button></div><div><div data-resid-formula class="formula-panel"></div><div data-resid-grid></div><p data-resid-note class="subtle"></p></div></div></div>
+~~~
+
+::: {.notes}
+Pearson r=(O−E)/sqrt(E); sum of squares equals chi-square. Adjusted residual additionally divides by sqrt((1−row proportion)(1−column proportion)), accounting for fitted margins. Original values ±2.236 and ±1.826 vs adjusted ±4.082. Approximate cell diagnostics, not independent unadjusted hypothesis tests; multiplicity matters. (3 min)
+:::
+
+## Phi and Cramér's V {#effect-size}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="formula-panel"><p class="formula">V = √[χ² / (n × min(R−1,C−1))]</p></div><p>Workshop example: V=√(16.6667/100)=.408. For a 2×2 table, |φ|=V.</p><p class="subtle">Signed phi for binary 0/1 coding depends on category ordering.</p><p class="discussion">Does a large V tell us which group has a higher passing rate?</p></div>
+~~~
+
+::: {.notes}
+No. V is nondirectional, and phi's sign depends on coding. Conditional probabilities, risk differences and ratios describe direction and practical magnitude. Avoid universal effect-size cutoffs. (3 min)
+:::
+
+## Assumptions and Sparse Expected Counts {#assumptions}
+
+~~~{=html}
+<div class="lecture-content chilecture"><ul class="compact-list"><li>Independent observational units; mutually exclusive categories.</li><li>Appropriate sampling model and positive expected counts.</li><li>Adequate expected counts for chi-square approximation.</li><li>Sparse 2×2 tables may need Fisher's exact test; paired binary outcomes may need McNemar's test.</li></ul><p class="subtle">A common guideline: no expected count below 1 and no more than 20% below 5; context and method matter.</p></div>
+~~~
+
+::: {.notes}
+Distinguish observed zero from expected zero, sampling zeros from structural zeros. For 2×2, the common guideline effectively requires all expected counts ≥5. Exact or simulation-based methods may be appropriate. Repeated observations and clustering require design-aware methods. (2 min)
+:::
+
+## Where Things Go Wrong: Categorical Associations {#misuse}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Misstep</th><th scope="col">Better practice</th></tr></thead><tbody><tr><th scope="row">Use percentages without denominators</th><td>Retain actual counts and sample sizes</td></tr><tr><th scope="row">Infer direction from χ² alone</th><td>Inspect rates and signed residuals</td></tr><tr><th scope="row">Infer no association from non-rejection</th><td>Report uncertainty and design limitations</td></tr><tr><th scope="row">Infer causation from association</th><td>Evaluate design and confounding</td></tr></tbody></table></div></div>
+~~~
+
+::: {.notes}
+Pearson chi-square is sensitive to sample size: scaling all counts by c scales statistic by c while V stays unchanged. Association need not establish causal or practical importance. (2 min)
+:::
+
+## Comparing Transportation Preferences {#transport}
+
+~~~{=html}
+<div class="lecture-content chilecture"><p>Prespecified transportation preferences: 40% transit, 40% driving, 20% walking or cycling. Hypothetical independent survey of 120 people.</p><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Mode</th><th scope="col">Observed</th><th scope="col">Expected</th></tr></thead><tbody><tr><th scope="row">Transit</th><td>54</td><td>48</td></tr><tr><th scope="row">Driving</th><td>42</td><td>48</td></tr><tr><th scope="row">Walking / cycling</th><td>24</td><td>24</td></tr></tbody></table></div><div class="formula-panel"><p>χ²(2)=1.50, p=.472.</p></div></div>
+~~~
+
+::: {.notes}
+The null proportions are unequal and specified before examining counts. Contributions .75,.75,0; p=exp(-.75). Non-rejection is not proof of exact equality. (2 min)
+:::
+
+## Statistical Evidence Versus Practical Differences {#transport-interpret}
+
+~~~{=html}
+<div class="lecture-content chilecture"><ul class="compact-list"><li>Observed transit preference is 45%, compared with 40% under the null.</li><li>The goodness-of-fit result does not establish the null probabilities.</li><li>Transport planning also depends on feasibility, costs and uncertainty.</li></ul><p class="discussion">What sampling information and further outcomes would support a practical decision?</p></div>
+~~~
+
+::: {.notes}
+Discuss access, route availability and who was surveyed. Avoid using a p-value as a resource-allocation rule. (2 min)
+:::
+
+## Professional Practice {#professional .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="divider-body"><p class="dark-copy">Employee turnover and organizational associations</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to workforce application.
+:::
+
+## Examining Turnover Across Workforce Categories {#turnover}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Workforce</th><th scope="col">Departed</th><th scope="col">Stayed</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Clinical</th><td>90</td><td>210</td><td>300</td></tr><tr><th scope="row">Nonclinical</th><td>20</td><td>180</td><td>200</td></tr></tbody></table></div><div data-chi-turnover><svg viewBox="0 0 900 120" role="img" aria-label="Turnover rates 30% and 10%"></svg></div><p>χ²(1, N=500)=27.972, p&lt;.001; V=.237. Rate difference=20 pp; risk ratio=3.00.</p></div>
+~~~
+
+::: {.notes}
+Fictional fixed cohort example consistent with conditional probability lecture. Expected66,234,44,156. p≈1.23×10⁻⁷. If this is the entire organization cohort, descriptive interpretation is primary; inference to a wider process requires justification. (2 min)
+:::
+
+## Where Things Go Wrong: Organizational Associations {#turnover-interpret}
+
+~~~{=html}
+<div class="lecture-content chilecture"><ul class="compact-list"><li>Job requirements, tenure, workload and supervision may differ.</li><li>Shared teams can induce dependence.</li><li>A cohort departure proportion is not every turnover-rate definition.</li><li>An unadjusted association does not explain why employees leave.</li></ul><p class="discussion">What additional variables and design features would help explain differences?</p></div>
+~~~
+
+::: {.notes}
+Preview categorical regression and risk adjustment. Time at risk, turnover definition, missingness, and clustering matter. Data are fictional; no actual personnel data are used. (2 min)
+:::
+
+## Clinical Practice {#clinical .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="divider-body"><p class="dark-copy">Screening accuracy and practical utility</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to clinical application.
+:::
+
+## Screening Results and Condition Status {#screening}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Condition</th><th scope="col">Positive</th><th scope="col">Negative</th></tr></thead><tbody><tr><th scope="row">Present</th><td>450</td><td>50</td></tr><tr><th scope="row">Absent</th><td>950</td><td>8550</td></tr></tbody></table></div><div data-chi-screen></div><p class="subtle">Hypothetical population prevalence 5%; sensitivity and specificity 90%. No actual patient data.</p></div>
+~~~
+
+::: {.notes}
+N10000. χ²≈2524.917, df1, V≈.5025. The p-value is extremely small, not mathematically zero. PPV450/1400≈32.1%, NPV8550/8600≈99.4%. Association does not replace diagnostic measures. (2 min)
+:::
+
+## Where Things Go Wrong: Association Versus Clinical Utility {#screening-interpret}
+
+~~~{=html}
+<div class="lecture-content chilecture"><ul class="compact-list"><li>Sensitivity and specificity condition on condition status.</li><li>Predictive values condition on the screening result and depend on prevalence.</li><li>Statistical association is not diagnostic accuracy or clinical utility.</li><li>Clinical decisions require further evaluation of benefits, harms and context.</li></ul><p class="discussion">Why can a screening test have strong association yet many false positives among positive screens?</p></div>
+~~~
+
+::: {.notes}
+Only 32.1% of positives correspond to condition present in this hypothetical population. The low prevalence is central. Return to conditional probability. No clinical recommendation follows from the example. (2 min)
+:::
+
+## Research Practice {#research .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="divider-body"><p class="dark-copy">Categorical reporting and statistical null models</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to research application.
+:::
+
+## Research Design and Categorical Reporting {#report}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Component</th><th scope="col">Include</th></tr></thead><tbody><tr><th scope="row">Design</th><td>Sampling units, categories, missingness, independence</td></tr><tr><th scope="row">Descriptives</th><td>Counts, margins, conditional proportions</td></tr><tr><th scope="row">Inference</th><td>Null, χ²(df,N), p, assumption checks</td></tr><tr><th scope="row">Magnitude</th><td>V and meaningful rate contrasts with uncertainty</td></tr><tr><th scope="row">Limitations</th><td>Design, confounding, multiplicity</td></tr></tbody></table></div></div>
+~~~
+
+::: {.notes}
+For a 2×2 table, confidence intervals for risk differences or ratios can supplement the omnibus statistic. Avoid selective cell-level claims; distinguish planned from exploratory analyses. (2 min)
+:::
+
+## Expected Frequencies as a Statistical Null Model {#null-model}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Method</th><th scope="col">Null model / comparison</th></tr></thead><tbody><tr><th scope="row">t-tests</th><td>Mean or mean contrast at null value</td></tr><tr><th scope="row">ANOVA</th><td>One mean versus separate group means</td></tr><tr><th scope="row">Goodness of fit</th><td>Specified category probabilities</td></tr><tr><th scope="row">Independence</th><td>Joint probabilities factor into marginals</td></tr></tbody></table></div><p class="discussion">What do residuals represent when outcomes are counts instead of scores?</p></div>
+~~~
+
+::: {.notes}
+The general pattern is discrepancy from a null model; Pearson count residuals have different scaling and distributions than OLS residuals. Avoid equating chi-square with ANOVA F. (2 min)
+:::
+
+## From Categorical Association to Logistic Regression {#logistic}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div class="formula-panel"><p class="formula">log[p/(1−p)] = β₀ + β₁X</p></div><p>A binary-outcome model relates the probability of an event to predictors through log odds.</p><p class="subtle">Conceptual preview: multiple predictors, adjusted associations and design-aware extensions.</p><p class="discussion">How does this differ from modeling a numerical outcome with a straight line?</p></div>
+~~~
+
+::: {.notes}
+The inverse-logit maps the linear predictor to probabilities between 0 and 1. Logistic regression can address adjusted associations; adjustment alone is not causation. Formal calculation is beyond the scope of this lecture. (1 min)
+:::
+
+## Check Your Understanding and Apply {#knowledge-check}
+
+~~~{=html}
+<div class="lecture-content chilecture"><div data-question-set><div class="quiz-actions"><button type="button" data-qprev>Previous question</button><span data-qcount>1 / 5</span><button type="button" data-qnext>Next question</button></div><div data-qpage="0" ><div class="question" data-question data-answer="1" data-explanation="One categorical variable compared to specified proportions is a goodness-of-fit question."><p>A survey tests whether three categories follow prespecified probabilities. Which method?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="chi-0" value="0">Independent t-test</label><label><input type="radio" name="chi-0" value="1">Chi-square goodness of fit</label><label><input type="radio" name="chi-0" value="2">Paired t-test</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="1" hidden><div class="question" data-question data-answer="2" data-explanation="Expected=20×28/60≈9.333. Expected counts need not be integers."><p>Three intervention groups have 20 participants each; 28 of 60 improve. What is the expected improved count per group under independence?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="chi-1" value="0">28</label><label><input type="radio" name="chi-1" value="1">20</label><label><input type="radio" name="chi-1" value="2">9.333</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="2" hidden><div class="question" data-question data-answer="0" data-explanation="(3−1)(2−1)=2."><p>For a 3×2 table, what are the degrees of freedom?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="chi-2" value="0">2</label><label><input type="radio" name="chi-2" value="1">5</label><label><input type="radio" name="chi-2" value="2">6</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="3" hidden><div class="question" data-question data-answer="1" data-explanation="V=√(3.75/(60×1))=.25. Non-rejection at .05 does not prove equality."><p>Observed improved counts 12,10,6 of 20 each give χ²=3.75, p=.153. What is Cramér's V?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="chi-3" value="0">0.0625</label><label><input type="radio" name="chi-3" value="1">0.250</label><label><input type="radio" name="chi-3" value="2">0.750</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="4" hidden><div class="question" data-question data-answer="2" data-explanation="The estimates are 60%,50%,30%; p=.153. Report design, assumptions and uncertainty rather than claiming equivalence or causality."><p>Which conclusion is warranted from this hypothetical intervention example?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="chi-4" value="0">All intervention probabilities are proven equal</label><label><input type="radio" name="chi-4" value="1">Intervention assignment necessarily caused improvement</label><label><input type="radio" name="chi-4" value="2">Report estimated rates and V; evidence is insufficient to reject independence at .05</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div></div></div>
+~~~
+
+::: {.notes}
+Transfer 3×2 table [[12,8],[10,10],[6,14]]. Expected counts per row [9.333,10.667], df2, chi3.75,p.153355,V.25. Ask students to write a concise report. (3 min)
+:::
+
+## Key Takeaways {#takeaways}
+
+~~~{=html}
+<div class="lecture-content chilecture"><ul class="compact-list"><li>Start with the null model and calculate expected counts.</li><li>Pearson chi-square sums scaled squared discrepancies.</li><li>Goodness of fit and independence ask different questions.</li><li>Residuals and conditional rates preserve direction; V describes magnitude.</li><li>Design and assumptions govern interpretation.</li></ul><p class="discussion">Next topic: Correlation and Scatterplots.</p></div>
+~~~
+
+::: {.notes}
+Transition to quantitative association, covariance and linear relationships. (1 min)
+:::

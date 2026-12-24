@@ -49,6 +49,8 @@ Comprehensive lectures with worked examples, applied case studies, interactive d
 
 [Chi-Square Tests for Categorical Data](lectures/chi-square.qmd) — goodness of fit, independence, residuals, and categorical association.
 
+[Correlation and Scatterplots](lectures/correlation.qmd) — standardized covariance, scatterplot diagnostics, correlation inference, and agreement.
+
 ## Learning pathway
 
 The 18-week learning pathway is organized into seven units, beginning with research questions and descriptive statistics and progressing toward statistical inference, analysis, and communication. All 17 interactive resources are available for independent practice. The week labels suggest a semester-length sequence; learners can work through the material at their own pace.

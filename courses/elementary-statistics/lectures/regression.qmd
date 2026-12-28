@@ -1,0 +1,478 @@
+---
+pagetitle: "Simple Linear Regression"
+format:
+  revealjs:
+    include-after-body:
+      - include-components.html
+      - include-regression.html
+---
+
+## Simple Linear Regression {#title .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="title-body"><p class="dark-copy course-title">Elementary Statistics for Psychology</p><h1>Simple Linear<br>Regression</h1><div class="dark-rule"></div><p class="dark-copy">Fred J. Pasquarella, M.A.</p><p class="dark-copy title-topic">Statistical Models, Inference and Prediction</p></div></div>
+~~~
+
+::: {.notes}
+Conclude the modeling sequence: fit, diagnose, estimate, predict and qualify conclusions. (1 min)
+:::
+
+## Learning Goals {#learning-goals}
+
+~~~{=html}
+<div class="lecture-content reglecture"><ul class="compact-list"><li>Interpret slope, intercept, fitted values and residuals.</li><li>Explain and calculate ordinary least-squares regression.</li><li>Partition observed variation and assess model fit.</li><li>Use residuals to investigate assumptions and influential observations.</li><li>Interpret slope inference, mean-response confidence intervals and individual prediction intervals.</li><li>Connect regression to the statistical methods developed throughout the course.</li></ul></div>
+~~~
+
+::: {.notes}
+Primary model: simple OLS with an intercept; normal, independent, constant-variance errors for exact classical inference. (1 min)
+:::
+
+## Describing and Predicting Outcomes {#problem}
+
+~~~{=html}
+<div class="lecture-content reglecture"><p>Our fictional study records study hours and attention scores. We want to describe their association and estimate a score for a given number of study hours.</p><p class="discussion">If two students study for the same number of hours, must they have the same attention score?</p></div>
+~~~
+
+::: {.notes}
+Recall the correlation data. Distinguish a conditional mean from individual observations. All examples are synthetic, not causal claims. (3 min)
+:::
+
+## What Is a Statistical Model? {#model}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">Outcome = systematic component + unexplained component</p></div><ul class="compact-list"><li>A model summarizes a pattern in the data.</li><li>It makes assumptions about the relationship and variability.</li><li>We can assess what it predicts, what it leaves unexplained, and where it fails.</li></ul></div>
+~~~
+
+::: {.notes}
+A model is a representation, not reality. An error is an unobserved departure from the population mean function; a residual is the observed departure from a fitted model. (2 min)
+:::
+
+## Revisiting the Mean as a Model {#mean-model}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">Yᵢ = β₀ + εᵢ</p><p class="formula">Ŷᵢ = Ȳ = 50</p></div><div data-reg-static="mean"><svg viewBox="0 0 900 205" role="img" aria-label="Mean-only model and residuals"></svg></div><p class="discussion">What information does this model ignore?</p></div>
+~~~
+
+::: {.notes}
+The intercept-only OLS model predicts 50 for every student; total squared residuals 994.5. Connect central tendency and one-sample t-test. (2 min)
+:::
+
+## Adding a Continuous Predictor {#predictor}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">Yᵢ = β₀ + β₁Xᵢ + εᵢ</p></div><div data-reg-static="fit"><svg viewBox="0 0 900 205" role="img" aria-label="Study data and fitted regression line"></svg></div><p class="discussion">What might improve when the model uses study hours?</p></div>
+~~~
+
+::: {.notes}
+Compare with categorical predictors from ANOVA. Predictor variation lets the fitted mean vary. Additional predictors can reduce training SSE without guaranteeing better prediction. (2 min)
+:::
+
+## Observed, Fitted and Residual Values {#residual}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">eᵢ = yᵢ − ŷᵢ</p></div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Actual</th><th scope="col">Fitted</th><th scope="col">Residual</th></tr></thead><tbody><tr><th scope="row">55</th><td>52</td><td>+3</td></tr><tr><th scope="row">48</th><td>52</td><td>−4</td></tr><tr><th scope="row">52</th><td>52</td><td>0</td></tr></tbody></table></div><p class="discussion">Does a nonzero residual prove the observation is wrong?</p></div>
+~~~
+
+::: {.notes}
+These three values are illustrative arithmetic, separate from the worked dataset. Residuals are vertical differences in outcome units, not perpendicular distances or necessarily errors in measurement. (2 min)
+:::
+
+## Introducing the Regression Equation {#equation}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">Ŷ = b₀ + b₁X</p></div><ul class="compact-list"><li>b₀: fitted intercept.</li><li>b₁: fitted change in Y per unit increase in X.</li><li>ŷ: fitted conditional mean at a particular X.</li></ul><p class="subtle">Population parameters β₀ and β₁ are unknown; b₀ and b₁ are sample estimates.</p></div>
+~~~
+
+::: {.notes}
+Distinguish population regression function and fitted equation. The conditional mean is not a guarantee for an individual. (2 min)
+:::
+
+## Interpreting the Slope {#slope}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">b₁ = 3.17 score points per hour</p></div><p>A student with one additional study hour has a fitted attention score about 3.17 points higher.</p><p class="discussion">Why is this not a statement about the effect of assigning an additional hour of study?</p></div>
+~~~
+
+::: {.notes}
+Association is between values in the fitted model. An intervention effect requires causal design and assumptions; do not conflate between-person and within-person change. (1 min)
+:::
+
+## Interpreting the Intercept {#intercept}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">b₀ ≈ 32.57</p></div><p>The fitted mean at zero study hours is 32.57.</p><p class="subtle">Observed study hours range from 1 to 10. Zero is outside this range.</p><p class="discussion">Can an intercept be mathematically necessary but substantively unhelpful?</p></div>
+~~~
+
+::: {.notes}
+Yes. Centering X at a meaningful reference changes intercept but preserves fitted values and slope. Avoid interpreting an extrapolated intercept as a measured average. (1 min)
+:::
+
+## Examining the Observed Data {#data}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="two-col"><div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Student</th><th scope="col">Hours</th><th scope="col">Score</th></tr></thead><tbody><tr><th scope="row">1</th><td>1</td><td>32.5</td></tr><tr><th scope="row">2</th><td>2</td><td>41.5</td></tr><tr><th scope="row">3</th><td>3</td><td>40.5</td></tr><tr><th scope="row">4</th><td>4</td><td>51.5</td></tr><tr><th scope="row">5</th><td>5</td><td>42.5</td></tr></tbody></table></div></div><div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Student</th><th scope="col">Hours</th><th scope="col">Score</th></tr></thead><tbody><tr><th scope="row">6</th><td>6</td><td>55.5</td></tr><tr><th scope="row">7</th><td>7</td><td>54.5</td></tr><tr><th scope="row">8</th><td>8</td><td>53.5</td></tr><tr><th scope="row">9</th><td>9</td><td>66.5</td></tr><tr><th scope="row">10</th><td>10</td><td>61.5</td></tr></tbody></table></div></div></div><p class="subtle">Same ten fictional observations as the correlation lecture and the standalone interactive regression lesson.</p></div>
+~~~
+
+::: {.notes}
+Mean X=5.5; mean Y=50. Preserve the paired observations. Study scores are arbitrary illustrative units. (2 min)
+:::
+
+## Visualizing Possible Fitted Lines {#possible-lines}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div data-reg-static="candidates"><svg viewBox="0 0 900 250" role="img" aria-label="Alternative candidate lines on the same study data"></svg></div><p class="discussion">How can we choose a line without relying on visual judgment alone?</p></div>
+~~~
+
+::: {.notes}
+Show the mean line, illustrative 35+2X, and OLS 32.5667+3.1697X. All evaluated against the same data. (1 min)
+:::
+
+## Calculating Residuals {#calculate-residuals}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Hours</th><th scope="col">Actual</th><th scope="col">Fitted</th><th scope="col">Residual</th></tr></thead><tbody><tr><th scope="row">1</th><td>32.50</td><td>35.74</td><td>−3.24</td></tr><tr><th scope="row">2</th><td>41.50</td><td>38.91</td><td>+2.59</td></tr><tr><th scope="row">3</th><td>40.50</td><td>42.08</td><td>−1.58</td></tr><tr><th scope="row">4</th><td>51.50</td><td>45.25</td><td>+6.25</td></tr></tbody></table></div><p class="formula">e = y − (32.5667 + 3.1697x)</p></div>
+~~~
+
+::: {.notes}
+Use unrounded coefficients. With an intercept, least-squares residuals sum to zero (up to rounding). The sum of squared residuals is not zero. (2 min)
+:::
+
+## Understanding Ordinary Least Squares {#least-squares}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">SSE = Σ(yᵢ − b₀ − b₁xᵢ)²</p></div><p>Choose the intercept and slope that minimize SSE.</p><ul class="compact-list"><li>Squaring prevents positive and negative errors from canceling.</li><li>Large residuals receive more weight.</li><li>The minimized criterion concerns vertical outcome deviations.</li></ul></div>
+~~~
+
+::: {.notes}
+OLS is the unique minimizing line when X varies; fitting coefficients does not require normality. Inference requires additional assumptions. (2 min)
+:::
+
+## Interactive Least-Squares Fitting {#manual-fitting}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div data-reg-manual class="reg-sim"><div class="reg-controls"><label for="reg-intercept">Intercept: <output data-out="reg-intercept">35</output></label><input id="reg-intercept" type="range" min="20" max="60" step="0.01" value="35"><label for="reg-slope">Slope: <output data-out="reg-slope">2</output></label><input id="reg-slope" type="range" min="-2" max="6" step="0.01" value="2"><button type="button" data-mean>Mean-only model</button><button type="button" data-best>Fit least squares</button><button type="button" data-reset>Reset</button></div><div><svg viewBox="0 0 900 245" role="img" aria-label="Candidate line and vertical residuals"></svg><div data-manual-result class="reg-results" aria-live="polite"></div><p class="subtle" data-manual-note></p></div></div></div>
+~~~
+
+::: {.notes}
+Start with 35+2X. Try to minimize SSE manually. Mean-only SSE=994.5; exact OLS SSE=165.6242424. Best-fit button uses unrounded coefficients; slider editing switches to displayed increments. Compare squared errors, not just counts above or below the line. (4 min)
+:::
+
+## Calculating the Regression Slope {#calculate-slope}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">b₁ = Σ[(xᵢ−X̄)(yᵢ−Ȳ)] / Σ(xᵢ−X̄)²</p><p class="formula">= 261.5 / 82.5 ≈ 3.1697</p></div><p class="subtle">Equivalent: b₁ = r(sY/sX) in simple OLS with an intercept.</p></div>
+~~~
+
+::: {.notes}
+Reuse covariance and standardized-score examples. Numerator 261.5, denominator 82.5. Distinguish slope units from unitless r. (2 min)
+:::
+
+## Calculating the Intercept {#calculate-intercept}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">b₀ = Ȳ − b₁X̄</p><p class="formula">= 50 − 3.169696… × 5.5 ≈ 32.5667</p></div><p class="discussion">Why must the least-squares line pass through the point (X̄, Ȳ)?</p></div>
+~~~
+
+::: {.notes}
+Setting intercept to mean Y minus slope times mean X makes the fitted mean equal observed mean. This property assumes the intercept is included. (1 min)
+:::
+
+## Constructing the Fitted Equation {#fitted-equation}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">Ŷ = 32.5667 + 3.1697X</p></div><div data-reg-static="fit"><svg viewBox="0 0 900 220" role="img" aria-label="Final fitted line"></svg></div><p class="subtle">Slope ≈ 3.17 points/hour; intercept ≈ 32.57 points.</p></div>
+~~~
+
+::: {.notes}
+Interpret coefficients in units and context. Predicted conditional mean at X=5.5 equals 50. (2 min)
+:::
+
+## Calculating and Interpreting Predictions {#predictions}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">ŷ(6) = 32.5667 + 3.1697(6) ≈ 51.58</p></div><p>At six hours, the fitted conditional mean is 51.58. The observed score for the student with six hours is 55.50.</p><p class="formula">e = 55.50 − 51.5848 ≈ +3.92</p><p class="discussion">What remains unknown about a new student at six hours?</p></div>
+~~~
+
+::: {.notes}
+The individual outcome may differ; there is also estimation uncertainty. Calculate intervals later. An observed in-sample residual is not independent future prediction error. (2 min)
+:::
+
+## Revisiting Total Variation {#total-variation}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">SST = Σ(yᵢ−Ȳ)² = 994.5</p></div><p>The intercept-only model leaves all observed variation in its residuals.</p><p class="discussion">How much does adding study hours reduce this residual variation?</p></div>
+~~~
+
+::: {.notes}
+The same total SS concept used in ANOVA. In-sample decomposition with intercept; no distribution assumption needed for algebra. (2 min)
+:::
+
+## Explained and Residual Sums of Squares {#partition}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div data-reg-partition></div><div class="formula-panel"><p class="formula">SST = SSR + SSE</p></div><p class="discussion">What does the regression sum of squares represent?</p></div>
+~~~
+
+::: {.notes}
+SSR=828.8757576, SSE=165.6242424, SST=994.5. Explained variation refers to fit, not causal mechanism. Orthogonality of fitted deviations and residuals ensures identity. (2 min)
+:::
+
+## Calculating and Interpreting R² {#r-squared}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">R² = 1 − SSE/SST</p><p class="formula">= 1 − 165.6242/994.5 ≈ .83346</p></div><p>About 83.35% of the observed variation in attention scores is accounted for by the fitted line.</p><p class="subtle">In simple OLS with an intercept, R²=r².</p></div>
+~~~
+
+::: {.notes}
+R² is a training-data measure. It is not the percent of individual outcomes predicted correctly, a causal fraction, or guaranteed future fit. (2 min)
+:::
+
+## Residual Standard Error {#residual-se}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">s = √[SSE/(n−2)]</p><p class="formula">= √(165.6242/8) ≈ 4.550</p></div><p class="discussion">Why use n−2 degrees of freedom rather than n−1?</p></div>
+~~~
+
+::: {.notes}
+Two coefficients estimated; residual standard error estimates the common conditional error SD under model assumptions. Distinguish from SE of slope and RMSE with n denominator. (2 min)
+:::
+
+## Constructing and Interpreting Residual Plots {#residual-plot}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div data-reg-static="residuals"><svg viewBox="0 0 900 250" role="img" aria-label="Residuals plotted against fitted values"></svg></div><ul class="compact-list"><li>Look for systematic curvature, changing spread and unusual observations.</li><li>Residuals should not show a persistent systematic mean pattern when the mean function is appropriate.</li></ul></div>
+~~~
+
+::: {.notes}
+Plot actual calculated residuals. Small sample gives limited diagnostic evidence; lack of obvious pattern does not prove assumptions. Independence requires design and, when relevant, time-order checks. (2 min)
+:::
+
+## Interactive Regression Diagnostics {#diagnostics}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div data-reg-diagnostics class="reg-sim"><div class="reg-controls"><label for="reg-pattern">Hypothetical data</label><select id="reg-pattern"><option value="study" selected>Original study data</option><option value="curve" >Curved mean pattern</option><option value="fan" >Increasing residual spread</option><option value="influence" >Add low score at high X</option></select><button type="button" data-omit>Compare without added point</button><button type="button" data-reset>Reset</button></div><div><svg viewBox="0 0 900 245" role="img" aria-label="Scatterplot and residual plot"></svg><div data-diagnostics-result class="reg-results" aria-live="polite"></div><p class="subtle" data-diagnostics-note></p></div></div></div>
+~~~
+
+::: {.notes}
+The chart fits each actual synthetic dataset and plots its calculated residuals, not arbitrary residual sketches. Curved example has centered quadratic component, fan example alternating increasing deviations, influence example adds (11,20). Compare largest leverage and residual magnitude; omission button is a sensitivity comparison only. Never exclude valid data merely to improve a result. (3 min)
+:::
+
+## Where Things Go Wrong: Evaluating Model Quality {#quality}
+
+~~~{=html}
+<div class="lecture-content reglecture"><ul class="compact-list"><li>Linearity: appropriate conditional mean function.</li><li>Independence of errors and appropriate sampling design.</li><li>Constant error variance for classical standard errors.</li><li>Normal errors for exact small-sample classical t and prediction inference.</li><li>Unusual residual, high leverage and influence are different concepts.</li></ul><p class="discussion">Can a high R² coexist with a poorly specified model?</p></div>
+~~~
+
+::: {.notes}
+Yes. Leverage depends on X location; residual depends on deviation from fit; influence depends on how fitted results change. Heteroscedasticity may call for robust SE; dependence for design-aware inference. Normality of X is not required. (2 min)
+:::
+
+## Sampling Variability of Regression Coefficients {#sampling}
+
+~~~{=html}
+<div class="lecture-content reglecture"><p>A new sample from the same population would generally produce a different fitted intercept and slope.</p><div class="formula-panel"><p class="formula">b₁ estimates β₁</p></div><p class="discussion">What affects the precision of a slope estimate?</p></div>
+~~~
+
+::: {.notes}
+Connect sampling distributions. Under fixed X and classical assumptions, b1 is normal with variance sigma²/Sxx; with estimated sigma, standardized statistic follows t(n−2). Greater predictor spread, lower error variance and sufficient independent observations improve precision. (2 min)
+:::
+
+## Standard Error of the Slope {#slope-se}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">SE(b₁) = s / √[Σ(xᵢ−X̄)²]</p><p class="formula">= 4.550058 / √82.5 ≈ 0.500945</p></div><p class="subtle">Units: attention-score points per study hour.</p><p class="discussion">How does residual variability differ from uncertainty about the slope?</p></div>
+~~~
+
+::: {.notes}
+s describes estimated conditional error SD in score units. Slope SE describes sampling variability in slope units. Holding other factors fixed, larger Sxx reduces slope SE. (2 min)
+:::
+
+## Hypothesis Testing for the Regression Slope {#slope-test}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">H₀: β₁ = 0; H₁: β₁ ≠ 0</p><p class="formula">t = b₁ / SE(b₁) ≈ 6.327</p></div><p>df=8; two-sided p=.000226.</p><p class="subtle">Under the classical simple-regression model. Same t and p as the correlation test of zero population correlation under its model.</p></div>
+~~~
+
+::: {.notes}
+Reject H0 at .05. Under normal independent homoscedastic errors conditional on X, this t reference is exact. Correlation test uses independent bivariate normal pairs. Algebraic identity t and F=t² holds for simple OLS with intercept. (2 min)
+:::
+
+## Confidence Intervals for Regression Coefficients {#slope-ci}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">95% CI: b₁ ± t* SE(b₁)</p><p class="formula">3.169697 ± 2.306004 × 0.500945</p><p class="formula">[2.015, 4.325] points/hour</p></div><p class="discussion">Does this interval describe individual attention scores?</p></div>
+~~~
+
+::: {.notes}
+No. It estimates the population slope. Intercept also has an SE, but interpreting it at zero may involve extrapolation. Report magnitude, uncertainty and design, not causal effects. (2 min)
+:::
+
+## Confidence Versus Prediction Intervals {#interval-types}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="formula-panel"><p class="formula">Mean-response SE = s√h₀</p><p class="formula">Individual prediction SE = s√(1+h₀)</p><p class="formula">h₀ = 1/n + (x₀−X̄)²/Sxx</p></div><p>At six hours: fitted 51.58; 95% mean CI [48.22,54.95]; 95% prediction interval [40.57,62.60].</p><p class="subtle">Pointwise intervals: estimated mean versus one new independent observation.</p></div>
+~~~
+
+::: {.notes}
+Both use t* with n−2 df under the classical normal homoscedastic model. Prediction includes irreducible outcome variability. These are not simultaneous confidence bands. Neither accounts for model misspecification. (3 min)
+:::
+
+## Interactive Prediction and Extrapolation {#prediction-explorer}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div data-reg-prediction class="reg-sim"><div class="reg-controls"><label for="reg-hours">Study hours: <output data-out="reg-hours">6</output></label><input id="reg-hours" type="range" min="0" max="14" step="0.5" value="6"><label for="reg-level">Interval level</label><select id="reg-level"><option value="0.9" >90%</option><option value="0.95" selected>95%</option><option value="0.99" >99%</option></select><button type="button" data-reset>Reset</button></div><div><svg viewBox="0 0 900 240" role="img" aria-label="Fitted line, pointwise confidence and prediction interval envelopes"></svg><div data-prediction-result class="reg-results" aria-live="polite"></div><p class="subtle" data-prediction-note></p></div></div></div>
+~~~
+
+::: {.notes}
+Compare x=5.5,6,10,14 and 0. Mean CI narrowest at mean X; individual PI always wider at each X. Shaded outside 1–10 marks extrapolation. Intervals assume the same model holds at chosen X, which is not verified outside observed range. Pointwise envelopes, not simultaneous bands. (4 min)
+:::
+
+## Predicting Reaction Time from Sleep Duration {#sleep}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div data-reg-static="sleep"><svg viewBox="0 0 900 235" role="img" aria-label="Fictional sleep and reaction time observations with fitted line"></svg></div><p>Fitted slope ≈ −16.87 milliseconds/hour; R²=.826.</p><p class="discussion">How would you interpret the sign in original measurement units?</p></div>
+~~~
+
+::: {.notes}
+Same eight sleep/reaction pairs as correlation lecture. Fitted reaction time=381.2406−16.8672×sleep. Lower ms means faster response; not evidence of a causal effect of sleep. (2 min)
+:::
+
+## Where Predictions Become Unreliable {#unreliable}
+
+~~~{=html}
+<div class="lecture-content reglecture"><ul class="compact-list"><li>Beyond the observed sleep range (4–8 hours).</li><li>When the linear pattern no longer holds.</li><li>When measurement conditions or populations change.</li><li>When individual uncertainty is too large for the decision.</li></ul><p>At seven hours: fitted 263.17 ms; illustrative 95% individual PI [233.49,292.85] ms.</p><p class="discussion">Would the model justify a prediction at zero hours?</p></div>
+~~~
+
+::: {.notes}
+No, that is far outside the observed predictor range. Interval computed under model; actual repeated measures or confounders could invalidate it. Avoid treating linear extrapolation as a physical law. (2 min)
+:::
+
+## Professional Practice {#professional .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="divider-body"><p class="dark-copy">Forecasting service-intake workload and evaluating model performance</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to applied context.
+:::
+
+## Predicting Service Demand and Resource Requirements {#workload}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div data-reg-static="workload"><svg viewBox="0 0 900 220" role="img" aria-label="Fictional monthly referral counts and intake workload"></svg></div><p>Eight illustrative months; predictor = referrals received; outcome = intake workload hours.</p><div class="formula-panel"><p class="formula">Ŷ = 6.786 + 0.47619X</p></div></div>
+~~~
+
+::: {.notes}
+Synthetic pairs (40,26),(50,29),(60,38),(70,37),(80,48),(90,49),(100,54),(110,59). Slope .476 hours/referral, R²=.96984. Monthly observations may not be independent; fit is illustrative, not validated forecast. (2 min)
+:::
+
+## Model Performance and Operational Decisions {#operational}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">At 100 referrals</th><th scope="col">Model estimate</th></tr></thead><tbody><tr><th scope="row">Predicted intake hours</th><td>54.40</td></tr><tr><th scope="row">95% mean-response CI</th><td>[51.56,57.25]</td></tr><tr><th scope="row">95% individual month PI</th><td>[48.27,60.54]</td></tr><tr><th scope="row">In-sample R²</th><td>.970</td></tr></tbody></table></div><p class="discussion">Would staffing to exactly 54.4 hours be an adequate capacity plan?</p></div>
+~~~
+
+::: {.notes}
+Illustrative classical intervals only; independent stable normal errors are not established for these synthetic months. Consider service-level goals, demand variability, scheduling, fixed staffing, and other workload. A future month needs prediction uncertainty. (2 min)
+:::
+
+## Where Things Go Wrong: Organizational Prediction {#forecasting}
+
+~~~{=html}
+<div class="lecture-content reglecture"><ul class="compact-list"><li>In-sample R² is not future forecasting accuracy.</li><li>Seasonality, policy and capacity changes can shift patterns.</li><li>Adjacent months may have dependent errors.</li><li>Use time-ordered validation, evaluate forecast errors, and monitor drift.</li></ul><p class="discussion">How would you evaluate this model on later months without using those months to fit it?</p></div>
+~~~
+
+::: {.notes}
+Introduce held-out future observations, avoid leakage, compare errors to a simple baseline, and assess calibration. No predictive performance claim for fictional data. (2 min)
+:::
+
+## Clinical Practice {#clinical .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="divider-body"><p class="dark-copy">Baseline, follow-up and individual prediction</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to applied context.
+:::
+
+## Predicting Follow-Up Outcomes from Baseline {#follow-up}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div data-reg-static="clinical"><svg viewBox="0 0 900 220" role="img" aria-label="Baseline and follow-up scores with identity reference and fitted line"></svg></div><p>Fictional same-scale symptom scores (higher = more symptoms). Fitted follow-up = 28.8 + 0.44 × baseline.</p><p class="discussion">Why can a very high baseline predict a less extreme follow-up?</p></div>
+~~~
+
+::: {.notes}
+Pairs baseline30,40,50,60,70,80 follow-up42,45,54,52,62,63. Mean baseline55, mean follow-up53. Explain regression toward the mean in standardized units when correlation imperfect; in raw units depends on means and SDs. Measurement error and selection can contribute, not necessarily treatment effect. (2 min)
+:::
+
+## Individual Prediction and Clinical Interpretation {#clinical-prediction}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Baseline = 80</th><th scope="col">Illustrative result</th></tr></thead><tbody><tr><th scope="row">Predicted follow-up</th><td>64.00</td></tr><tr><th scope="row">95% mean-response CI</th><td>[58.57,69.43]</td></tr><tr><th scope="row">95% individual PI</th><td>[54.74,73.26]</td></tr></tbody></table></div><p class="discussion">Does an expected reduction prove treatment effectiveness or guarantee an individual improves?</p></div>
+~~~
+
+::: {.notes}
+No. Regression toward the mean is distinct from the method and from causal effect. Data are invented, no clinical recommendations. A prediction model requires validation, appropriate outcome measures and individual context. (2 min)
+:::
+
+## Research Practice {#research .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="divider-body"><p class="dark-copy">Reproducible reporting and extensions</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to applied context.
+:::
+
+## Transparent and Reproducible Regression Reporting {#report}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Component</th><th scope="col">Include</th></tr></thead><tbody><tr><th scope="row">Design</th><td>Units, sample, measurement, predictor range</td></tr><tr><th scope="row">Fit</th><td>Equation, coefficients, R² and residual SE</td></tr><tr><th scope="row">Inference</th><td>Slope SE, t(df), p and CI; assumptions</td></tr><tr><th scope="row">Prediction</th><td>Target, interval type and extrapolation</td></tr><tr><th scope="row">Diagnostics</th><td>Residuals, influence and validation</td></tr><tr><th scope="row">Limitations</th><td>Missingness, design and causal scope</td></tr></tbody></table></div></div>
+~~~
+
+::: {.notes}
+Worked report: b1=3.17 points/hour, SE=.501, t(8)=6.33,p<.001,95% CI[2.015,4.325],R²=.833,s=4.55,n=10. Synthetic data. Include scatterplot, explain fit assumptions; avoid claiming population or causal validity without design. (3 min)
+:::
+
+## Beyond Simple Linear Regression {#extensions}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Extension</th><th scope="col">Purpose</th></tr></thead><tbody><tr><th scope="row">Multiple linear regression</th><td>Include additional predictors</td></tr><tr><th scope="row">Polynomial regression</th><td>Represent curved mean relationships</td></tr><tr><th scope="row">Logistic regression</th><td>Model binary outcome probabilities</td></tr><tr><th scope="row">Multilevel models</th><td>Represent clustered or hierarchical data</td></tr><tr><th scope="row">Repeated-measures models</th><td>Represent within-person dependence</td></tr></tbody></table></div><p class="subtle">Conceptual extensions: choose the model for the question, outcome and data structure.</p></div>
+~~~
+
+::: {.notes}
+Do not imply every extension is OLS or every statistical model uses normally distributed errors. Multiple regression adjusted relationships are not automatically causal. (2 min)
+:::
+
+## Check Your Understanding and Apply {#knowledge-check}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div data-question-set><div class="quiz-actions"><button type="button" data-qprev>Previous question</button><span data-qcount>1 / 5</span><button type="button" data-qnext>Next question</button></div><div data-qpage="0" ><div class="question" data-question data-answer="1" data-explanation="Slope describes the fitted association in original units, not a guaranteed individual or causal effect."><p>A fitted slope is −4 points per hour. What does it mean?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="reg-0" value="0">Every individual loses four points causally</label><label><input type="radio" name="reg-0" value="1">The fitted conditional mean decreases four points per additional hour</label><label><input type="radio" name="reg-0" value="2">The intercept is −4</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="1" hidden><div class="question" data-question data-answer="1" data-explanation="Actual minus fitted: 55−52=+3."><p>A fitted score is 52 and the actual score is 55. What is the residual?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="reg-1" value="0">−3</label><label><input type="radio" name="reg-1" value="1">+3</label><label><input type="radio" name="reg-1" value="2">107</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="2" hidden><div class="question" data-question data-answer="2" data-explanation="R²=1−50/200=.75, the fraction of observed variation accounted for by the fit."><p>An intercept-containing model has SST=200 and SSE=50. What is R²?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="reg-2" value="0">.25</label><label><input type="radio" name="reg-2" value="1">.50</label><label><input type="radio" name="reg-2" value="2">.75</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="3" hidden><div class="question" data-question data-answer="2" data-explanation="The individual prediction interval includes additional outcome variability and is wider under the classical model."><p>Which interval targets one new independent outcome at a specified X?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="reg-3" value="0">Slope confidence interval</label><label><input type="radio" name="reg-3" value="1">Mean-response confidence interval</label><label><input type="radio" name="reg-3" value="2">Individual prediction interval</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="4" hidden><div class="question" data-question data-answer="1" data-explanation="In-sample fit and significance do not establish validity beyond the observed range."><p>A stress-score model fitted over 4–8 hours of sleep has high R². Is a prediction at 12 hours automatically reliable?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="reg-4" value="0">Yes, because R² is high</label><label><input type="radio" name="reg-4" value="1">No; extrapolation and future performance require separate evaluation</label><label><input type="radio" name="reg-4" value="2">Yes, if the slope is significant</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div></div></div>
+~~~
+
+::: {.notes}
+Transfer: synthetic regression with sleep hours predictor and stress outcome, slope−4, intercept50, predict at6=26; actual29 gives residual+3. SST200 SSE50 R²=.75. Ask learners to write a qualified report, identify missing inferential information, and explain individual uncertainty. (3 min)
+:::
+
+## Statistical Methods as Connected Models {#methods}
+
+~~~{=html}
+<div class="lecture-content reglecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Method</th><th scope="col">Model or statistical question</th></tr></thead><tbody><tr><th scope="row">One-sample t</th><td>Intercept-only mean versus a reference</td></tr><tr><th scope="row">Paired t</th><td>Mean of independent differences</td></tr><tr><th scope="row">Independent t / ANOVA</th><td>Mean models with categorical predictors</td></tr><tr><th scope="row">Chi-square</th><td>Observed counts versus null expectations</td></tr><tr><th scope="row">Correlation</th><td>Standardized linear association</td></tr><tr><th scope="row">Simple regression</th><td>Conditional mean using continuous predictor</td></tr></tbody></table></div><p class="subtle">Classical two-group pooled t² = one-way F; simple regression slope t² = regression F. Welch and paired designs require their own assumptions.</p></div>
+~~~
+
+::: {.notes}
+Explain the nested-model link: regression F=(SSR/1)/(SSE/(n−2))≈40.036, equals slope t². Pearson r² equals simple OLS R² with intercept. Chi-square is a count-discrepancy model, not another OLS mean test. (2 min)
+:::
+
+## Course Synthesis: Learning from Data {#synthesis}
+
+~~~{=html}
+<div class="lecture-content reglecture"><ul class="compact-list"><li>Start with a substantive research question and an appropriate design.</li><li>Describe distributions, variability and relationships.</li><li>Model the pattern and evaluate unexplained variation.</li><li>Quantify uncertainty and distinguish evidence from importance.</li><li>Examine assumptions, alternatives and prediction limits.</li><li>Communicate conclusions with context, transparency and appropriate qualification.</li></ul><p class="discussion">Statistics is a framework for learning from data, not merely a collection of formulas.</p></div>
+~~~
+
+::: {.notes}
+Close the sixteen-lecture sequence. Connect to method selection, communication and cumulative-review interactive lessons in the course pathway. Encourage reproducible analysis using public or synthetic data. (1 min)
+:::

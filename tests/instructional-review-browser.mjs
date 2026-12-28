@@ -271,5 +271,18 @@ try{
  await goLecture('knowledge-check');const q=page.locator('#knowledge-check [data-question]').first();await q.locator('input[value="0"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Not quite/);await q.locator('input[value="1"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Correct/);
  assert.deepEqual(errors,[]);
  }
- console.log('All instructional browser checks passed, including all fifteen native lectures.');
+ {
+ errors=[];
+ const rgResponse=await page.goto(base.replace('/lessons/','/lectures/')+'regression.html');assert.ok(rgResponse.ok(),'regression lecture loads');
+ await page.waitForFunction(()=>window.Reveal?.isReady()&&window.RegressionTeaching);
+ assert.equal(await page.evaluate(()=>Reveal.getTotalSlides()),47);
+ const rgSet=async(id,v)=>page.locator('#'+id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},v);
+ await goLecture('manual-fitting');const m=page.locator('[data-reg-manual]');await m.locator('[data-mean]').click();assert.match(await m.locator('[data-manual-result]').innerText(),/Candidate SSE\s*994\.50/);await m.locator('[data-best]').click();assert.match(await m.locator('[data-manual-result]').innerText(),/Candidate SSE\s*165\.62/);assert.match(await m.locator('[data-manual-note]').innerText(),/Exact least-squares/);await rgSet('reg-slope',0);assert.doesNotMatch(await m.locator('[data-manual-result]').innerText(),/Candidate SSE\s*165\.62/);await m.locator('[data-reset]').click();
+ await goLecture('diagnostics');const d=page.locator('[data-reg-diagnostics]');await d.locator('#reg-pattern').selectOption('curve');assert.match(await d.locator('[data-diagnostics-note]').innerText(),/Curved residual/);await d.locator('#reg-pattern').selectOption('influence');assert.match(await d.locator('[data-diagnostics-note]').innerText(),/Amber point/);await d.locator('[data-omit]').click();assert.match(await d.locator('[data-diagnostics-result]').innerText(),/Fitted slope\s*3\.170/);await d.locator('[data-reset]').click();
+ await goLecture('prediction-explorer');const p=page.locator('[data-reg-prediction]');assert.match(await p.locator('[data-prediction-result]').innerText(),/51\.58/);assert.match(await p.locator('[data-prediction-result]').innerText(),/48\.22, 54\.95/);assert.match(await p.locator('[data-prediction-result]').innerText(),/40\.57, 62\.60/);await rgSet('reg-hours',14);assert.match(await p.locator('[data-prediction-note]').innerText(),/^Extrapolation/);await p.locator('#reg-level').selectOption('0.99');assert.match(await p.locator('[data-prediction-result]').innerText(),/99% individual PI/);await p.locator('[data-reset]').click();
+ await goLecture('knowledge-check');const q=page.locator('#knowledge-check [data-question]').first();await q.locator('input[value="0"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Not quite/);await q.locator('input[value="1"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Correct/);
+ await goLecture('synthesis');assert.match(await page.locator('#synthesis').innerText(),/framework for learning from data/);
+ assert.deepEqual(errors,[]);
+ }
+ console.log('All instructional browser checks passed, including all sixteen native lectures.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}

@@ -120,7 +120,7 @@ Mean X=5.5; mean Y=50. Preserve the paired observations. Study scores are arbitr
 ## Visualizing Possible Fitted Lines {#possible-lines}
 
 ~~~{=html}
-<div class="lecture-content reglecture"><div data-reg-static="candidates"><svg viewBox="0 0 900 250" role="img" aria-label="Alternative candidate lines on the same study data"></svg></div><p class="discussion">How can we choose a line without relying on visual judgment alone?</p></div>
+<div class="lecture-content reglecture"><div data-reg-static="candidates"><svg viewBox="0 0 900 250" role="img" aria-label="Alternative candidate lines on the same study data"></svg></div><p class="subtle">Teal: least squares · Gray dashed: mean only · Amber dashed: 35 + 2X</p><p class="discussion">How can we choose a line without relying on visual judgment alone?</p></div>
 ~~~
 
 ::: {.notes}

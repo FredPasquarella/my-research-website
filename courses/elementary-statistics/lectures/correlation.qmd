@@ -1,0 +1,458 @@
+---
+pagetitle: "Correlation and Scatterplots"
+format:
+  revealjs:
+    include-after-body:
+      - include-components.html
+      - include-correlation.html
+---
+
+## Correlation and Scatterplots {#title .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="title-body"><p class="dark-copy course-title">Elementary Statistics for Psychology</p><h1>Correlation<br>and Scatterplots</h1><div class="dark-rule"></div><p class="dark-copy">Fred J. Pasquarella, M.A.</p><p class="dark-copy title-topic">Quantitative Relationships and Statistical Models</p></div></div>
+~~~
+
+::: {.notes}
+Reconnect covariance, standardized scores, and statistical inference. Correlation summarizes linear association. (1 min)
+:::
+
+## Learning Goals {#learning-goals}
+
+~~~{=html}
+<div class="lecture-content corlecture"><ul class="compact-list"><li>Read scatterplots for direction, strength, form and unusual observations.</li><li>Calculate Pearson's r from covariance and standardized scores.</li><li>Investigate range restriction, nonlinear patterns and subgroup relationships.</li><li>Interpret a correlation test and approximate confidence interval.</li><li>Distinguish association, agreement, prediction and causation.</li><li>Connect correlation to simple linear regression.</li></ul></div>
+~~~
+
+::: {.notes}
+Primary method Pearson; Spearman and measurement agreement are conceptual extensions. (1 min)
+:::
+
+## Understanding Relationships Between Variables {#problem}
+
+~~~{=html}
+<div class="lecture-content corlecture"><p>A fictional study records study hours and attention assessment scores for the same students.</p><p class="discussion">Do students who study more tend to score higher? How consistent is the pattern? What else might explain it?</p></div>
+~~~
+
+::: {.notes}
+A relationship between two measured variables does not establish a causal effect. Begin with the scatterplot before summarizing. (3 min)
+:::
+
+## Bivariate Data and Paired Observations {#bivariate}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Student</th><th scope="col">Study hours (X)</th><th scope="col">Attention score (Y)</th></tr></thead><tbody><tr><th scope="row">1</th><td>1</td><td>32.5</td></tr><tr><th scope="row">2</th><td>2</td><td>41.5</td></tr><tr><th scope="row">3</th><td>3</td><td>40.5</td></tr></tbody></table></div><p class="discussion">What makes these two measurements a pair?</p></div>
+~~~
+
+::: {.notes}
+Each observation is a student with both values measured. Preserve actual links. Independent sampling units are students, not the twenty individual measurements. (2 min)
+:::
+
+## Constructing a Scatterplot {#scatterplot}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div data-cor-static="study"><svg viewBox="0 0 900 250" role="img" aria-label="Study hours and attention scores"></svg></div><p class="subtle">One dot per student; horizontal axis study hours, vertical axis attention score.</p><p class="discussion">What features of this plot would you describe before calculating anything?</p></div>
+~~~
+
+::: {.notes}
+Identify direction, strength, form, clusters, range and unusual points. Unlike a line chart, do not connect independent observations in arbitrary order. (2 min)
+:::
+
+## Direction of Association {#direction}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div data-cor-patterns="direction"><svg viewBox="0 0 900 245" role="img" aria-label="Positive and negative linear relationships"></svg></div><p class="discussion">What does a negative association mean in the original variables?</p></div>
+~~~
+
+::: {.notes}
+Positive means higher X tends to accompany higher Y; negative means higher X tends to accompany lower Y. Sign does not imply beneficial or harmful effect. (2 min)
+:::
+
+## Strength of Association {#strength}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div data-cor-patterns="strength"><svg viewBox="0 0 900 245" role="img" aria-label="Two positive linear associations of different strengths"></svg></div><p class="discussion">Both patterns rise. Which is more consistent around a straight line?</p></div>
+~~~
+
+::: {.notes}
+Magnitude of r describes standardized linear association, not steepness or causal strength. Do not use universal small/medium/large thresholds without context. (2 min)
+:::
+
+## Linear Versus Nonlinear Relationships {#form}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div data-cor-patterns="form"><svg viewBox="0 0 900 245" role="img" aria-label="Linear and curved relationships"></svg></div><p class="discussion">Can a predictable relationship have zero Pearson correlation?</p></div>
+~~~
+
+::: {.notes}
+Yes. Symmetric quadratic example x=-3..3 and y=x² gives r=0. Zero r does not establish independence except under specific models. (3 min)
+:::
+
+## Revisiting Covariance {#covariance}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="formula-panel"><p class="formula">sXY = Σ[(Xᵢ − X̄)(Yᵢ − Ȳ)] / (n−1)</p></div><ul class="compact-list"><li>Same-sign deviations contribute positively.</li><li>Opposite-sign deviations contribute negatively.</li><li>Covariance carries the product of the original units.</li></ul></div>
+~~~
+
+::: {.notes}
+Recall paired differences: variance of B−A includes −2 covariance. Covariance itself does not describe mean change or causal direction. (2 min)
+:::
+
+## Standardizing Covariance {#standardize}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="formula-panel"><p class="formula">r = sXY / (sX sY)</p></div><p>Dividing by the product of the standard deviations removes measurement units.</p><p class="discussion">What happens to covariance when hours become minutes? What happens to r?</p></div>
+~~~
+
+::: {.notes}
+Covariance multiplies by 60, but sX multiplies by 60 too. Positive rescaling and translations preserve r; a negative rescaling reverses sign. Undefined if either variance is zero. (2 min)
+:::
+
+## Introducing Pearson's r {#pearson}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="formula-panel"><p class="formula">−1 ≤ r ≤ +1</p></div><ul class="compact-list"><li>Sign: direction of linear association.</li><li>Magnitude: consistency of a linear pattern.</li><li>r = ±1: all points lie on a nonvertical, nonhorizontal straight line.</li><li>r = 0: no sample linear association, not necessarily no relationship.</li></ul></div>
+~~~
+
+::: {.notes}
+Perfect correlation needs variation in both variables. Pearson r is symmetric. It is not a probability or percentage. (2 min)
+:::
+
+## Examining the Observed Data {#data}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="two-col"><div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Student</th><th scope="col">X</th><th scope="col">Y</th></tr></thead><tbody><tr><th scope="row">1</th><td>1</td><td>32.5</td></tr><tr><th scope="row">2</th><td>2</td><td>41.5</td></tr><tr><th scope="row">3</th><td>3</td><td>40.5</td></tr><tr><th scope="row">4</th><td>4</td><td>51.5</td></tr><tr><th scope="row">5</th><td>5</td><td>42.5</td></tr></tbody></table></div></div><div><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Student</th><th scope="col">X</th><th scope="col">Y</th></tr></thead><tbody><tr><th scope="row">6</th><td>6</td><td>55.5</td></tr><tr><th scope="row">7</th><td>7</td><td>54.5</td></tr><tr><th scope="row">8</th><td>8</td><td>53.5</td></tr><tr><th scope="row">9</th><td>9</td><td>66.5</td></tr><tr><th scope="row">10</th><td>10</td><td>61.5</td></tr></tbody></table></div></div></div><p class="subtle">Same deterministic example as the existing correlation lesson: ten students, slope setting 3, scatter multiplier 2.</p></div>
+~~~
+
+::: {.notes}
+Data are fictional. X ranges 1–10, mean5.5; Y mean50. Do not treat synthetic p-values as actual research evidence. (2 min)
+:::
+
+## Calculating Deviations from the Means {#deviations}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div data-cor-static="quadrants"><svg viewBox="0 0 900 250" role="img" aria-label="Scatterplot with mean reference lines"></svg></div><p>Mean study hours = 5.5; mean attention score = 50.</p><p class="discussion">Which quadrants contribute positive covariance?</p></div>
+~~~
+
+::: {.notes}
+Upper-right and lower-left products positive; upper-left and lower-right negative. For first student deviations −4.5 and −17.5 give product78.75. (2 min)
+:::
+
+## Calculating Covariance {#calculate-cov}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Student</th><th scope="col">X−5.5</th><th scope="col">Y−50</th><th scope="col">Product</th></tr></thead><tbody><tr><th scope="row">1</th><td>−4.5</td><td>−17.5</td><td>78.75</td></tr><tr><th scope="row">2</th><td>−3.5</td><td>−8.5</td><td>29.75</td></tr><tr><th scope="row">3</th><td>−2.5</td><td>−9.5</td><td>23.75</td></tr><tr><th scope="row">All 10</th><td>—</td><td>—</td><td>261.50</td></tr></tbody></table></div><p class="formula">sXY = 261.5/9 = 29.0556</p></div>
+~~~
+
+::: {.notes}
+Each product is computed from the actual pair. Sum cross-products =261.5. Units are hour-score units. (2 min)
+:::
+
+## Calculating Standard Deviations {#calculate-sd}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Statistic</th><th scope="col">Study hours</th><th scope="col">Attention scores</th></tr></thead><tbody><tr><th scope="row">Sum of squared deviations</th><td>82.5</td><td>994.5</td></tr><tr><th scope="row">Sample variance</th><td>9.1667</td><td>110.5000</td></tr><tr><th scope="row">Sample SD</th><td>3.0277</td><td>10.5119</td></tr></tbody></table></div><p class="formula">s = √[Σ(x−x̄)²/(n−1)]</p></div>
+~~~
+
+::: {.notes}
+Carry unrounded SDs forward. Both marginal sample variances use n−1. The correlation denominator is their product in SD units. (2 min)
+:::
+
+## Calculating Pearson's r {#calculate-r}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="formula-panel"><p class="formula">r = 29.0556 / (3.0277 × 10.5119)</p><p class="formula">r ≈ .91294</p></div><p class="discussion">How would you describe the direction and strength in this fictional sample?</p></div>
+~~~
+
+::: {.notes}
+Strong positive linear association in these data. Do not infer the population estimate without uncertainty or a causal effect from r. (3 min)
+:::
+
+## Interpreting Standardized Relationships {#z-products}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="formula-panel"><p class="formula">r = Σ(zX zY)/(n−1)</p></div><div data-cor-static="standardized"><svg viewBox="0 0 900 225" role="img" aria-label="Standardized study scores and study hours"></svg></div><p class="subtle">Using sample SDs: the sum of standardized products is approximately 8.2165.</p></div>
+~~~
+
+::: {.notes}
+First student's zX≈−1.486, zY≈−1.665, product≈2.474. This identity uses sample z-scores and n−1. Standardized slopes connect to regression. (3 min)
+:::
+
+## Measurement Units and Symmetry {#symmetry}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Transformation</th><th scope="col">Covariance</th><th scope="col">Pearson r</th></tr></thead><tbody><tr><th scope="row">Hours to minutes</th><td>×60</td><td>Unchanged</td></tr><tr><th scope="row">Add a constant to Y</th><td>Unchanged</td><td>Unchanged</td></tr><tr><th scope="row">Reverse sign of Y</th><td>Changes sign</td><td>Changes sign</td></tr><tr><th scope="row">Swap X and Y</th><td>Unchanged</td><td>Unchanged</td></tr></tbody></table></div><p class="discussion">Does swapping axes identify the direction of causality?</p></div>
+~~~
+
+::: {.notes}
+No. Positive linear rescalings preserve r, negative rescalings reverse sign. Nonlinear transformations can change Pearson correlation. Regression predictions are asymmetric. (2 min)
+:::
+
+## Interactive Correlation Explorer {#explorer}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div data-cor-explore class="cor-sim"><div class="cor-controls"><label for="cor-slope">Underlying slope: <output data-out="cor-slope">3</output></label><input id="cor-slope" type="range" min="-4" max="4" step="1" value="3"><label for="cor-noise">Scatter multiplier: <output data-out="cor-noise">2</output></label><input id="cor-noise" type="range" min="1" max="4" step="1" value="2"><label for="cor-range">Observed range</label><select id="cor-range"><option value="all" selected>Full: 1–10 hours</option><option value="restricted" >Restricted: 3–8 hours</option></select><label for="cor-extra">Additional observation</label><select id="cor-extra"><option value="none" selected>None</option><option value="high" >High at 11 hours</option><option value="low" >Low at 11 hours</option></select><button type="button" data-reset>Reset</button></div><div><svg viewBox="0 0 900 260" role="img" aria-label="Adjustable study hours and attention scatterplot"></svg><div data-explore-result class="cor-results" aria-live="polite"></div><p data-explore-detail class="subtle"></p></div></div></div>
+~~~
+
+::: {.notes}
+Use existing lesson data exactly, with none mapped to null. Compare slope +3,0,−3; noise1 vs4; restricted range; extra high and low. The realized correlation at slope zero is not necessarily exactly zero because residual pattern has a small linear component. Axes fixed. Additional observation is synthetic, never delete genuine observations for significance. (4 min)
+:::
+
+## Correlation Strength Versus Steepness {#steepness}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div data-cor-scale class="cor-sim"><div class="cor-controls"><label for="cor-units">Horizontal units</label><select id="cor-units"><option value="1" selected>Hours</option><option value="60" >Minutes</option></select><button type="button" data-reset>Reset</button></div><div><svg viewBox="0 0 900 250" role="img" aria-label="Same data with horizontal unit change"></svg><div data-scale-result class="cor-results" aria-live="polite"></div></div></div></div>
+~~~
+
+::: {.notes}
+Same shape and same r, but fitted slope changes from 3.1697 score points per hour to .05283 per minute. Axis ranges rescale with units, preserving point positions. This isolates units, not residual changes. (2 min)
+:::
+
+## Nonlinear Relationships {#nonlinear}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div data-cor-patterns="nonlinear"><svg viewBox="0 0 900 245" role="img" aria-label="Symmetric U-shaped relationship and monotonic curve"></svg></div><p class="discussion">Why can Pearson r be small even when X strongly determines Y?</p></div>
+~~~
+
+::: {.notes}
+Symmetric U r=0. Monotonic exponential x=1..6 y=2^(x−1) Pearson≈.90576, Spearman=1. Neither Pearson nor Spearman captures all nonmonotonic patterns. (2 min)
+:::
+
+## Influential Observations {#influence}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Study-hours example</th><th scope="col">r</th></tr></thead><tbody><tr><th scope="row">Original 10 observations</th><td>.913</td></tr><tr><th scope="row">Add (11,85)</th><td>.906</td></tr><tr><th scope="row">Add (11,20)</th><td>.250</td></tr></tbody></table></div><p class="discussion">Why can the location of a single point matter more than whether it looks unusual?</p></div>
+~~~
+
+::: {.notes}
+The low extra point changes the direction/strength of fitted association substantially. The high point slightly reduces r here. Investigate measurement quality and leverage; report justified sensitivity analyses, not automatic deletion. (2 min)
+:::
+
+## Restricted Range {#restriction}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div data-cor-patterns="restriction"><svg viewBox="0 0 900 245" role="img" aria-label="Full and restricted study-hour samples"></svg></div><p class="subtle">Full sample r=.913; restricted 3–8 hours r=.716.</p><p class="discussion">Does a weaker restricted-sample correlation necessarily imply a weaker relationship in the original population?</p></div>
+~~~
+
+::: {.notes}
+No. Selection changes the analyzed distribution. Range restriction can attenuate, amplify or even reverse association depending on data and selection. Do not assume a universal correction. (2 min)
+:::
+
+## Aggregation and Subgroup Relationships {#aggregation}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div data-cor-group class="cor-sim"><div class="cor-controls"><label for="cor-group">Display</label><select id="cor-group"><option value="all" selected>All employees</option><option value="a" >Program A only</option><option value="b" >Program B only</option></select><button type="button" data-reset>Reset</button></div><div><svg viewBox="0 0 900 250" role="img" aria-label="Workload and satisfaction by program"></svg><div data-group-result class="cor-results" aria-live="polite"></div><p class="subtle">Purple: program A; teal: program B. Fictional observations.</p></div></div></div>
+~~~
+
+::: {.notes}
+Each program shows r=+1 but pooled r≈−.888; this is a deliberately simple Simpson reversal. Program means differ, so within- and between-group association differ. This does not prove a causal explanation or identify the correct adjustment set. (2 min)
+:::
+
+## Sampling Variability of Correlation {#sampling}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div data-cor-sampling class="cor-sim"><div class="cor-controls"><label for="cor-rho">Population correlation</label><select id="cor-rho"><option value="0" >0</option><option value="0.3" >0.3</option><option value="0.6" selected>0.6</option><option value="0.9" >0.9</option></select><label for="cor-sample-n">Independent pairs</label><select id="cor-sample-n"><option value="10" >10</option><option value="25" selected>25</option><option value="100" >100</option></select><button type="button" data-draw="1">Draw 1 sample</button><button type="button" data-draw="100">Draw 100</button><button type="button" data-draw="1000">Draw 1,000</button><button type="button" data-reset>Reset</button></div><div><svg viewBox="0 0 900 230" role="img" aria-label="Sampling distribution of Pearson correlations"></svg><div data-sample-result class="cor-results" aria-live="polite"></div><p class="subtle">Independent bivariate normal pairs; histogram accumulates correlations, not individual scores.</p></div></div></div>
+~~~
+
+::: {.notes}
+Generate X,Z independent standard normals and Y=rho X+sqrt(1−rho²)Z. Draw repeated independent samples; histogram bounded −1 to1. Sample r can be biased at nonzero rho and distribution asymmetric near boundaries. Compare n10 with n100; changing settings resets. 20,000 sample cap. (3 min)
+:::
+
+## Hypothesis Testing for Correlation {#test}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="formula-panel"><p class="formula">H₀: ρ = 0</p><p class="formula">t = r √[(n−2)/(1−r²)]</p></div><p>For our example: t(8)=6.327, two-sided p=.000226.</p><p class="discussion">What does this test establish, conditional on its assumptions?</p></div>
+~~~
+
+::: {.notes}
+Exact classical test under independent bivariate normal pairs with zero population correlation. Does not test every form of dependence or establish causation. Perfect sample r is a boundary case; avoid applying formula blindly to degenerate data. (2 min)
+:::
+
+## Confidence Intervals and Sample Size {#intervals}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div data-cor-infer class="cor-sim"><div class="cor-controls"><label for="cor-estimate">Observed r: <output data-out="cor-estimate">0.3</output></label><input id="cor-estimate" type="range" min="-0.95" max="0.95" step="0.05" value="0.3"><label for="cor-infer-n">Independent pairs</label><select id="cor-infer-n"><option value="10" >10</option><option value="20" selected>20</option><option value="50" >50</option><option value="100" >100</option><option value="300" >300</option></select><label for="cor-confidence">Confidence level</label><select id="cor-confidence"><option value="0.9" >90%</option><option value="0.95" selected>95%</option><option value="0.99" >99%</option></select><button type="button" data-reset>Reset</button></div><div><svg viewBox="0 0 900 165" role="img" aria-label="Correlation estimate and Fisher confidence interval"></svg><div data-infer-result class="cor-results" aria-live="polite"></div><p class="subtle">Approximate Fisher z interval, requiring n>3 and |r|<1. Two-sided t test uses the classical model.</p></div></div></div>
+~~~
+
+::: {.notes}
+Fisher transform z=atanh(r), approximate SE=1/sqrt(n−3); back-transform with tanh. For r=.30 n20,100,300 compare p .199,.00243,1.18e−7 and CIs [−.164,.655],[.110,.469],[.193,.400]. Approximate CI and exact t test may not agree perfectly near threshold. (2 min)
+:::
+
+## Pearson Versus Spearman Correlation {#spearman}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Feature</th><th scope="col">Pearson</th><th scope="col">Spearman</th></tr></thead><tbody><tr><th scope="row">Measures</th><td>Linear association</td><td>Monotonic rank association</td></tr><tr><th scope="row">Uses</th><td>Original values</td><td>Ranks (average ranks for ties)</td></tr><tr><th scope="row">Monotonic curve</th><td>May be below 1</td><td>Can equal 1</td></tr><tr><th scope="row">U-shaped relationship</th><td>May be zero</td><td>May also be zero</td></tr></tbody></table></div><p>Exponential example: Pearson r=.906; Spearman rₛ=1.00.</p><p class="discussion">Which summary addresses the question you want to ask?</p></div>
+~~~
+
+::: {.notes}
+Spearman is Pearson on ranks. It is not a universal remedy for outliers or nonlinearity; avoid assuming Pearson's exact t inference applies directly to rank correlations. Use a justified inference procedure for Spearman. (2 min)
+:::
+
+## Sleep Duration and Reaction Time {#sleep}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div data-cor-static="sleep"><svg viewBox="0 0 900 245" role="img" aria-label="Fictional sleep duration and reaction time pairs"></svg></div><p>Lower reaction time means faster response. A negative association describes a pattern, not a causal effect.</p><p class="discussion">What else could influence both sleep and reaction time?</p></div>
+~~~
+
+::: {.notes}
+Fictional data: sleep hours [4,5,5.5,6,6.5,7,7.5,8] and reaction ms [310,290,305,270,285,255,260,240]. Consider caffeine, health, work schedule and measurement conditions. (3 min)
+:::
+
+## Association, Prediction and Individual Variability {#prediction}
+
+~~~{=html}
+<div class="lecture-content corlecture"><ul class="compact-list"><li>A tendency does not determine each person's outcome.</li><li>Prediction requires a fitted model and uncertainty assessment.</li><li>Association can change across settings or populations.</li><li>Intervention effects require additional causal evidence.</li></ul><p class="discussion">Would correlation alone be enough to predict an individual's reaction time accurately?</p></div>
+~~~
+
+::: {.notes}
+No. Correlation does not specify slope, intercept or prediction error in original units. Regression lecture will distinguish mean and individual prediction. (2 min)
+:::
+
+## Professional Practice {#professional .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="divider-body"><p class="dark-copy">Workload, job satisfaction and organizational context</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to applied context.
+:::
+
+## Examining Workload and Satisfaction {#workload}
+
+~~~{=html}
+<div class="lecture-content corlecture"><p>A fictional survey measures workload and satisfaction for independent employees across two programs.</p><div data-cor-static="groups"><svg viewBox="0 0 900 230" role="img" aria-label="Pooled and subgroup workload patterns"></svg></div><p class="subtle">Program membership is associated with different workload and satisfaction levels.</p><p class="discussion">Is the organization-wide correlation sufficient for interpreting employee experience?</p></div>
+~~~
+
+::: {.notes}
+Use the deliberately simple data from the subgroup explorer. A has workload 10,12,14 and satisfaction80,82,84; B workload20,22,24 satisfaction60,62,64. Within-group r=1; pooled r≈−.888. These are illustrations, not organization records. (2 min)
+:::
+
+## Aggregation, Organizational Subgroups and Confounding {#subgroups}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Analysis</th><th scope="col">Observed relationship</th></tr></thead><tbody><tr><th scope="row">Pooled workforce</th><td>Negative linear association</td></tr><tr><th scope="row">Within program A</th><td>Positive linear association</td></tr><tr><th scope="row">Within program B</th><td>Positive linear association</td></tr></tbody></table></div><p class="discussion">Why might program-level differences produce a reversal?</p></div>
+~~~
+
+::: {.notes}
+Program role, support, tenure, client needs or workload definitions may differ. Stratification reveals structure, but causal adjustment requires a justified causal model and sufficient data. (2 min)
+:::
+
+## Where Things Go Wrong: Organizational Correlations {#workload-misuse}
+
+~~~{=html}
+<div class="lecture-content corlecture"><ul class="compact-list"><li>Employee clustering may violate independent-pair inference.</li><li>Self-reported measures can contain error.</li><li>Survey participation may be selective.</li><li>Program averages need not reflect individual-level relationships.</li></ul><p class="discussion">What design and measurement improvements would support a more credible analysis?</p></div>
+~~~
+
+::: {.notes}
+Avoid ecological fallacy, pooled-only reporting, and interpreting correlation as an intervention effect. Consider sampling, clustering, measurement and relevant contextual variables. (2 min)
+:::
+
+## Clinical Practice {#clinical .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="divider-body"><p class="dark-copy">Change, association and measurement agreement</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to applied context.
+:::
+
+## Baseline and Follow-Up Outcome Correlations {#baseline}
+
+~~~{=html}
+<div class="lecture-content corlecture"><p>Repeated outcome measures often preserve relative standing across clients.</p><div class="formula-panel"><p class="formula">Correlation describes co-variation.</p><p class="formula">Mean difference describes average change.</p></div><p class="discussion">Could everyone improve by the same amount and still have perfect correlation?</p></div>
+~~~
+
+::: {.notes}
+Yes. For y=x+c with nonzero X variance, r=1 for any c. Define improvement direction explicitly for clinical scales. Correlation is not a paired change estimate. (2 min)
+:::
+
+## Why Correlation Does Not Measure Improvement {#agreement}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div data-cor-agree class="cor-sim"><div class="cor-controls"><label for="cor-offset">Follow-up minus baseline: <output data-out="cor-offset">8</output></label><input id="cor-offset" type="range" min="-10" max="10" step="1" value="8"><button type="button" data-reset>Reset</button></div><div><svg viewBox="0 0 900 240" role="img" aria-label="Baseline and follow-up scores with identity line"></svg><div data-agree-result class="cor-results" aria-live="polite"></div><p class="subtle">Dashed line: exact agreement; each person has the same synthetic offset.</p></div></div></div>
+~~~
+
+::: {.notes}
+Baseline values 40,45,50,55,60,65. Offset shifts all follow-up scores; r remains 1. At offset0 values agree exactly; at8 all differ by8. Whether change is improvement depends on scale coding. Paired t is undefined here because the differences have zero variance; do not compute an infinite statistic as ordinary evidence. (2 min)
+:::
+
+## Where Things Go Wrong: Association Versus Agreement {#agreement-misuse}
+
+~~~{=html}
+<div class="lecture-content corlecture"><ul class="compact-list"><li>Two instruments can correlate strongly while systematically disagreeing.</li><li>Compare paired differences and their distribution.</li><li>Agreement methods such as Bland–Altman analysis answer a different question.</li><li>Observed pre–post change does not establish treatment effectiveness.</li></ul><p class="discussion">Would high correlation alone justify replacing one measurement instrument with another?</p></div>
+~~~
+
+::: {.notes}
+No. Evaluate systematic bias, acceptable differences, variation and design. Briefly preview difference-versus-average plots and limits of agreement; formal calculations are outside this lecture. (2 min)
+:::
+
+## Research Practice {#research .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="divider-body"><p class="dark-copy">Design, competing explanations and reporting</p><div class="dark-rule"></div></div></div>
+~~~
+
+::: {.notes}
+Transition to applied context.
+:::
+
+## Correlation, Causation and Competing Explanations {#causation}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Possible explanation</th><th scope="col">Example</th></tr></thead><tbody><tr><th scope="row">X influences Y</th><td>Study habits affect performance</td></tr><tr><th scope="row">Y influences X</th><td>Performance changes study behavior</td></tr><tr><th scope="row">Common causes</th><td>Prior preparation influences both</td></tr><tr><th scope="row">Selection or measurement</th><td>Restricted enrollment or measurement error</td></tr></tbody></table></div><p class="discussion">What evidence could discriminate between these explanations?</p></div>
+~~~
+
+::: {.notes}
+Observational associations can arise for multiple reasons. Temporal order helps but is not sufficient. Randomization or defensible causal designs and assumptions are needed for causal interpretation. (3 min)
+:::
+
+## Transparent and Reproducible Correlation Reporting {#report}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Component</th><th scope="col">Include</th></tr></thead><tbody><tr><th scope="row">Design</th><td>Independent pairs, measurement, selection</td></tr><tr><th scope="row">Descriptives</th><td>Scatterplot, ranges, n, unusual observations</td></tr><tr><th scope="row">Estimate</th><td>Pearson r or justified rank measure</td></tr><tr><th scope="row">Uncertainty</th><td>CI and test when appropriate</td></tr><tr><th scope="row">Limitations</th><td>Nonlinearity, influential points, missingness, causal scope</td></tr></tbody></table></div><p class="subtle">Example: r(8)=.913, p&lt;.001, approximate 95% CI [.666,.980], n=10.</p></div>
+~~~
+
+::: {.notes}
+This synthetic report uses Pearson df8 and Fisher CI; explicitly label synthetic data. Report sensitivity analyses and rationale for any exclusions. Distinguish a sample coefficient from population rho. (2 min)
+:::
+
+## From Correlation to the Regression Slope {#slope}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="formula-panel"><p class="formula">b₁ = r(sY/sX)</p><p class="formula">= .91294 × (10.5119/3.0277) ≈ 3.170</p></div><div data-cor-static="line"><svg viewBox="0 0 900 175" role="img" aria-label="Fitted regression line on study data"></svg></div><p class="subtle">For simple ordinary least squares with an intercept; slope has outcome units per predictor unit.</p></div>
+~~~
+
+::: {.notes}
+Regression predicts Y from X; swapping axes generally changes the fitted slope and prediction. Intercept32.5667. Reserve fitting and inference for final lecture. (2 min)
+:::
+
+## Correlation Squared and Explained Variation {#r-squared}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div class="formula-panel"><p class="formula">R² = r² ≈ .833</p></div><p>In simple OLS with an intercept, 83.3% of the observed attention-score variation is accounted for by the fitted linear model.</p><p class="discussion">Does this establish that study hours cause 83.3% of performance differences?</p></div>
+~~~
+
+::: {.notes}
+No. R²=1−SSE/SST in this model. Same model-fit concept as ANOVA; r² is not a universal causal or out-of-sample prediction measure. (1 min)
+:::
+
+## Check Your Understanding and Apply {#knowledge-check}
+
+~~~{=html}
+<div class="lecture-content corlecture"><div data-question-set><div class="quiz-actions"><button type="button" data-qprev>Previous question</button><span data-qcount>1 / 5</span><button type="button" data-qnext>Next question</button></div><div data-qpage="0" ><div class="question" data-question data-answer="1" data-explanation="Higher sleep hours accompany lower stress scores; the linear direction is negative."><p>A scatterplot shows higher stress scores with fewer hours of sleep, approximately along a line. What direction is the association?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="cor-0" value="0">Positive</label><label><input type="radio" name="cor-0" value="1">Negative</label><label><input type="radio" name="cor-0" value="2">No association</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="1" hidden><div class="question" data-question data-answer="0" data-explanation="Pearson summarizes linear association, not every possible relationship."><p>A symmetric U-shaped scatterplot has Pearson r=0. What follows?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="cor-1" value="0">There is no linear association in the sample; a nonlinear relationship may remain</label><label><input type="radio" name="cor-1" value="1">The variables must be independent</label><label><input type="radio" name="cor-1" value="2">Every outcome is unpredictable</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="2" hidden><div class="question" data-question data-answer="2" data-explanation="Sampling precision changes while the observed correlation remains .30."><p>Two studies report r=.30; n=20 and n=300. What changes?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="cor-2" value="0">The observed magnitude must be larger at n=300</label><label><input type="radio" name="cor-2" value="1">The smaller study necessarily has less bias</label><label><input type="radio" name="cor-2" value="2">Under the model, the larger study generally estimates the correlation more precisely</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="3" hidden><div class="question" data-question data-answer="1" data-explanation="The measurements differ by eight even though ranks and standardized values agree."><p>All follow-up scores equal baseline plus eight. What can r=1 establish?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="cor-3" value="0">Perfect agreement</label><label><input type="radio" name="cor-3" value="1">Perfect positive linear association, not agreement</label><label><input type="radio" name="cor-3" value="2">No mean change</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div><div data-qpage="4" hidden><div class="question" data-question data-answer="1" data-explanation="The association is negative; neither r nor r² establishes causation."><p>A fictional stress study reports r=−.60, n=30. What is the best interpretation?</p><fieldset><legend class="sr-only">Choose one answer</legend><div class="quiz-options"><label><input type="radio" name="cor-4" value="0">Sleep causes stress reductions in every participant</label><label><input type="radio" name="cor-4" value="1">Higher sleep is associated with lower stress; examine design, interval and possible confounding</label><label><input type="radio" name="cor-4" value="2">60% of stress is caused by sleep</label></div></fieldset><div class="quiz-actions"><button type="button" class="primary" data-submit>Check answer</button><button type="button" data-clear>Reset</button></div><p class="feedback" aria-live="polite"></p></div></div></div></div>
+~~~
+
+::: {.notes}
+Applied transfer: r=−.60, n30, t≈−3.969, df28, p<.001, approximate 95% CI [−.79,−.31]. Ask students to report magnitude, uncertainty, scatterplot and causal limitations. (3 min)
+:::
+
+## Key Takeaways {#takeaways}
+
+~~~{=html}
+<div class="lecture-content corlecture"><ul class="compact-list"><li>Always inspect the scatterplot.</li><li>Pearson r is standardized covariance; it measures linear association.</li><li>Sample size changes precision and inference, not the observed effect size.</li><li>Unusual observations, range and subgroups can alter correlation.</li><li>Correlation is not causation, agreement or individual prediction.</li><li>Simple regression connects slope, residuals and R² to r.</li></ul><p class="discussion">Next topic: Simple Linear Regression.</p></div>
+~~~
+
+::: {.notes}
+Review earlier model progression and preview the final lecture's full model fitting, prediction, diagnostics and inference. (1 min)
+:::

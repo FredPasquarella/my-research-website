@@ -256,5 +256,20 @@ try{
  await goLecture('knowledge-check');const q=page.locator('#knowledge-check [data-question]').first();await q.locator('input[value="0"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Not quite/);await q.locator('input[value="1"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Correct/);
  assert.deepEqual(errors,[]);
  }
- console.log('All instructional browser checks passed, including all fourteen native lectures.');
+ {
+ errors=[];
+ const crResponse=await page.goto(base.replace('/lessons/','/lectures/')+'correlation.html');assert.ok(crResponse.ok(),'correlation lecture loads');
+ await page.waitForFunction(()=>window.Reveal?.isReady()&&window.CorrelationTeaching);
+ assert.equal(await page.evaluate(()=>Reveal.getTotalSlides()),45);
+ const crSet=async(id,v)=>page.locator('#'+id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},v);
+ await goLecture('explorer');const x=page.locator('[data-cor-explore]');assert.match(await x.locator('[data-explore-result]').innerText(),/0\.913/);await x.locator('#cor-range').selectOption('restricted');assert.match(await x.locator('[data-explore-result]').innerText(),/0\.716/);await x.locator('[data-reset]').click();await x.locator('#cor-extra').selectOption('low');assert.match(await x.locator('[data-explore-result]').innerText(),/0\.250/);await x.locator('[data-reset]').click();
+ await goLecture('steepness');const sc=page.locator('[data-cor-scale]');await sc.locator('#cor-units').selectOption('60');assert.match(await sc.locator('[data-scale-result]').innerText(),/0\.05283/);assert.match(await sc.locator('[data-scale-result]').innerText(),/0\.913/);await sc.locator('[data-reset]').click();
+ await goLecture('aggregation');const g=page.locator('[data-cor-group]');assert.match(await g.locator('[data-group-result]').innerText(),/-0\.888/);await g.locator('#cor-group').selectOption('a');assert.match(await g.locator('[data-group-result]').innerText(),/1\.000/);await g.locator('[data-reset]').click();
+ await goLecture('sampling');const sm=page.locator('[data-cor-sampling]');await sm.locator('[data-draw="100"]').click();assert.match(await sm.locator('[data-sample-result]').innerText(),/Samples\s*100/);await sm.locator('#cor-sample-n').selectOption('100');assert.match(await sm.locator('[data-sample-result]').innerText(),/Samples\s*0/);await sm.locator('[data-reset]').click();
+ await goLecture('intervals');const ci=page.locator('[data-cor-infer]');assert.match(await ci.locator('[data-infer-result]').innerText(),/-0\.164, 0\.655/);await ci.locator('#cor-infer-n').selectOption('100');assert.match(await ci.locator('[data-infer-result]').innerText(),/0\.110, 0\.469/);await ci.locator('[data-reset]').click();
+ await goLecture('agreement');const ag=page.locator('[data-cor-agree]');await crSet('cor-offset',0);assert.match(await ag.locator('[data-agree-result]').innerText(),/Mean change\s*0\.0/);assert.match(await ag.locator('[data-agree-result]').innerText(),/1\.000/);await ag.locator('[data-reset]').click();
+ await goLecture('knowledge-check');const q=page.locator('#knowledge-check [data-question]').first();await q.locator('input[value="0"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Not quite/);await q.locator('input[value="1"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Correct/);
+ assert.deepEqual(errors,[]);
+ }
+ console.log('All instructional browser checks passed, including all fifteen native lectures.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}

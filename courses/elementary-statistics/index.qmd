@@ -51,6 +51,8 @@ Comprehensive lectures with worked examples, applied case studies, interactive d
 
 [Correlation and Scatterplots](lectures/correlation.qmd) — standardized covariance, scatterplot diagnostics, correlation inference, and agreement.
 
+[Simple Linear Regression](lectures/regression.qmd) — least-squares fitting, residual diagnostics, coefficient inference, prediction intervals, and course synthesis.
+
 ## Learning pathway
 
 The 18-week learning pathway is organized into seven units, beginning with research questions and descriptive statistics and progressing toward statistical inference, analysis, and communication. All 17 interactive resources are available for independent practice. The week labels suggest a semester-length sequence; learners can work through the material at their own pace.

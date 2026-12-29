@@ -2,6 +2,9 @@ project:
   type: website
   output-dir: docs
   resources:
+    - assets/labs/lab.css
+    - assets/labs/lab.js
+    - courses/elementary-statistics/labs/downloads/**
     - assets/lectures/correlation.js
     - assets/lectures/chi-square.js
     - assets/lectures/anova.js

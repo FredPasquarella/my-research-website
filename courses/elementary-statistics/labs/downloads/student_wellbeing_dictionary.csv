@@ -1,0 +1,5 @@
+variable,meaning,unit,type,valid_values,source
+student_id,Unique fictional student identifier,none,identifier,1-10,synthetic
+sleep_hours,Self-reported sleep previous night,hours,quantitative,0-24,synthetic
+study_hours,Self-reported study previous day,hours,quantitative,0-24,synthetic
+stress_score,Illustrative stress score with higher indicating greater stress,points,quantitative,0-40 fictional scale,synthetic

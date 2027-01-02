@@ -1,0 +1,240 @@
+---
+pagetitle: "Laboratory 01: Getting Started with R"
+format:
+  revealjs:
+    theme: [default, ../lectures/lecture-theme.scss]
+    css: [../../../assets/lectures/lecture-components.css, ../../../assets/labs/lab.css]
+    width: 1280
+    height: 720
+    margin: 0.05
+    center: false
+    slide-number: c/t
+    navigation-mode: linear
+    transition: none
+    controls: true
+    progress: true
+    hash: true
+    menu: true
+    footer: "Elementary Statistics for Psychology | Laboratory 01"
+    include-after-body: include-lab.html
+---
+
+## Getting Started with R {#title .dark-slide background-color="#183247"}
+
+~~~{=html}
+<div class="lecture-content lab-slide"><div class="title-body"><p class="dark-copy course-title">Elementary Statistics for Psychology</p><p class="dark-copy">STATISTICAL LABORATORY 01</p><h1 style="font-size:65px;margin:28px 0 14px">Getting Started with R</h1><p class="dark-copy" style="font-size:32px">and the Statistical Analysis Process</p><div class="dark-rule"></div><p class="dark-copy">Fred J. Pasquarella, M.A.</p><p class="dark-copy title-topic">Applied Data Analysis with R</p></div></div>
+~~~
+
+::: {.notes}
+Introduce hybrid lab. Software and project should be ready before the 75-minute period. (2 min)
+:::
+
+## Open the Course Project {#project}
+
+~~~{=html}
+<div class="lecture-content lab-slide"><div class="lab-split"><div><p>R is the language; RStudio is the workspace.</p><ul><li>Extract the course ZIP.</li><li>Open Elementary-Statistics.Rproj.</li><li>Open labs/lab_01_student.R.</li></ul></div><div><pre class="lab-code"><code>data/
+  student_wellbeing.csv
+labs/
+  lab_01_student.R
+  lab_01_completed.R
+outputs/
+Elementary-Statistics.Rproj</code></pre><p>Keep this folder structure.</p></div></div><p>Setup and R reference: <a href="setup.html">setup guide</a> · <a href="r-reference.html">R reference</a></p></div>
+~~~
+
+::: {.notes}
+Confirm project opens; no installation during class. Run library calls section 0.1. Explain relative paths. (3 min)
+:::
+
+## Understand the RStudio Workspace {#workspace}
+
+~~~{=html}
+<div class="lecture-content lab-slide"><svg viewBox="0 0 900 330" role="img" aria-label="Schematic RStudio: script editor upper left, console lower left, environment upper right, files plots help lower right. Layout may vary."><rect x="1" y="1" width="898" height="328" rx="7" fill="#edf2f5" stroke="#94a3b8"/><rect x="1" y="1" width="898" height="29" rx="5" fill="#183247"/><text x="450" y="21" font-size="15" text-anchor="middle" fill="white">RStudio — course project</text><rect x="12" y="40" width="510" height="155" rx="4" fill="white" stroke="#cbd5e1"/><rect x="12" y="40" width="510" height="27" fill="#e2e8f0"/><text x="24" y="59" font-size="17" fill="#183247" font-weight="600">Script editor</text><text x="24" y="92" font-size="15" fill="#475569">Write, edit and save code.</text><rect x="12" y="204" width="510" height="113" rx="4" fill="white" stroke="#cbd5e1"/><rect x="12" y="204" width="510" height="27" fill="#e2e8f0"/><text x="24" y="223" font-size="17" fill="#183247" font-weight="600">Console</text><text x="24" y="256" font-size="15" fill="#475569">Execute commands; view results.</text><rect x="533" y="40" width="355" height="125" rx="4" fill="white" stroke="#cbd5e1"/><rect x="533" y="40" width="355" height="27" fill="#e2e8f0"/><text x="545" y="59" font-size="17" fill="#183247" font-weight="600">Environment</text><text x="545" y="92" font-size="15" fill="#475569">Inspect objects currently in memory.</text><rect x="533" y="175" width="355" height="142" rx="4" fill="white" stroke="#cbd5e1"/><rect x="533" y="175" width="355" height="27" fill="#e2e8f0"/><text x="545" y="194" font-size="17" fill="#183247" font-weight="600">Files / Plots / Help</text><text x="545" y="227" font-size="15" fill="#475569">View resources and graphics.</text><text x="28" y="125" font-family="monospace" font-size="16" fill="#176b70">hours &lt;- 7</text><text x="28" y="150" font-family="monospace" font-size="16" fill="#183247">minutes &lt;- hours * 60</text><text x="28" y="282" font-family="monospace" font-size="16" fill="#183247">[1] 420</text><text x="550" y="125" font-family="monospace" font-size="16" fill="#183247">hours  7     minutes  420</text></svg><p>Save code in the script; execute the selected line with Ctrl+Enter (Windows/Linux) or Cmd+Enter (macOS).</p></div>
+~~~
+
+::: {.notes}
+Schematic only. Show script, console, environment, plots. The console prompt > is not part of code. Encourage saving scripts, not relying on workspace state. (2 min)
+:::
+
+## Read and Run Your First Code {#first-code}
+
+~~~{=html}
+<div class="lecture-content lab-slide"><div class="lab-split"><div><pre class="lab-code"><code># Convert hours into minutes
+hours &lt;- 7
+minutes &lt;- hours * 60
+minutes</code></pre></div><div><aside class="lab-call"><strong>Read the code</strong><p><code>#</code> is a comment; <code>&lt;-</code> stores an object; <code>*</code> multiplies.</p></aside><pre class="lab-code"><code>[1] 420</code></pre><p>The console label [1] identifies the position, not part of the value.</p></div></div><p>Script § 0.2. Change 7 to 8 and predict the result before running again.</p></div>
+~~~
+
+::: {.notes}
+Run each line. Discuss objects, case sensitivity and sequential execution. The change to 8 is independent of the dataset. (3 min)
+:::
+
+## Define the Research Question {#define}
+
+~~~{=html}
+<div class="lecture-content lab-slide"><div class="lab-step" aria-label="Step 1 of 7: Define the question"><div class="lab-step-bars" aria-hidden="true"><span class="current">1</span><span class="">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="">6</span><span class="">7</span></div><p><strong>Step 1 of 7 — Define the question</strong><span>Script § 1.1</span></p></div><p><strong>How much sleep did the surveyed students report, and how many reported at least seven hours the previous night?</strong></p><div class="lab-split"><div><p>One row = one fictional student. Ten students; reported hours.</p></div><div><aside class="lab-call"><strong>Where Things Go Wrong</strong><p>A question about a sample is not automatically a question about all students. Seven hours is a prespecified teaching threshold, not individualized advice.</p></aside></div></div><p>Before coding, identify the population, outcome, measurement and denominator.</p></div>
+~~~
+
+::: {.notes}
+Have students restate the question, unit, outcome and limitations. This is descriptive, not causal or inferential. (5 min)
+:::
+
+## Meet the Dataset {#data}
+
+~~~{=html}
+<div class="lecture-content lab-slide"><div class="lab-step" aria-label="Step 2 of 7: Inspect the data"><div class="lab-step-bars" aria-hidden="true"><span class="past">1</span><span class="current">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="">6</span><span class="">7</span></div><p><strong>Step 2 of 7 — Inspect the data</strong><span>Script § 2.1</span></p></div><div class="lab-table-wrap"><table class="lab-table"><thead><tr><th scope="col">ID</th><th scope="col">Sleep hours</th><th scope="col">Study hours</th><th scope="col">Stress score</th></tr></thead><tbody><tr><th scope="row">1</th><td>5</td><td>0</td><td>26</td></tr><tr><th scope="row">2</th><td>6</td><td>1</td><td>24</td></tr><tr><th scope="row">3</th><td>6</td><td>2</td><td>22</td></tr><tr><th scope="row">4</th><td>7</td><td>2</td><td>19</td></tr><tr><th scope="row">5</th><td>7</td><td>3</td><td>21</td></tr><tr><th scope="row">6</th><td>7</td><td>1</td><td>18</td></tr><tr><th scope="row">7</th><td>8</td><td>3</td><td>16</td></tr><tr><th scope="row">8</th><td>8</td><td>1</td><td>17</td></tr><tr><th scope="row">9</th><td>9</td><td>4</td><td>15</td></tr><tr><th scope="row">10</th><td>7</td><td>2</td><td>22</td></tr></tbody></table></div><p>Fictional complete dataset. Each row represents one student.</p></div>
+~~~
+
+::: {.notes}
+Inspect all ten rows; identify the ID, quantitative variables, time frame and unknowns. Stress score is a fictional scale, not validated. (3 min)
+:::
+
+## Import and Inspect {#import}
+
+~~~{=html}
+<div class="lecture-content lab-slide"><div class="lab-step" aria-label="Step 2 of 7: Inspect the data"><div class="lab-step-bars" aria-hidden="true"><span class="past">1</span><span class="current">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="">6</span><span class="">7</span></div><p><strong>Step 2 of 7 — Inspect the data</strong><span>Script § 2.1–2.2</span></p></div><div class="lab-split"><div><pre class="lab-code"><code>library(readr)
+library(dplyr)
+library(ggplot2)
+
+student_data &lt;- read_csv(&quot;data/student_wellbeing.csv&quot;)</code></pre></div><div><pre class="lab-code"><code>glimpse(student_data)
+head(student_data)
+nrow(student_data)</code></pre><aside class="lab-call"><strong>Read the code</strong><p>Quotes identify the file path; parentheses contain function arguments. The object is not the original CSV.</p></aside></div></div></div>
+~~~
+
+::: {.notes}
+Run section 0.1 if needed, 2.1 and 2.2. Discuss readr's informational column messages, tibble display and nrow 10. Explain head shows a subset. (4 min)
+:::
+
+## Check Data Quality {#quality}
+
+~~~{=html}
+<div class="lecture-content lab-slide"><div class="lab-step" aria-label="Step 2 of 7: Inspect the data"><div class="lab-step-bars" aria-hidden="true"><span class="past">1</span><span class="current">2</span><span class="">3</span><span class="">4</span><span class="">5</span><span class="">6</span><span class="">7</span></div><p><strong>Step 2 of 7 — Inspect the data</strong><span>Script § 2.3</span></p></div><div class="lab-split"><div><pre class="lab-code"><code>student_data |&gt;
+  filter(is.na(sleep_hours))
+
+student_data |&gt;
+  count(student_id) |&gt;
+  filter(n &gt; 1)</code></pre></div><div><p>Both checks return zero rows.</p><aside class="lab-call"><strong>Read the code</strong><p><code>|&gt;</code> passes data to the next operation; <code>is.na()</code> detects missing values; <code>&gt;</code> compares values.</p></aside><p>Inspect ranges using summary(student_data).</p></div></div></div>
+~~~
+
+::: {.notes}
+A zero-row tibble is an expected result here. Verify plausible 0–24 hours, ten unique IDs, no missing sleep. No evidence about representativeness, measurement accuracy or typical sleep. (3 min)
+:::
+
+## Prepare the Data {#prepare}
+
+~~~{=html}
+<div class="lecture-content lab-slide"><div class="lab-step" aria-label="Step 3 of 7: Prepare the data"><div class="lab-step-bars" aria-hidden="true"><span class="past">1</span><span class="past">2</span><span class="current">3</span><span class="">4</span><span class="">5</span><span class="">6</span><span class="">7</span></div><p><strong>Step 3 of 7 — Prepare the data</strong><span>Script § 3.1</span></p></div><div class="lab-split"><div><pre class="lab-code"><code>students_7plus &lt;- student_data |&gt;
+  filter(sleep_hours &gt;= 7)</code></pre><aside class="lab-call"><strong>Where Things Go Wrong</strong><p>Use the original eligible sample as denominator. Do not replace it with the subset.</p></aside></div><div><div data-lab-filter><div class="lab-filter-controls"><div><label>Threshold: <output data-threshold-label>7</output> hours<input aria-label="Sleep threshold" type="range" min="5" max="9" value="7" data-threshold></label></div><div><label>Condition<select data-operator><option value=">=">At least (>=)</option><option value=">">Greater than (>)</option><option value="<">Less than (&lt;)</option><option value="<=">At most (&lt;=)</option><option value="==">Equal (==)</option><option value="!=">Not equal (!=)</option></select></label></div></div><pre class="lab-code" data-filter-code>student_data |&gt;
+  filter(sleep_hours &gt;= 7)</pre><div data-filter-grid class="lab-filter-grid"></div><div data-filter-summary class="lab-metrics" role="status" aria-live="polite"></div><button type="button" data-filter-reset>Reset</button><p class="subtle">Browser illustration, not an R interpreter. Original ten students remain the denominator.</p></div></div></div></div>
+~~~
+
+::: {.notes}
+No observations need removal. Create a subset for numerator. Predict difference between >=7 and >7; compare the browser illustration to R. Keep original dataset. (5 min)
+:::
+
+## Visualize Before Analyzing {#visualize-code}
+
+~~~{=html}
+<div class="lecture-content lab-slide"><div class="lab-step" aria-label="Step 4 of 7: Visualize the data"><div class="lab-step-bars" aria-hidden="true"><span class="past">1</span><span class="past">2</span><span class="past">3</span><span class="current">4</span><span class="">5</span><span class="">6</span><span class="">7</span></div><p><strong>Step 4 of 7 — Visualize the data</strong><span>Script § 4.1</span></p></div><div class="lab-split"><div><pre class="lab-code"><code>sleep_plot &lt;- student_data |&gt;
+  ggplot(aes(x = sleep_hours)) +
+  geom_bar(fill = &quot;#176B70&quot;) +
+  labs(title = &quot;Reported Sleep Duration&quot;,
+       x = &quot;Hours of sleep&quot;,
+       y = &quot;Number of students&quot;) +
+  theme_minimal()
+
+print(sleep_plot)</code></pre></div><div><aside class="lab-call"><strong>Read the code</strong><p><code>ggplot(aes(x = sleep_hours))</code> chooses the horizontal variable; <code>geom_bar()</code> counts each observed value; <code>+</code> adds layers. We use counts of whole-hour responses here. A later lab will cover histograms for continuous data.</p></aside><p>Run the complete plotting code; students need not memorize it.</p></div></div></div>
+~~~
+
+::: {.notes}
+Explain ggplot layers and print for sourced script. Point out labels and units. Whole-hour recorded values are suitable for a count bar chart here. (5 min)
+:::
+
+## Interpret the Graph {#visualize-output}
+
+~~~{=html}
+<div class="lecture-content lab-slide"><div class="lab-step" aria-label="Step 4 of 7: Visualize the data"><div class="lab-step-bars" aria-hidden="true"><span class="past">1</span><span class="past">2</span><span class="past">3</span><span class="current">4</span><span class="">5</span><span class="">6</span><span class="">7</span></div><p><strong>Step 4 of 7 — Visualize the data</strong><span>Script § 4.1</span></p></div><div class="lab-split"><div><svg viewBox="0 0 650 260" role="img" aria-label="Frequency of reported sleep: five hours one student, six hours two, seven hours four, eight hours two, nine hours one." style="max-width:650px"><line x1="55" y1="215" x2="620" y2="215" stroke="#dbe3e9"/><text x="45" y="220" text-anchor="end" font-size="15" fill="#475569">0</text><line x1="55" y1="171" x2="620" y2="171" stroke="#dbe3e9"/><text x="45" y="176" text-anchor="end" font-size="15" fill="#475569">1</text><line x1="55" y1="127" x2="620" y2="127" stroke="#dbe3e9"/><text x="45" y="132" text-anchor="end" font-size="15" fill="#475569">2</text><line x1="55" y1="83" x2="620" y2="83" stroke="#dbe3e9"/><text x="45" y="88" text-anchor="end" font-size="15" fill="#475569">3</text><line x1="55" y1="39" x2="620" y2="39" stroke="#dbe3e9"/><text x="45" y="44" text-anchor="end" font-size="15" fill="#475569">4</text><rect x="80" y="171" width="78" height="44" fill="#176b70"/><text x="119" y="163" text-anchor="middle" font-size="16" fill="#183247">1</text><text x="119" y="235" text-anchor="middle" font-size="16" fill="#475569">5</text><rect x="188" y="127" width="78" height="88" fill="#176b70"/><text x="227" y="119" text-anchor="middle" font-size="16" fill="#183247">2</text><text x="227" y="235" text-anchor="middle" font-size="16" fill="#475569">6</text><rect x="296" y="39" width="78" height="176" fill="#176b70"/><text x="335" y="31" text-anchor="middle" font-size="16" fill="#183247">4</text><text x="335" y="235" text-anchor="middle" font-size="16" fill="#475569">7</text><rect x="404" y="127" width="78" height="88" fill="#176b70"/><text x="443" y="119" text-anchor="middle" font-size="16" fill="#183247">2</text><text x="443" y="235" text-anchor="middle" font-size="16" fill="#475569">8</text><rect x="512" y="171" width="78" height="44" fill="#176b70"/><text x="551" y="163" text-anchor="middle" font-size="16" fill="#183247">1</text><text x="551" y="235" text-anchor="middle" font-size="16" fill="#475569">9</text><text x="55" y="22" font-size="16" fill="#475569">Number of students</text><text x="340" y="258" font-size="15" text-anchor="middle" fill="#475569">Reported sleep hours</text></svg></div><div><p>What is the most common reported duration?</p><p>What is the range?</p><p>What variation might the mean hide?</p><aside class="lab-call"><strong>Expected pattern</strong><p>Seven hours occurs four times. Reported range: five to nine hours.</p></aside></div></div></div>
+~~~
+
+::: {.notes}
+Ask prediction before summary. The graph is an illustration of the expected R output, not a screenshot. (5 min)
+:::
+
+## Conduct the Analysis: Center {#summarize}
+
+~~~{=html}
+<div class="lecture-content lab-slide"><div class="lab-step" aria-label="Step 5 of 7: Conduct the analysis"><div class="lab-step-bars" aria-hidden="true"><span class="past">1</span><span class="past">2</span><span class="past">3</span><span class="past">4</span><span class="current">5</span><span class="">6</span><span class="">7</span></div><p><strong>Step 5 of 7 — Conduct the analysis</strong><span>Script § 5.1</span></p></div><div class="lab-split"><div><pre class="lab-code"><code>sleep_summary &lt;- student_data |&gt;
+  summarise(
+    students = n(),
+    mean_sleep = mean(sleep_hours),
+    median_sleep = median(sleep_hours)
+  )
+
+sleep_summary</code></pre></div><div><div class="lab-table-wrap"><table class="lab-table"><thead><tr><th scope="col">students</th><th scope="col">mean_sleep</th><th scope="col">median_sleep</th></tr></thead><tbody><tr><th scope="row">10</th><td>7</td><td>7</td></tr></tbody></table></div><aside class="lab-call"><strong>Read the code</strong><p><code>summarise()</code> produces summary values. <code>n()</code> counts rows. <code>=</code> names the resulting columns.</p></aside></div></div></div>
+~~~
+
+::: {.notes}
+Explain mean, median briefly, not formal theory. Use full data. No na.rm because complete sample was checked. (5 min)
+:::
+
+## Conduct the Analysis: Percentage {#percentage}
+
+~~~{=html}
+<div class="lecture-content lab-slide"><div class="lab-step" aria-label="Step 5 of 7: Conduct the analysis"><div class="lab-step-bars" aria-hidden="true"><span class="past">1</span><span class="past">2</span><span class="past">3</span><span class="past">4</span><span class="current">5</span><span class="">6</span><span class="">7</span></div><p><strong>Step 5 of 7 — Conduct the analysis</strong><span>Script § 5.2</span></p></div><div class="lab-split"><div><pre class="lab-code"><code>nrow(students_7plus)
+nrow(students_7plus) / nrow(student_data) * 100</code></pre></div><div><div class="lab-metrics"><div><span>Numerator</span><strong>7</strong></div><div><span>Denominator</span><strong>10</strong></div><div><span>Percentage</span><strong>70%</strong></div></div><aside class="lab-call"><strong>Where Things Go Wrong</strong><p>7 ÷ 7 would answer a different question. Retain the denominator of ten eligible students.</p></aside></div></div></div>
+~~~
+
+::: {.notes}
+Discuss count, denominator and multiplying by 100. All observations have known sleep. In later labs distinguish eligible and nonmissing denominators. (5 min)
+:::
+
+## Evaluate the Results {#evaluate}
+
+~~~{=html}
+<div class="lecture-content lab-slide"><div class="lab-step" aria-label="Step 6 of 7: Evaluate the results"><div class="lab-step-bars" aria-hidden="true"><span class="past">1</span><span class="past">2</span><span class="past">3</span><span class="past">4</span><span class="past">5</span><span class="current">6</span><span class="">7</span></div><p><strong>Step 6 of 7 — Evaluate the results</strong><span>Script § 6.1</span></p></div><div class="lab-quiz" data-lab-quiz><fieldset data-claim data-answer="yes" data-explanation="The result describes these ten observations."><legend>The mean reported sleep was seven hours in this sample.</legend><label><input type="radio" name="claim-0" value="yes"> Justified</label><label><input type="radio" name="claim-0" value="no"> Not justified</label><p class="lab-feedback" role="status"></p></fieldset><fieldset data-claim data-answer="no" data-explanation="A mean is not every observation."><legend>All surveyed students slept seven hours.</legend><label><input type="radio" name="claim-1" value="yes"> Justified</label><label><input type="radio" name="claim-1" value="no"> Not justified</label><p class="lab-feedback" role="status"></p></fieldset><fieldset data-claim data-answer="no" data-explanation="No representative sampling design is established."><legend>70% of all college students sleep at least seven hours.</legend><label><input type="radio" name="claim-2" value="yes"> Justified</label><label><input type="radio" name="claim-2" value="no"> Not justified</label><p class="lab-feedback" role="status"></p></fieldset><fieldset data-claim data-answer="no" data-explanation="No causal analysis was performed."><legend>Sleeping more causes less stress.</legend><label><input type="radio" name="claim-3" value="yes"> Justified</label><label><input type="radio" name="claim-3" value="no"> Not justified</label><p class="lab-feedback" role="status"></p></fieldset><button type="button" data-quiz-reset>Reset answers</button></div></div>
+~~~
+
+::: {.notes}
+Ask students to explain why claims are or are not justified. No population generalization or causation. (5 min)
+:::
+
+## From Output to Meaning: Formal Report {#formal}
+
+~~~{=html}
+<div class="lecture-content lab-slide"><div class="lab-step" aria-label="Step 7 of 7: Communicate the findings"><div class="lab-step-bars" aria-hidden="true"><span class="past">1</span><span class="past">2</span><span class="past">3</span><span class="past">4</span><span class="past">5</span><span class="past">6</span><span class="current">7</span></div><p><strong>Step 7 of 7 — Communicate the findings</strong><span>Script § 7.1</span></p></div><pre class="lab-code"><code>n = 10
+Mean = 7 hours; Median = 7 hours
+At least 7 hours = 7 students (70%)</code></pre><aside class="lab-call"><strong>Formal research reporting</strong><p>Among the ten surveyed students, mean and median reported sleep were both seven hours (range five to nine). Seven students (70%) reported sleeping at least seven hours.</p></aside><p>Include sample, measurement units, estimate, denominator and context.</p></div>
+~~~
+
+::: {.notes}
+Compare technical output to report. Use precise sample language; no invented inference. (5 min)
+:::
+
+## From Output to Meaning: Stakeholder Summary {#stakeholder}
+
+~~~{=html}
+<div class="lecture-content lab-slide"><div class="lab-step" aria-label="Step 7 of 7: Communicate the findings"><div class="lab-step-bars" aria-hidden="true"><span class="past">1</span><span class="past">2</span><span class="past">3</span><span class="past">4</span><span class="past">5</span><span class="past">6</span><span class="current">7</span></div><p><strong>Step 7 of 7 — Communicate the findings</strong><span>Script § 7.1</span></p></div><aside class="lab-call"><strong>Plain language</strong><p>Most students in this small fictional survey reported at least seven hours of sleep the previous night. Reported sleep varied, and the findings cannot be generalized to other students without appropriate sampling.</p></aside><p><strong>What did we learn? Why might it matter? What should we not conclude?</strong></p><p>The survey alone cannot establish typical sleep, sleep quality, clinical adequacy, or the causes of differences.</p></div>
+~~~
+
+::: {.notes}
+Practice audience-centered wording. Different audiences need different technical detail, not different facts. (5 min)
+:::
+
+## Independent Practice: Study Hours {#practice}
+
+~~~{=html}
+<div class="lecture-content lab-slide"><p><strong>How much time did students report studying, and what percentage reported studying for at least two hours?</strong></p><div class="lab-split"><div><div class="lab-checklist" data-lab-checklist><p data-check-progress role="status">0 / 7 completed</p><label><input type="checkbox"> 1. Define the question</label><label><input type="checkbox"> 2. Inspect the data</label><label><input type="checkbox"> 3. Prepare the data</label><label><input type="checkbox"> 4. Visualize the data</label><label><input type="checkbox"> 5. Conduct the analysis</label><label><input type="checkbox"> 6. Evaluate the results</label><label><input type="checkbox"> 7. Communicate the findings</label></div></div><div><aside class="lab-call"><strong>Script § 8.1</strong><p>Adapt the earlier code. Use the same seven steps; keep the original denominator and change the axis labels.</p></aside><p>Write a formal report and a plain-language summary.</p></div></div></div>
+~~~
+
+::: {.notes}
+Guide independent transfer. No new syntax required. Expected mean 1.9, median 2, six of ten (60%). Completed reference available after attempting. (8 min)
+:::
+
+## Review and Next Steps {#review}
+
+~~~{=html}
+<div class="lecture-content lab-slide"><div class="lab-split"><div><ol><li>Define the question</li><li>Inspect the data</li><li>Prepare the data</li><li>Visualize the data</li><li>Conduct the analysis</li><li>Evaluate the results</li><li>Communicate the findings</li></ol></div><div><p>Check your script runs in order; save your work.</p><aside class="lab-call"><strong>Remember</strong><p>The seven steps are iterative. Visualizing may reveal a preparation issue. Evaluating may lead back to the question.</p></aside><p>Use the <a href="r-reference.html">R reference</a> and <a href="index.html">lab guide</a> for independent review.</p></div></div></div>
+~~~
+
+::: {.notes}
+Recap and encourage students to keep scripts reproducible. No rendering or graded submission is required by the public resource. (2 min)
+:::

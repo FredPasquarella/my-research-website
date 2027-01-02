@@ -271,5 +271,23 @@ try{
  await goLecture('knowledge-check');const q=page.locator('#knowledge-check [data-question]').first();await q.locator('input[value="0"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Not quite/);await q.locator('input[value="1"]').check();await q.locator('[data-submit]').click();assert.match(await q.locator('.feedback').innerText(),/^Correct/);
  assert.deepEqual(errors,[]);
  }
- console.log('All instructional browser checks passed, including all fifteen native lectures.');
+ {
+ errors=[];
+ const labBase=base.replace('/lessons/','/labs/');
+ const labResponse=await page.goto(labBase+'index.html');assert.ok(labResponse.ok(),'lab guide loads');
+ await page.waitForFunction(()=>window.LabTeaching);
+ const f=page.locator('[data-lab-filter]');assert.match(await f.locator('[data-filter-summary]').innerText(),/7 retained.*70%/);
+ await f.locator('[data-operator]').selectOption('>');assert.match(await f.locator('[data-filter-summary]').innerText(),/3 retained.*30%/);
+ await f.locator('[data-filter-reset]').click();
+ const download=await page.request.get(labBase+'downloads/elementary-statistics-lab-01.zip');assert.ok(download.ok());assert.equal((await download.body()).subarray(0,2).toString(),'PK');
+ await page.goto(labBase+'r-reference.html');await page.waitForFunction(()=>window.LabTeaching);
+ await page.locator('#syntax-search').fill('logical values');assert.match(await page.locator('[data-search-count]').innerText(),/^1 matching/);
+ await page.goto(labBase+'setup.html');assert.match(await page.locator('main').innerText(),/Install R first/);
+ await page.goto(labBase+'lab-01-slides.html');await page.waitForFunction(()=>window.Reveal?.isReady()&&window.LabTeaching);assert.equal(await page.evaluate(()=>Reveal.getTotalSlides()),18);
+ await goLecture('prepare');assert.match(await page.locator('[data-filter-summary]').innerText(),/7 retained/);
+ await goLecture('evaluate');const claim=page.locator('[data-claim]').first();await claim.locator('input[value="yes"]').check();assert.match(await claim.locator('.lab-feedback').innerText(),/^Correct/);
+ await goLecture('practice');await page.locator('[data-lab-checklist] input').first().check();assert.match(await page.locator('[data-check-progress]').innerText(),/^1 \/ 7/);
+ assert.deepEqual(errors,[]);
+ }
+ console.log('All instructional browser checks passed, including fifteen native lectures and Laboratory 01.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
